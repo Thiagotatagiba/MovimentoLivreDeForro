@@ -1,7 +1,21 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import {criarNovoEvento,conteudoNovoEvento,validarImagemNova,errosNovoEvento,resumoNovoEvento} from '../admin/js/novoEventoModelo.js';import {criarEditor} from '../admin/js/editorModelo.js';
+import {criarNovoEvento,conteudoNovoEvento,validarImagemNova,errosNovoEvento,resumoNovoEvento,interpretarCodigoEvento} from '../admin/js/novoEventoModelo.js';import {criarEditor} from '../admin/js/editorModelo.js';
 const content=()=>({...conteudoNovoEvento(),titulo:'Baile',data:'2026-12-20',horario:'22:00',dataTermino:'2026-12-21',horarioTermino:'02:00',terminoEstimado:false});
 const serverResult=c=>({evento_id:'server-uuid',id_legado:'evt-generated',slug:'baile-generated',marca_id:'brand',local_id:'venue',revisao:1,conteudo:{...c,id:'evt-generated',slug:'baile-generated',marcaId:'legacy-brand',localId:'legacy-venue'}});
+
+test('event code parser accepts only confirmed JSON fields and trims text without selecting identities',()=>{
+ const content=interpretarCodigoEvento(JSON.stringify({titulo:' Baile ',data:'2026-12-20',horario:'22:00',dataTermino:'2026-12-21',horarioTermino:'02:00',terminoEstimado:false,descricao:' Noite de forró ',lineup:{bandas:[' Trio A '],djs:['DJ B']},ingresso:{tipoEntrada:'Ingresso online',precoAPartirDe:null,link:'https://tickets.test/evento'},imagemUrl:'https://images.test/arte.jpg',condicoesEspeciais:[{tipo:'outros',descricao:' Documento obrigatório '}]}));
+ assert.equal(content.titulo,'Baile');assert.equal(content.terminoEstimado,false);assert.deepEqual(content.lineup,{bandas:['Trio A'],djs:['DJ B']});assert.equal(content.ingresso.precoAPartirDe,null);assert.deepEqual(content.condicoesEspeciais,[{tipo:'outros',descricao:'Documento obrigatório'}]);
+ assert.equal('id' in content,false);assert.equal('slug' in content,false);assert.equal('marcaId' in content,false);assert.equal('localId' in content,false);assert.deepEqual(errosNovoEvento(content,'local-escolhido'),[]);
+});
+test('event code parser rejects malformed roots, extra keys, wrong types and unconfirmed endings',()=>{
+ for(const codigo of ['', '{', '[]', 'null', JSON.stringify({...content(),id:'forged'}), JSON.stringify({...content(),lineup:{bandas:['Trio'],origem:'unsafe'}}), JSON.stringify({...content(),ingresso:{precoAPartirDe:-1}}), JSON.stringify({...content(),ativo:'true'}), JSON.stringify({...content(),terminoEstimado:true})]) assert.throws(()=>interpretarCodigoEvento(codigo));
+});
+test('event code parser leaves missing required fields to the existing form validation and rejects unsafe image URLs',()=>{
+ const content=interpretarCodigoEvento(JSON.stringify({terminoEstimado:false}));
+ assert.deepEqual(errosNovoEvento(content,'local-escolhido').map(item=>item.campo),['titulo','data','horario','dataTermino','horarioTermino']);
+ assert.throws(()=>interpretarCodigoEvento(JSON.stringify({...content,imagemUrl:'http://insecure.test/image.jpg'})),/HTTPS/);
+});
 
 test('new-event feedback identifies missing fields without filling or changing the form',()=>{
  const c=conteudoNovoEvento(),before=structuredClone(c),errors=errosNovoEvento(c,'');

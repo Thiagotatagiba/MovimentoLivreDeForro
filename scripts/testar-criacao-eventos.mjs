@@ -39,7 +39,7 @@ test('new editions require explicit confirmed end, reject missing/estimated/stri
 test('inactive or identity-less brands/venues cannot create an edition',async()=>{
  await owner('update public.locais set ativo=false where id=$1',[id(201)]);await as();await denied(()=>create(),/marca_ou_local_indisponivel/);
  await owner('update public.locais set ativo=true,id_legado=null where id=$1',[id(201)]);await as();await denied(()=>create(),/marca_ou_local_indisponivel/);
- await owner("update public.locais set id_legado='loc-a'");await owner('update public.marcas set ativo=false where id=$1',[id(101)]);await as();await denied(()=>create(),/marca_ou_local_indisponivel/);
+ await owner("update public.locais set id_legado='loc-a' where id=$1",[id(201)]);await owner('update public.marcas set ativo=false where id=$1',[id(101)]);await as();await denied(()=>create(),/marca_ou_local_indisponivel/);
 });
 test('client cannot choose identities, public status or internal publication metadata',async()=>{
  for(const field of ['id','slug','marcaId','localId','situacao','estado_publicacao','publicado_por'])
@@ -84,4 +84,14 @@ test('special conditions survive hidden creation and explicit publication; malfo
  await as();
  for(const bad of [null,{},[{}],[{tipo:'vip',descricao:'x'}],[{tipo:'outros',descricao:'   '}],[{tipo:'outros',descricao:1}]])
   await denied(()=>create({...content(),condicoesEspeciais:bad},id(9798)),/condicoes_especiais_invalidas/);
+});
+test('venue changes stay in the draft until publication atomically switches the public relation',async()=>{
+ const before=(await owner('select local_id from public.eventos where id=$1',[id(301)])).rows[0].local_id;
+ const draft={...content(),id:'evt-test',slug:'evento-test',marcaId:'mrc-a',localId:'loc-b'};
+ await rpc('salvar_rascunho_evento',[id(301),draft,0,id(9801)]);
+ assert.equal((await owner('select local_id from public.eventos where id=$1',[id(301)])).rows[0].local_id,before);
+ assert.equal((await owner('select conteudo->>\'localId\' local from public.versoes_evento where id=$1',[id(401)])).rows[0].local,'loc-a');
+ await as(3);const publicado=await rpc('publicar_evento',[id(301),1,id(9802)]);
+ assert.equal((await owner('select local_id from public.eventos where id=$1',[id(301)])).rows[0].local_id,id(202));
+ assert.equal((await owner('select conteudo->>\'localId\' local from public.versoes_evento where id=$1',[publicado.versao_id])).rows[0].local,'loc-b');
 });

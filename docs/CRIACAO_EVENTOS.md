@@ -8,7 +8,7 @@ Selecionar uma marca existente → **Novo evento** → escolher local ativo e pr
 
 O administrador global pode criar para qualquer marca ativa, sem vínculo em membros_marca e sem conta de produtor. Administrador de marca/equipe com gerenciar_eventos pode criar somente nas marcas autorizadas. Permissão de publicação ou de listas isoladamente não permite criar. Criação não concede acesso a outra pessoa.
 
-Inclui descrição, bandas/DJs, ingresso, preço, visibilidade e **imagem opcional por URL HTTPS pública**. Não há upload de arquivo, criação de marcas/locais ou troca de marca/local de uma edição existente neste incremento. A substituição de imagens em eventos existentes também permanece fora deste escopo. Data/hora de término e confirmação dos horários são obrigatórias; não há estimativa automática de quatro horas.
+Inclui descrição, bandas/DJs, ingresso, preço, visibilidade e imagem opcional por URL HTTPS pública. A troca de local em uma edição existente pode ser preparada no rascunho; a relação pública só muda na publicação atômica da nova versão. Não há upload de arquivo nem criação de marcas/locais neste fluxo. A substituição de imagens em eventos existentes permanece fora deste escopo. Data/hora de término e confirmação dos horários são obrigatórias; não há estimativa automática de quatro horas.
 
 ## Contrato e integridade
 

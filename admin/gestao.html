@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
-<link rel="stylesheet" href="css/gestao.css?v=formulario-2">
+<link rel="stylesheet" href="css/gestao.css?v=cadastro-codigo-1">
 <link rel="stylesheet" href="../components/modal-login.css">
 <link rel="stylesheet" href="css/navegacao.css?v=1"></head>
 <body>
@@ -36,16 +36,20 @@
 <div id="marcas-opcoes" class="marcas-opcoes" role="listbox" aria-label="Marcas disponíveis"></div>
 <p id="marca-vazia" class="apoio" hidden>Nenhuma marca encontrada.</p><small id="marca-resultados" role="status" aria-live="polite"></small>
 </div></div>
-<select id="marca" hidden aria-hidden="true" tabindex="-1"></select><button id="novo-evento" type="button" class="novo-evento" hidden>Novo evento</button><h2>Eventos</h2><div id="eventos" class="lista-eventos" role="group" aria-label="Escolher evento"></div></aside>
+<select id="marca" hidden aria-hidden="true" tabindex="-1"></select><div class="acoes-novo-evento"><button id="novo-evento" type="button" class="novo-evento" hidden>Novo evento</button><button id="cadastro-por-codigo" type="button" class="novo-evento secundario" hidden>Cadastro por código</button></div><h2>Eventos</h2><div id="eventos" class="lista-eventos" role="group" aria-label="Escolher evento"></div></aside>
 <section id="editor" class="cartao" hidden aria-labelledby="titulo-editor">
 <div class="editor-topo"><div><p class="rotulo" id="estado-editor"></p><h2 id="titulo-editor">Editar evento</h2></div><button type="button" id="recarregar" class="secundario">Recarregar</button></div>
 <p id="publicado" class="apoio"></p><p><a id="ver-publico" target="_blank" rel="noopener" hidden>Ver evento no site</a></p><p id="papel" class="aviso"></p>
 <form id="form-evento" novalidate>
+<section id="importar-codigo-evento" class="evento-bloco importar-codigo-evento" aria-labelledby="titulo-codigo-evento" hidden><header class="evento-bloco-topo"><span class="evento-numero" aria-hidden="true">JSON</span><div><h3 id="titulo-codigo-evento">Cadastro por código</h3><p>Cole o objeto JSON gerado pela IA. O painel valida e preenche o formulário para você revisar.</p></div></header>
+<label for="codigo-evento">Código do evento</label><textarea id="codigo-evento" rows="12" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='{"titulo":"...","data":"AAAA-MM-DD"}'></textarea>
+<div class="acoes"><button id="copiar-prompt-codigo" type="button" class="secundario">Copiar prompt atualizado</button><button id="baixar-prompt-codigo" type="button" class="secundario">Baixar prompt_cadastro.md</button><button id="interpretar-codigo-evento" type="button">Validar e preencher formulário</button></div><p id="status-codigo-evento" role="status" aria-live="polite"></p>
+</section>
 <nav class="evento-secoes" aria-label="Seções do evento"><a href="#evento-sobre">Sobre</a><a href="#evento-quando">Data e horários</a><a href="#evento-atracoes">Atrações</a><a href="#evento-entrada">Entrada</a><a href="#evento-arte">Arte</a></nav>
 <div id="erros-novo-evento" class="erros-cadastro" hidden role="alert"><h3 id="titulo-erros-evento" tabindex="-1">Confira antes de criar o rascunho</h3><ul id="lista-erros-evento"></ul></div>
 <fieldset id="campos"><legend class="visualmente-oculto">Conteúdo do rascunho</legend>
 <section id="evento-sobre" class="evento-bloco" aria-labelledby="titulo-sobre"><header class="evento-bloco-topo"><span class="evento-numero" aria-hidden="true">01</span><div><h3 id="titulo-sobre">Sobre o evento</h3><p>O nome e as informações que o público vai encontrar.</p></div></header>
-<div id="dados-novos" hidden><label for="local-novo">Local desta edição <span class="campo-obrigatorio">Obrigatório</span></label><select id="local-novo" required disabled></select><small>A marca já sugere seu local padrão. Você pode escolher outro.</small></div>
+<div id="grupo-local-evento"><label for="local-novo">Local desta edição <span class="campo-obrigatorio">Obrigatório</span></label><select id="local-novo" required disabled></select><small id="ajuda-local-evento">A marca já sugere seu local padrão. Você pode escolher outro. Em uma edição existente, a mudança passa a valer quando a nova versão for publicada.</small></div>
 <label for="titulo">Título do evento <span class="campo-obrigatorio">Obrigatório</span></label><input id="titulo" name="titulo" required maxlength="200" placeholder="Ex.: Forró de sexta na praça">
 <label for="descricao">Descrição <span class="campo-opcional">Opcional</span></label><textarea id="descricao" name="descricao" rows="4" placeholder="Conte como será o baile e o que o público precisa saber."></textarea>
 </section>
@@ -61,7 +65,17 @@
 <section id="evento-entrada" class="evento-bloco" aria-labelledby="titulo-entrada"><header class="evento-bloco-topo"><span class="evento-numero" aria-hidden="true">04</span><div><h3 id="titulo-entrada">Entrada e benefícios</h3><p>Explique como entrar e quais condições especiais se aplicam.</p></div></header>
 <div class="dupla"><div><label for="tipo-entrada">Tipo de entrada</label><select id="tipo-entrada"><option value="">Selecione o tipo de entrada</option><option value="Gratuito">Gratuito</option><option value="Ingresso Online">Ingresso online</option><option value="Ingresso no Local">Ingresso no local</option><option value="Cover">Cover</option><option value="__outro__">Outro tipo</option></select><div id="entrada-personalizada" hidden><label for="tipo-entrada-outro">Qual é o tipo de entrada?</label><input id="tipo-entrada-outro" disabled placeholder="Descreva o tipo de entrada"></div></div><div><label for="preco">Preço a partir de (R$)</label><input id="preco" type="number" min="0" step="0.01" placeholder="Ex.: 20,00"><small>Deixe em branco se o valor ainda não foi informado.</small></div></div>
 <label for="link-ingresso">Link do ingresso <span class="campo-opcional">Opcional</span></label><input id="link-ingresso" placeholder="https://" inputmode="url"><small>Use o link de venda ou deixe em branco.</small>
-<div class="evento-beneficios"><h4>Condições especiais</h4><p class="apoio">Aniversariantes, documentos necessários, horários limite e outros benefícios.</p><div id="condicoes-lista"></div><button id="adicionar-condicao" type="button" class="secundario">+ Adicionar condição</button></div></section>
+<div class="evento-beneficios"><h4>Condições especiais</h4><p class="apoio">Aniversariantes, documentos necessários, horários limite e outros benefícios.</p><div id="condicoes-lista"></div><button id="adicionar-condicao" type="button" class="secundario">+ Adicionar condição</button><section id="lista-do-evento" class="situacao" aria-labelledby="titulo-lista-evento"><h4 id="titulo-lista-evento">Lista VIP e desconto</h4><p id="lista-evento-status" role="status"></p>
+<button id="abrir-lista-evento" type="button" hidden>Criar lista deste evento</button><a id="gerenciar-lista-evento" hidden>Gerenciar lista deste evento</a><button id="atualizar-lista-evento" type="button" class="secundario" hidden>Atualizar lista</button>
+<div id="form-lista-evento" hidden><fieldset id="campos-lista-evento" form="form-lista-evento-envio"><legend>Criar lista desta edição publicada</legend>
+<label for="lista-titulo">Título da lista</label><input id="lista-titulo" form="form-lista-evento-envio" required maxlength="200"><label for="lista-termos">Termos do benefício</label><textarea id="lista-termos" form="form-lista-evento-envio" required maxlength="4000" rows="4"></textarea>
+<label for="lista-prazo">Prazo de inscrição</label><input id="lista-prazo" form="form-lista-evento-envio" type="datetime-local" required>
+<div class="dupla"><div><label for="lista-inicio">Início da validade do benefício</label><input id="lista-inicio" form="form-lista-evento-envio" type="datetime-local" required></div><div><label for="lista-fim">Fim da validade do benefício</label><input id="lista-fim" form="form-lista-evento-envio" type="datetime-local" required></div></div>
+<p class="apoio">Informe datas e horários no fuso deste dispositivo. O prazo de inscrição é separado da validade do benefício. Confira: termos e prazos não podem ser editados depois de criar a lista nesta versão.</p>
+<label for="lista-maximo">Máximo de acompanhantes por titular (0 = individual)</label><input id="lista-maximo" form="form-lista-evento-envio" type="number" min="0" max="10" step="1" value="0" required>
+<div class="acoes"><button type="submit" form="form-lista-evento-envio">Revisar criação da lista</button><button id="cancelar-lista-evento" type="button" class="secundario">Cancelar criação da lista</button></div>
+</fieldset></div></section></div>
+</section>
 <section id="evento-arte" class="evento-bloco" aria-labelledby="titulo-arte"><header class="evento-bloco-topo"><span class="evento-numero" aria-hidden="true">05</span><div><h3 id="titulo-arte">Arte e visibilidade</h3><p>Confira a imagem e como esta edição aparecerá no catálogo.</p></div></header>
 <div id="imagem-nova" hidden><label for="imagem-url-nova">Imagem do evento — URL HTTPS (opcional)</label><input id="imagem-url-nova" type="url" placeholder="https://" maxlength="2000" disabled><p class="apoio">Cole o endereço público da arte, ou deixe em branco. Envio de arquivo ainda não está disponível.</p></div>
 <div class="imagem-atual" aria-label="Imagem atual"><img id="imagem" alt="Arte atual do evento" hidden><p id="sem-imagem" class="apoio">Imagem não informada.</p></div>
@@ -72,17 +86,8 @@
 <div class="acoes evento-acoes"><button id="salvar" type="submit">Salvar rascunho</button><button id="publicar" type="button" class="secundario">Revisar publicação</button><button id="cancelar-novo" type="button" class="secundario" hidden>Cancelar criação</button></div>
 <p id="alteracoes" class="apoio"></p>
 </form>
-<section id="lista-do-evento" class="situacao" aria-labelledby="titulo-lista-evento">
-<h3 id="titulo-lista-evento">Lista VIP e desconto</h3><p id="lista-evento-status" role="status"></p>
-<button id="abrir-lista-evento" type="button" hidden>Criar lista deste evento</button><a id="gerenciar-lista-evento" hidden>Gerenciar lista deste evento</a><button id="atualizar-lista-evento" type="button" class="secundario" hidden>Atualizar lista</button>
-<form id="form-lista-evento" hidden><fieldset id="campos-lista-evento"><legend>Criar lista desta edição publicada</legend>
-<label for="lista-titulo">Título da lista</label><input id="lista-titulo" required maxlength="200"><label for="lista-termos">Termos do benefício</label><textarea id="lista-termos" required maxlength="4000" rows="4"></textarea>
-<label for="lista-prazo">Prazo de inscrição</label><input id="lista-prazo" type="datetime-local" required>
-<div class="dupla"><div><label for="lista-inicio">Início da validade do benefício</label><input id="lista-inicio" type="datetime-local" required></div><div><label for="lista-fim">Fim da validade do benefício</label><input id="lista-fim" type="datetime-local" required></div></div>
-<p class="apoio">Informe datas e horários no fuso deste dispositivo. O prazo de inscrição é separado da validade do benefício. Confira: termos e prazos não podem ser editados depois de criar a lista nesta versão.</p>
-<label for="lista-maximo">Máximo de acompanhantes por titular (0 = individual)</label><input id="lista-maximo" type="number" min="0" max="10" step="1" value="0" required>
-<div class="acoes"><button type="submit">Revisar criação da lista</button><button id="cancelar-lista-evento" type="button" class="secundario">Cancelar criação da lista</button></div>
-</fieldset></form></section>
+<form id="form-lista-evento-envio"></form>
+
 <section id="situacao-painel" class="situacao" aria-labelledby="titulo-situacao"><h3 id="titulo-situacao">Situação do evento publicado</h3><p class="apoio">Cancelamentos e adiamentos são publicados com histórico, separados do rascunho.</p><label for="situacao">Situação</label><select id="situacao"><option value="confirmado">Confirmado</option><option value="adiado">Adiado</option><option value="cancelado">Cancelado</option><option value="interrompido">Interrompido</option></select><button id="alterar-situacao" type="button" class="secundario">Revisar situação</button></section>
 </section>
 <section id="conflito" class="cartao conflito" hidden aria-labelledby="titulo-conflito"><h2 id="titulo-conflito">Outra pessoa alterou este rascunho</h2><p>Suas alterações foram preservadas. Compare e escolha o que manter. Nada será salvo automaticamente.</p><form id="form-conflito"><div id="comparacao"></div><button type="submit">Preparar revisão escolhida</button></form></section>
@@ -90,5 +95,5 @@
 <dialog id="confirmacao" aria-labelledby="titulo-confirmacao"><h2 id="titulo-confirmacao" tabindex="-1"></h2><p id="texto-confirmacao"></p><dl id="resumo-confirmacao"></dl><div class="acoes"><button id="cancelar-confirmacao" type="button" class="secundario">Voltar</button><button id="confirmar" type="button">Confirmar</button></div></dialog>
 <dialog id="confirmacao-lista-evento" aria-labelledby="titulo-confirmacao-lista"><h2 id="titulo-confirmacao-lista">Criar lista deste evento?</h2><p id="resumo-lista-evento" class="resumo-lista-evento"></p><div class="acoes"><button id="voltar-lista-evento" type="button" class="secundario">Voltar</button><button id="confirmar-lista-evento" type="button">Criar lista</button></div></dialog>
 </main>
-<script type="module" src="js/gestao.js?v=formulario-2"></script>
+<script type="module" src="js/gestao.js?v=cadastro-codigo-2"></script>
 <script type="module" src="js/navegacaoGestao.js?v=lista-evento-1"></script></body></html>

@@ -33,6 +33,8 @@ export async function criarApiDemo() {
      if(!evento) throw Object.assign(Error('Sem acesso.'),{code:'42501'});
      const rascunho=(await db.query('select conteudo,revisao,atualizado_em from public.rascunhos_evento where evento_id=$1',[evento.id])).rows[0]??null;
      data={evento,rascunho,conteudo:rascunho?.conteudo??evento.versao?.conteudo??{},revisao:rascunho?.revisao??0};
+    } else if(path==='/__admin_demo/locais') {
+     data=(await db.query('select id,id_legado,slug,nome from public.locais where ativo and id_legado is not null order by nome,id')).rows;
     } else if(path==='/__admin_demo/rpc') {
      const p=body.parametros;
      if(body.nome==='salvar_rascunho_evento') data=(await db.query('select public.salvar_rascunho_evento($1,$2,$3,$4) result',[p.p_evento,p.p_conteudo,p.p_revisao,p.p_chave])).rows[0].result;

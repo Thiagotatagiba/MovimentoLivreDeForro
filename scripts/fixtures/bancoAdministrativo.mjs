@@ -37,6 +37,7 @@ export async function criarBancoAdministrativo({semAdministracao=false}={}) {
  }
  await db.query('insert into auth.users select x::uuid from unnest($1::text[]) x',[[1,2,3,4,5,6,7,8].map(id)]);
  await db.query("insert into public.locais(id,id_legado,slug,nome) values($1,'loc-a','local-a','Local A')",[id(201)]);
+ await db.query("insert into public.locais(id,id_legado,slug,nome) values($1,'loc-b','local-b','Local B')",[id(202)]);
  await db.query("insert into public.marcas(id,id_legado,slug,nome,local_padrao_id) values($1,'mrc-a','marca-a','Marca A',$3),($2,'mrc-b','marca-b','Marca B',$3)",[id(101),id(102),id(201)]);
  await db.query("insert into public.eventos(id,id_legado,slug,marca_id,local_id) values($1,'evt-test','evento-test',$3,$5),($2,'evt-other','evento-other',$4,$5)",[event,other,id(101),id(102),id(201)]);
  await db.query("insert into public.versoes_evento(id,evento_id,numero,conteudo) values($1,$2,1,$3)",[version,event,content]);
