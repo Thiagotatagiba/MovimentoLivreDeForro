@@ -1,4 +1,58 @@
 import {validarParaPublicar} from './editorModelo.js?v=condicoes-1';
+const chavesEvento=new Set(['titulo','data','horario','dataTermino','horarioTermino','terminoEstimado','descricao','lineup','ingresso','imagemUrl','ativo','condicoesEspeciais']);
+function conferirChaves(objeto,permitidas,caminho){
+ for(const chave of Object.keys(objeto))if(!permitidas.has(chave))throw Error(`Campo não permitido em ${caminho}: ${chave}.`);
+}
+function textoOpcional(valor,campo){
+ if(valor===undefined)return undefined;
+ if(typeof valor!=='string')throw Error(`${campo} deve ser um texto.`);
+ return valor.trim();
+}
+export function interpretarCodigoEvento(codigo){
+ if(typeof codigo!=='string'||!codigo.trim())throw Error('Cole o JSON do evento.');
+ if(codigo.length>50000)throw Error('O JSON passou do limite de 50 mil caracteres.');
+ let entrada;try{entrada=JSON.parse(codigo);}catch{throw Error('JSON inválido. Copie somente o objeto JSON, sem cercas Markdown ou texto ao redor.');}
+ if(!entrada||typeof entrada!=='object'||Array.isArray(entrada))throw Error('O JSON precisa ser um objeto de evento.');
+ conferirChaves(entrada,chavesEvento,'evento');
+ const conteudo={...conteudoNovoEvento(),condicoesEspeciais:[]};
+ for(const campo of ['titulo','data','horario','dataTermino','horarioTermino','descricao','imagemUrl']){
+  const valor=textoOpcional(entrada[campo],campo);if(valor!==undefined)conteudo[campo]=valor;
+ }
+ if(entrada.terminoEstimado!==false)throw Error('Informe "terminoEstimado": false somente quando o horário de término estiver confirmado.');
+ conteudo.terminoEstimado=false;
+ if(entrada.ativo!==undefined){if(typeof entrada.ativo!=='boolean')throw Error('ativo deve ser true ou false.');conteudo.ativo=entrada.ativo;}
+ if(entrada.lineup!==undefined){
+  if(!entrada.lineup||typeof entrada.lineup!=='object'||Array.isArray(entrada.lineup))throw Error('lineup deve ser um objeto com as listas bandas e djs.');
+  conferirChaves(entrada.lineup,new Set(['bandas','djs']),'lineup');
+  for(const campo of ['bandas','djs']){
+   const lista=entrada.lineup[campo];if(lista===undefined)continue;
+   if(!Array.isArray(lista)||lista.some(item=>typeof item!=='string'||!item.trim()))throw Error(`lineup.${campo} deve ser uma lista de textos não vazios.`);
+   conteudo.lineup[campo]=lista.map(item=>item.trim());
+  }
+ }
+ if(entrada.ingresso!==undefined){
+  if(!entrada.ingresso||typeof entrada.ingresso!=='object'||Array.isArray(entrada.ingresso))throw Error('ingresso deve ser um objeto.');
+  conferirChaves(entrada.ingresso,new Set(['tipoEntrada','precoAPartirDe','link']),'ingresso');
+  for(const campo of ['tipoEntrada','link']){const valor=textoOpcional(entrada.ingresso[campo],`ingresso.${campo}`);if(valor!==undefined)conteudo.ingresso[campo]=valor;}
+  if(entrada.ingresso.precoAPartirDe!==undefined){
+   const preco=entrada.ingresso.precoAPartirDe;
+   if(preco!==null&&(typeof preco!=='number'||!Number.isFinite(preco)||preco<0))throw Error('ingresso.precoAPartirDe deve ser um número não negativo ou null.');
+   conteudo.ingresso.precoAPartirDe=preco;
+  }
+ }
+ if(entrada.condicoesEspeciais!==undefined){
+  if(!Array.isArray(entrada.condicoesEspeciais))throw Error('condicoesEspeciais deve ser uma lista.');
+  conteudo.condicoesEspeciais=entrada.condicoesEspeciais.map((item,i)=>{
+   if(!item||typeof item!=='object'||Array.isArray(item))throw Error(`condicoesEspeciais[${i}] deve ser um objeto.`);
+   conferirChaves(item,new Set(['tipo','descricao']),`condicoesEspeciais[${i}]`);
+   if(!['aniversariante','outros'].includes(item.tipo))throw Error(`condicoesEspeciais[${i}].tipo deve ser aniversariante ou outros.`);
+   if(typeof item.descricao!=='string'||!item.descricao.trim())throw Error(`condicoesEspeciais[${i}].descricao deve ser preenchida.`);
+   return {tipo:item.tipo,descricao:item.descricao.trim()};
+  });
+ }
+ validarImagemNova(conteudo.imagemUrl);
+ return conteudo;
+}
 export function errosNovoEvento(c,localId){
  const erros=[];const add=(campo,mensagem)=>erros.push({campo,mensagem});
  if(!localId)add('local-novo','Escolha o local desta edição.');

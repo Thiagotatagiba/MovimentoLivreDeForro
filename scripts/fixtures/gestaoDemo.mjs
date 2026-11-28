@@ -15,6 +15,7 @@ const servico=criarServicoAdministrativo({obterCliente:async()=>({rpc:(nome,para
 servico.carregarContexto=()=>ler('contexto');
 servico.listarEventos=marca=>ler('eventos?marca='+encodeURIComponent(marca));
 servico.carregarEvento=id=>ler('evento?id='+encodeURIComponent(id));
+servico.listarLocais=()=>ler('locais');
 export const dependencias={servico,demonstracao:true,perfil,
  obterUsuario:async()=>({id:'usuario-ficticio-'+perfil}),observarSessao:()=>({unsubscribe(){}}),
  entrar:()=>{},

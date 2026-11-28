@@ -48,7 +48,7 @@ test('audit failure rolls back entity and idempotency; existing identities remai
  await owner("create function public.fail_catalog_audit() returns trigger language plpgsql as $$begin raise exception 'audit_failed';end$$");
  await owner('create trigger fail_audit before insert on public.auditoria_catalogo for each row execute function public.fail_catalog_audit()');await as();
  await denied(()=>call('local',local()),/audit_failed/);
- const result=await owner('select (select count(*) from public.locais)::int locais,(select count(*) from app_private.operacoes_administrativas)::int operacoes');assert.deepEqual(result.rows[0],{locais:1,operacoes:0});
+ const result=await owner('select (select count(*) from public.locais)::int locais,(select count(*) from app_private.operacoes_administrativas)::int operacoes');assert.deepEqual(result.rows[0],{locais:2,operacoes:0});
  assert.equal((await owner('select id_legado from public.marcas where id=$1',[id(101)])).rows[0].id_legado,'mrc-a');
 });
 

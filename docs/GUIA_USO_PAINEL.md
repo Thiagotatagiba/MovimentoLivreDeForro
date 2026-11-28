@@ -1,6 +1,6 @@
 # Como usar o painel — Vai Ter Forró!
 
-Guia para responsáveis por marcas e equipes. Atualizado em 14/11/2026.
+Guia para responsáveis por marcas e equipes. Atualizado em 27/11/2026.
 
 **Situação atual:** painel, convites e listas VIP publicados em produção em 15/11/2026. O envio automático de convites continua desativado. Veja também [GUIA_LISTAS_VIP.md](GUIA_LISTAS_VIP.md) e o [registro da publicação](PUBLICACAO_ADMINISTRATIVA_2026-11-15.md).
 
@@ -66,6 +66,18 @@ Selecione a marca e clique em **Novo evento**. O administrador do sistema pode c
 7. Use **Ver evento no site** para conferir a página e compartilhar seu endereço.
 
 Não preencha ID ou endereço: são gerados automaticamente e permanecem estáveis. Marca/local ficam vinculados à edição. **Cancelar criação** descarta o formulário não salvo; não apaga uma edição já criada. Trocar de evento com dados pendentes pede confirmação.
+
+### Alternativa: cadastro por código (JSON)
+
+Escolha a marca e clique em **Cadastro por código**. O local continua sendo escolhido no painel; a IA não recebe nem define IDs, marca, local ou publicação.
+
+1. Clique em **Copiar prompt atualizado** ou **Baixar prompt_cadastro.md**. O prompt inclui as marcas ativas do catálogo. Envie esse texto e as informações públicas do evento à IA que você escolher; o painel não envia os dados para uma IA.
+2. Confira a marca sugerida pela IA, mas selecione a marca e o local da edição nos controles do painel. Copie somente o objeto JSON da resposta, sem texto ao redor.
+3. Cole o JSON e clique em **Validar e preencher formulário**. Título, data, início e término confirmado são obrigatórios; horários ausentes não são estimados. O preço pode ser `null` quando não estiver informado e uma imagem, se usada, precisa de URL pública HTTPS.
+4. Confira e ajuste os campos do formulário e o resumo da edição. Validar o JSON não cria nem publica nada.
+5. Use **Criar rascunho** para salvar. A publicação continua separada e exige a permissão **Publicar eventos**.
+
+Compartilhe com a IA somente informações que possam ser enviadas a esse serviço externo. Se faltar algum dado ou o JSON for rejeitado, use o formulário manual ou corrija a informação antes de continuar.
 
 ## 6. Editar e publicar um evento existente
 
@@ -166,6 +178,8 @@ Após entrar na sua conta, abra **Menu → Gestão** para acessar o painel. O at
 Na Gestão de eventos, clique no nome da **Marca** para abrir as opções. Use **Buscar marca** para filtrar e clique no resultado desejado. Digitar não troca a marca automaticamente. A marca selecionada aparece com ✓. Pelo teclado, use as setas e Enter; Escape fecha a busca mantendo a marca atual.
 
 ## Busca em locais e marcas
+No formulário, o seletor pesquisável **Local desta edição** também aparece ao editar um evento. A troca fica no rascunho e só altera o local público quando a nova versão é publicada. A seção **Lista VIP e desconto** aparece junto às condições especiais; a lista só pode ser criada quando a edição estiver publicada e confirmada.
+
 
 O mesmo seletor com busca está disponível para escolher cadastros de **Locais** e **Marcas**, o **Local padrão** da marca, o **Local desta edição** ao criar evento e a marca dos convites. Clique no nome selecionado, digite para filtrar e escolha o resultado. Buscar não altera o cadastro. **Sem local fixo** continua disponível para marcas itinerantes; cadastros inativos continuam identificados na edição.
 
