@@ -53,7 +53,7 @@ function gerarNavInferior() {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4M16 3v4"/></svg>
     Eventos
   </a>
-  <button type="button" id="botao-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-lateral">
+  <button type="button" id="botao-menu" class="botao-menu-global" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-lateral">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     Menu
   </button>
@@ -63,6 +63,7 @@ function gerarNavInferior() {
 
   const botaoBuscar = document.getElementById('nav-buscar');
   botaoBuscar?.addEventListener('click', (evento) => {
+    if (!document.getElementById('botao-busca')) return;
     evento.preventDefault();
     document.getElementById('botao-busca')?.click();
   });
@@ -80,9 +81,11 @@ function gerarMenuLateral() {
     <button type="button" id="painel-usuario-acao" class="menu-lateral-acao-auth">Entrar</button>
   </div>
   <nav class="menu-lateral-links" aria-label="Menu">
+    <a href="index.html">In\u00edcio</a>
+    <a href="index.html?buscar=1">Buscar</a>
+    <a href="agenda.html">Eventos</a>
     <a href="favoritos.html">Favoritos</a>
     <a href="perfil.html">Meu Perfil</a>
-    <a href="agenda.html">Agenda</a>
     <a href="carteira.html" id="menu-carteira" hidden>Carteira de ingressos</a>
     <a id="menu-gestao-publico" hidden>Gestão</a>
     <a href="sobre.html">Sobre</a>
@@ -93,22 +96,38 @@ function gerarMenuLateral() {
 </aside>`;
 
   document.body.insertAdjacentHTML('beforeend', html);
+
+  const paginaAtual = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.menu-lateral-links a[href]').forEach((link) => {
+    const destino = new URL(link.href, location.href);
+    const paginaDestino = destino.pathname.split('/').pop() || 'index.html';
+    const mesmaPagina = paginaDestino === paginaAtual ||
+      (paginaAtual === 'perfil-editar.html' && paginaDestino === 'perfil.html');
+    const mesmaBusca = destino.search
+      ? destino.search === location.search
+      : !(paginaDestino === 'index.html' && location.search.includes('buscar=1'));
+    if (mesmaPagina && mesmaBusca) {
+      link.setAttribute('aria-current', 'page');
+    }
+  });
 }
 
 function configurarMenuLateral() {
-  const botaoMenu = document.getElementById('botao-menu');
+  const botoesMenu = [...document.querySelectorAll('.botao-menu-global')];
   const menuLateral = document.getElementById('menu-lateral');
   const overlay = document.getElementById('menu-overlay');
-  if (!botaoMenu || !menuLateral || !overlay) return;
+  if (botoesMenu.length === 0 || !menuLateral || !overlay) return;
+  let botaoAcionador = botoesMenu[0];
 
   const focaveis = () => [...menuLateral.querySelectorAll('a[href], button:not([disabled])')].filter(el=>!el.hidden);
 
-  function abrirMenu() {
+  function abrirMenu(botao) {
+    botaoAcionador = botao;
     window.dispatchEvent(new Event('menu-aberto'));
     menuLateral.inert = false;
     menuLateral.classList.add('aberto');
     overlay.hidden = false;
-    botaoMenu.setAttribute('aria-expanded', 'true');
+    botoesMenu.forEach((item) => item.setAttribute('aria-expanded', 'true'));
     menuLateral.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     // Espera o próximo frame: a transição de visibility/transform precisa ter
@@ -119,17 +138,17 @@ function configurarMenuLateral() {
   function fecharMenu({ devolverFoco = true } = {}) {
     menuLateral.classList.remove('aberto');
     overlay.hidden = true;
-    botaoMenu.setAttribute('aria-expanded', 'false');
+    botoesMenu.forEach((item) => item.setAttribute('aria-expanded', 'false'));
     menuLateral.setAttribute('aria-hidden', 'true');
     menuLateral.inert = true;
     document.body.style.overflow = '';
-    if (devolverFoco) botaoMenu.focus();
+    if (devolverFoco) botaoAcionador.focus();
   }
 
-  botaoMenu.addEventListener('click', () => {
+  botoesMenu.forEach((botao) => botao.addEventListener('click', () => {
     if (menuLateral.classList.contains('aberto')) fecharMenu();
-    else abrirMenu();
-  });
+    else abrirMenu(botao);
+  }));
 
   overlay.addEventListener('click', () => fecharMenu());
 

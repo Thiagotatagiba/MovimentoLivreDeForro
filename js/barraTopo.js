@@ -23,7 +23,7 @@
 
   var pagina = location.pathname.split('/').pop() || 'index.html';
   function atual(alvo) {
-    return pagina === alvo ? ' aria-current="page"' : '';
+    return pagina === alvo || (pagina === 'perfil-editar.html' && alvo === 'perfil.html') ? ' aria-current="page"' : '';
   }
 
   var svgBusca = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>';
@@ -35,7 +35,7 @@
     : '<a href="' + voltarPara + '" class="barra-topo-icone barra-topo-voltar barra-topo-contextual" aria-label="Voltar">' + svgVoltar + '</a>';
 
   var html =
-    '<div class="barra-topo">' +
+    '<div class="barra-topo' + (temBusca ? ' barra-topo-com-busca' : '') + '">' +
       '<a class="barra-topo-marca" href="index.html" aria-label="Vai Ter Forró! — início">' +
         '<img src="assets/icons/logo-64.png" alt="" width="26" height="26">' +
         '<span>Vai Ter Forró!</span>' +
@@ -47,16 +47,30 @@
         '<img src="assets/icons/avatar-padrao.svg" alt="" width="40" height="40">' +
       '</a>' +
       '<span class="barra-topo-espaco"></span>' +
-      '<nav class="barra-topo-nav" aria-label="Navegação principal">' +
-        '<a href="index.html"' + atual('index.html') + '>Início</a>' +
-        '<a href="agenda.html"' + atual('agenda.html') + '>Agenda</a>' +
+      '<nav class="barra-topo-nav" aria-label="Navega\u00e7\u00e3o principal">' +
+        '<a href="index.html"' + atual('index.html') + '>In\u00edcio</a>' +
+        '<a href="index.html?buscar=1" class="barra-topo-buscar">Buscar</a>' +
+        '<a href="agenda.html"' + atual('agenda.html') + '>Eventos</a>' +
         '<a href="favoritos.html"' + atual('favoritos.html') + '>Favoritos</a>' +
-        '<a href="perfil.html"' + atual('perfil.html') + '>Perfil</a>' +
+        '<a href="perfil.html"' + atual('perfil.html') + '>Meu Perfil</a>' +
+        '<button type="button" class="barra-topo-menu botao-menu-global" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-lateral">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>' +
+          '<span>Menu</span>' +
+        '</button>' +
       '</nav>' +
       iconeDireita +
     '</div>';
 
   body.insertAdjacentHTML('afterbegin', html);
+
+  var buscarNav = document.querySelector('.barra-topo-buscar');
+  var botaoBusca = document.getElementById('botao-busca');
+  if (temBusca && buscarNav && botaoBusca) {
+    buscarNav.addEventListener('click', function (evento) {
+      evento.preventDefault();
+      botaoBusca.click();
+    });
+  }
 
   var voltar = document.querySelector('.barra-topo-voltar');
   if (voltar) {

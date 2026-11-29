@@ -1,6 +1,6 @@
 # ROADMAP.md
 
-Última atualização: 2026-10-28
+Última atualização: 2026-11-27
 
 Este documento existe pra responder uma pergunta simples: **o que vem depois?**
 Prioridade é sempre de cima pra baixo — não pular etapa por parecer mais
@@ -60,7 +60,8 @@ O backlog completo, com tudo que foi auditado e o que ficou pendente, vive em
 
 - [ ] **Validar a rodada no Chrome real** (o levantamento e os ajustes foram
       feitos com render headless + testes de lógica em Node):
-      - menu lateral/drawer (foco, `inert`, Esc)
+      - [x] menu lateral/drawer em desktop e celular no Chrome local (foco, `inert`, Esc e retorno de foco)
+      - [ ] testar cadastro por código, troca de local e lista VIP em homologação com conta autorizada
       - login Google e magic link em produção
       - admin gravando JSON (File System Access)
       - instalação do PWA e cache offline
