@@ -102,7 +102,8 @@ function lerForm(){
    precoAPartirDe:$('preco').value===''?null:Number($('preco').value),
    link:$('link-ingresso').value.trim()||'em breve'},ativo:$('ativo').checked};
  if(!novo){const legado=$('local-novo').selectedOptions[0]?.dataset.legado;if(legado)conteudo.localId=legado;}
- if(novo){const url=$('imagem-url-nova').value.trim();if(url)conteudo.imagemUrl=url;else delete conteudo.imagemUrl;}
+ const urlImagem=$('imagem-url-nova').value.trim();
+ if(urlImagem)conteudo.imagemUrl=urlImagem;else if(novo)delete conteudo.imagemUrl;
  return conteudo;
 }
 function preencherLocais(conteudo,eventoId=null){
@@ -129,7 +130,7 @@ function escreverForm(c){
  $('bandas').value=(c.lineup?.bandas??[]).join('\n');$('djs').value=(c.lineup?.djs??[]).join('\n');
  const entrada=estadoTipoEntrada(c.ingresso?.tipoEntrada??'');$('tipo-entrada').value=entrada.opcao;$('tipo-entrada-outro').value=entrada.outro;atualizarTipoEntrada();$('preco').value=c.ingresso?.precoAPartirDe??'';
  $('link-ingresso').value=c.ingresso?.link==='em breve'?'':c.ingresso?.link??'';$('ativo').checked=!!c.ativo;
- if(novo)$('imagem-url-nova').value=c.imagemUrl??'';
+ $('imagem-url-nova').value=c.imagemUrl??'';
  const imagem=imagemDoEvento(c);$('imagem').hidden=!imagem;$('sem-imagem').hidden=!!imagem;
  if(imagem) $('imagem').src=new URL(imagem,new URL('../',location.href)).href; else $('imagem').removeAttribute('src');
 }
@@ -137,7 +138,7 @@ function atualizar(){
  $('marca').disabled=busy;seletorMarca.desabilitar(busy);
  $('novo-evento').hidden=deps.demonstracao||!pode('gerenciar_eventos');$('novo-evento').disabled=busy;
  $('cadastro-por-codigo').hidden=deps.demonstracao||!pode('gerenciar_eventos');$('cadastro-por-codigo').disabled=busy;
- $('imagem-nova').hidden=!novo;$('cancelar-novo').hidden=!novo;$('cancelar-novo').disabled=busy;
+ $('imagem-nova').hidden=false;$('cancelar-novo').hidden=!novo;$('cancelar-novo').disabled=busy;
  $('salvar').textContent=novo?'Revisar novo evento':'Salvar rascunho';$('recarregar').hidden=novo;
  for(const button of $('eventos').querySelectorAll('button')) button.disabled=busy;
  const state=editor?.estado();
@@ -151,7 +152,7 @@ function atualizar(){
  for(const b of $('eventos').querySelectorAll('button'))if(b.dataset.id===s.evento.id)
   b.textContent=s.evento.versao?.conteudo.titulo??s.conteudo.titulo??s.evento.slug;
  $('campos').disabled=travado||!pode('gerenciar_eventos');
- $('local-novo').disabled=travado||!pode('gerenciar_eventos')||!$('local-novo').options.length;$('imagem-url-nova').disabled=!novo||travado||!pode('gerenciar_eventos');
+ $('local-novo').disabled=travado||!pode('gerenciar_eventos')||!$('local-novo').options.length;$('imagem-url-nova').disabled=travado||!pode('gerenciar_eventos');
  seletorLocal.sincronizar();
  $('salvar').disabled=travado||!pode('gerenciar_eventos');
  $('publicar').disabled=travado||!pode('publicar_eventos')||state.alterado||!state.publicacaoPendente;
