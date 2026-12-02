@@ -6,6 +6,16 @@ import {criarMapaCadastro} from './mapaCadastro.js';
 import {melhorarSelect} from './seletorMarca.js?v=2';
 const $=id=>document.getElementById(id),solic=criarSolicitadorCadastro({servico});
 const seletores=[['editar-local','local','locais'],['editar-marca','marca','marcas'],['local-padrao','local','locais']].map(([id,singular,plural])=>melhorarSelect($(id),{singular,plural,buscar:'Buscar '+singular,vazio:'Nenhum resultado encontrado.',marcarAlteracao:id==='local-padrao'}));
+const tipoEspaco=$('local-tipo'),listaTiposEspaco=$('tipos-local'),tiposEspaco=['Bar','Casa de shows','Praça','Clube','Espaço cultural'];
+function atualizarSugestoesTipoEspaco(){
+ const busca=tipoEspaco.value.trim().toLocaleLowerCase('pt-BR'),itens=tiposEspaco.filter(tipo=>tipo.toLocaleLowerCase('pt-BR').includes(busca));
+ listaTiposEspaco.replaceChildren(...itens.map(tipo=>{const opcao=document.createElement('button');opcao.type='button';opcao.role='option';opcao.tabIndex=0;opcao.textContent=tipo;opcao.addEventListener('pointerdown',event=>event.preventDefault());opcao.addEventListener('click',()=>{tipoEspaco.value=tipo;tipoEspaco.dispatchEvent(new Event('input',{bubbles:true}));listaTiposEspaco.hidden=true;tipoEspaco.setAttribute('aria-expanded','false');tipoEspaco.focus();});return opcao;}));
+ listaTiposEspaco.hidden=!itens.length;tipoEspaco.setAttribute('aria-expanded',String(itens.length>0));
+}
+tipoEspaco.addEventListener('focus',atualizarSugestoesTipoEspaco);tipoEspaco.addEventListener('input',atualizarSugestoesTipoEspaco);
+tipoEspaco.addEventListener('keydown',event=>{if(event.key==='ArrowDown'&&!listaTiposEspaco.hidden){event.preventDefault();listaTiposEspaco.querySelector('button')?.focus();}else if(event.key==='Escape'){listaTiposEspaco.hidden=true;tipoEspaco.setAttribute('aria-expanded','false');}});
+$('tipo-espaco-sugestoes').addEventListener('focusout',event=>{if(!event.currentTarget.contains(event.relatedTarget)){listaTiposEspaco.hidden=true;tipoEspaco.setAttribute('aria-expanded','false');}});
+document.addEventListener('pointerdown',event=>{if(!$('tipo-espaco-sugestoes').contains(event.target)){listaTiposEspaco.hidden=true;tipoEspaco.setAttribute('aria-expanded','false');}});
 const sincronizarSeletores=()=>seletores.forEach(s=>s.sincronizar());
 let autorizado=false,busy=false,epoch=0,usuario=undefined,pendente=null,mapa=null,ponto=null,locais=[],marcas=[],verificacao=0;
 let buscaEpoch=0,timerBusca=null,filaMapa=Promise.resolve(),suprimirMapa=false;

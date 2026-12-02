@@ -1,4 +1,5 @@
 import {validarParaPublicar} from './editorModelo.js?v=condicoes-1';
+import {rotuloTipoEntrada} from './entradaEvento.js?v=2';
 const chavesEvento=new Set(['titulo','data','horario','dataTermino','horarioTermino','terminoEstimado','descricao','lineup','ingresso','imagemUrl','ativo','condicoesEspeciais']);
 function conferirChaves(objeto,permitidas,caminho){
  for(const chave of Object.keys(objeto))if(!permitidas.has(chave))throw Error(`Campo não permitido em ${caminho}: ${chave}.`);
@@ -73,7 +74,7 @@ export function resumoNovoEvento({conteudo:c,marca,local}){
  let duracao='Informe início e término';
  if(!errosNovoEvento(c,'local').some(e=>['data','horario','dataTermino','horarioTermino'].includes(e.campo))){const minutos=(Date.parse(c.dataTermino+'T'+c.horarioTermino+':00Z')-Date.parse(c.data+'T'+c.horario+':00Z'))/60000;duracao=Math.floor(minutos/60)+'h'+(minutos%60?' '+minutos%60+'min':'');}
  const ingresso=c.ingresso??{},preco=ingresso.precoAPartirDe;
- return [['Evento',c.titulo?.trim()||'Título não informado'],['Marca',marca||'Não selecionada'],['Local',local||'Não selecionado'],['Início',inicio],['Término',fim],['Duração',duracao],['Atrações',[...(c.lineup?.bandas??[]),...(c.lineup?.djs??[])].join(' · ')||'Não informadas'],['Ingresso',(ingresso.tipoEntrada||'Tipo não informado')+(Number.isFinite(preco)?' · a partir de '+preco.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'')],['Link do ingresso',ingresso.link&&ingresso.link!=='em breve'?ingresso.link:'Não informado'],['Descrição',c.descricao?.trim()||'Não informada'],['Condições especiais',(c.condicoesEspeciais??[]).map(x=>(x.tipo==='aniversariante'?'Aniversariante':'Outros')+': '+x.descricao).join('\n')||'Não informadas'],['Imagem',c.imagemUrl||'Não informada'],['Após publicar',c.ativo?'Visível no catálogo':'Oculto do catálogo']];
+ return [['Evento',c.titulo?.trim()||'Título não informado'],['Marca',marca||'Não selecionada'],['Local',local||'Não selecionado'],['Início',inicio],['Término',fim],['Duração',duracao],['Atrações',[...(c.lineup?.bandas??[]),...(c.lineup?.djs??[])].join(' · ')||'Não informadas'],['Ingresso',(rotuloTipoEntrada(ingresso.tipoEntrada)||'Tipo não informado')+(Number.isFinite(preco)?' · a partir de '+preco.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'')],['Link do ingresso',ingresso.link&&ingresso.link!=='em breve'?ingresso.link:'Não informado'],['Descrição',c.descricao?.trim()||'Não informada'],['Condições especiais',(c.condicoesEspeciais??[]).map(x=>(x.tipo==='aniversariante'?'Aniversariante':'Outros')+': '+x.descricao).join('\n')||'Não informadas'],['Imagem',c.imagemUrl||'Não informada'],['Após publicar',c.ativo?'Visível no catálogo':'Oculto do catálogo']];
 }
 export function conteudoNovoEvento(){return {titulo:'',data:'',horario:'',dataTermino:'',horarioTermino:'',
  terminoEstimado:true,descricao:'',lineup:{bandas:[],djs:[]},ingresso:{tipoEntrada:'',precoAPartirDe:null,link:'em breve'},ativo:true};}

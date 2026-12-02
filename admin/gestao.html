@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
-<link rel="stylesheet" href="css/gestao.css?v=cadastro-codigo-1">
+<link rel="stylesheet" href="css/gestao.css?v=cadastro-codigo-1"><link rel="stylesheet" href="css/gestao-melhorias.css?v=1">
 <link rel="stylesheet" href="../components/modal-login.css">
 <link rel="stylesheet" href="css/navegacao.css?v=1"></head>
 <body>
@@ -16,9 +16,6 @@
 
 <div id="demo" class="demo" hidden><strong>Demonstração local</strong><p>Dados fictícios. Nenhuma alteração será enviada ao site ou ao Supabase.</p><nav aria-label="Perfis de demonstração"><a href="?perfil=administrador">Administrador</a><a href="?perfil=editor">Editor</a><a href="?perfil=publicador">Publicador</a><a href="?perfil=outra-marca">Outra marca</a></nav><p id="perfil-demo"></p></div>
 <main>
-<h1>Gestão</h1>
-<p class="apoio">Cadastre e gerencie os bailes, espaços, marcas, listas e responsáveis.</p>
-<section id="atalhos-gestao" class="gestao-atalhos" aria-label="Atalhos de cadastro" hidden></section>
 <h2>Seus eventos</h2>
 
 
@@ -39,6 +36,7 @@
 <select id="marca" hidden aria-hidden="true" tabindex="-1"></select><div class="acoes-novo-evento"><button id="novo-evento" type="button" class="novo-evento" hidden>Novo evento</button><button id="cadastro-por-codigo" type="button" class="novo-evento secundario" hidden>Cadastro por código</button></div><h2>Eventos</h2><div id="eventos" class="lista-eventos" role="group" aria-label="Escolher evento"></div></aside>
 <section id="editor" class="cartao" hidden aria-labelledby="titulo-editor">
 <div class="editor-topo"><div><p class="rotulo" id="estado-editor"></p><h2 id="titulo-editor">Editar evento</h2></div><button type="button" id="recarregar" class="secundario">Recarregar</button></div>
+<section id="resumo-fixo-evento" class="resumo-fixo-evento" aria-live="polite"><strong id="resumo-fixo-titulo"></strong><span id="resumo-fixo-data"></span><span id="alerta-evento-passado" class="aviso-data-passada" hidden>Esta data já passou. Confira se as informações estão corretas.</span></section>
 <p id="publicado" class="apoio"></p><p><a id="ver-publico" target="_blank" rel="noopener" hidden>Ver evento no site</a></p><p id="papel" class="aviso"></p>
 <form id="form-evento" novalidate>
 <section id="importar-codigo-evento" class="evento-bloco importar-codigo-evento" aria-labelledby="titulo-codigo-evento" hidden><header class="evento-bloco-topo"><span class="evento-numero" aria-hidden="true">JSON</span><div><h3 id="titulo-codigo-evento">Cadastro por código</h3><p>Cole o objeto JSON gerado pela IA. O painel valida e preenche o formulário para você revisar.</p></div></header>
@@ -46,24 +44,26 @@
 <div class="acoes"><button id="copiar-prompt-codigo" type="button" class="secundario">Copiar prompt atualizado</button><button id="baixar-prompt-codigo" type="button" class="secundario">Baixar prompt_cadastro.md</button><button id="interpretar-codigo-evento" type="button">Validar e preencher formulário</button></div><p id="status-codigo-evento" role="status" aria-live="polite"></p>
 </section>
 <nav class="evento-secoes" aria-label="Seções do evento"><a href="#evento-sobre">Sobre</a><a href="#evento-quando">Data e horários</a><a href="#evento-atracoes">Atrações</a><a href="#evento-entrada">Entrada</a><a href="#evento-arte">Arte</a></nav>
+<p id="progresso-evento" class="progresso-evento" aria-live="polite">Etapa 1 de 5: Sobre</p>
 <div id="erros-novo-evento" class="erros-cadastro" hidden role="alert"><h3 id="titulo-erros-evento" tabindex="-1">Confira antes de criar o rascunho</h3><ul id="lista-erros-evento"></ul></div>
 <fieldset id="campos"><legend class="visualmente-oculto">Conteúdo do rascunho</legend>
 <section id="evento-sobre" class="evento-bloco" aria-labelledby="titulo-sobre"><header class="evento-bloco-topo"><span class="evento-numero" aria-hidden="true">01</span><div><h3 id="titulo-sobre">Sobre o evento</h3><p>O nome e as informações que o público vai encontrar.</p></div></header>
-<div id="grupo-local-evento"><label for="local-novo">Local desta edição <span class="campo-obrigatorio">Obrigatório</span></label><select id="local-novo" required disabled></select><small id="ajuda-local-evento">A marca já sugere seu local padrão. Você pode escolher outro. Em uma edição existente, a mudança passa a valer quando a nova versão for publicada.</small></div>
 <label for="titulo">Título do evento <span class="campo-obrigatorio">Obrigatório</span></label><input id="titulo" name="titulo" required maxlength="200" placeholder="Ex.: Forró de sexta na praça">
+<div id="grupo-local-evento"><label for="local-novo">Local desta edição <span class="campo-obrigatorio">Obrigatório</span></label><select id="local-novo" required disabled></select><small id="ajuda-local-evento">A marca já sugere seu local padrão. Você pode escolher outro. Em uma edição existente, a mudança passa a valer quando a nova versão for publicada.</small></div>
 <label for="descricao">Descrição <span class="campo-opcional">Opcional</span></label><textarea id="descricao" name="descricao" rows="4" placeholder="Conte como será o baile e o que o público precisa saber."></textarea>
 </section>
 <section id="evento-quando" class="evento-bloco" aria-labelledby="titulo-quando"><header class="evento-bloco-topo"><span class="evento-numero" aria-hidden="true">02</span><div><h3 id="titulo-quando">Data e horários</h3><p>Informe o início e o término confirmados desta edição.</p></div></header>
 <div class="evento-periodos"><div class="evento-periodo"><h4>Começa</h4><label for="data">Data de início</label><input id="data" name="data" type="date" required><label for="horario">Horário de início</label><input id="horario" name="horario" type="time" required></div>
 <div class="evento-periodo"><h4>Termina</h4><label for="dataTermino">Data de término</label><input id="dataTermino" name="dataTermino" type="date" required><label for="horarioTermino">Horário de término</label><input id="horarioTermino" name="horarioTermino" type="time" required></div></div>
 <p class="apoio">Use a data do dia seguinte se o baile atravessar a meia-noite. Horários de Brasília.</p>
+<p id="previa-data-evento" class="previa-data-evento" aria-live="polite"></p>
 <p id="duracao-evento" class="aviso" hidden></p>
 <label class="check"><input id="horarios-confirmados" type="checkbox">Confirmo os horários de início e término com o produtor</label>
 </section>
 <section id="evento-atracoes" class="evento-bloco" aria-labelledby="titulo-atracoes"><header class="evento-bloco-topo"><span class="evento-numero" aria-hidden="true">03</span><div><h3 id="titulo-atracoes">Quem vai tocar?</h3><p>Adicione cada atração em uma linha. Você pode completar depois.</p></div></header>
 <div class="dupla"><div><label for="bandas">Bandas e artistas (um por linha)</label><textarea id="bandas" rows="3" placeholder="Trio da praça&#10;Convidado especial"></textarea></div><div><label for="djs">DJs (um por linha)</label><textarea id="djs" rows="3" placeholder="Nome do DJ"></textarea></div></div></section>
 <section id="evento-entrada" class="evento-bloco" aria-labelledby="titulo-entrada"><header class="evento-bloco-topo"><span class="evento-numero" aria-hidden="true">04</span><div><h3 id="titulo-entrada">Entrada e benefícios</h3><p>Explique como entrar e quais condições especiais se aplicam.</p></div></header>
-<div class="dupla"><div><label for="tipo-entrada">Tipo de entrada</label><select id="tipo-entrada"><option value="">Selecione o tipo de entrada</option><option value="Gratuito">Gratuito</option><option value="Ingresso Online">Ingresso online</option><option value="Ingresso no Local">Ingresso no local</option><option value="Cover">Cover</option><option value="__outro__">Outro tipo</option></select><div id="entrada-personalizada" hidden><label for="tipo-entrada-outro">Qual é o tipo de entrada?</label><input id="tipo-entrada-outro" disabled placeholder="Descreva o tipo de entrada"></div></div><div><label for="preco">Preço a partir de (R$)</label><input id="preco" type="number" min="0" step="0.01" placeholder="Ex.: 20,00"><small>Deixe em branco se o valor ainda não foi informado.</small></div></div>
+<div class="dupla"><div><label for="tipo-entrada">Tipo de entrada</label><select id="tipo-entrada"><option value="">Selecione o tipo de entrada</option><option value="Gratuito">Gratuito</option><option value="Ingresso Online">Ingresso online</option><option value="Ingresso no Local">Ingresso no local</option><option value="Cover">Couvert Artístico</option><option value="__outro__">Outro tipo</option></select><div id="entrada-personalizada" hidden><label for="tipo-entrada-outro">Qual é o tipo de entrada?</label><input id="tipo-entrada-outro" disabled placeholder="Descreva o tipo de entrada"></div></div><div><label for="preco">Preço a partir de (R$)</label><input id="preco" type="number" min="0" step="0.01" placeholder="Ex.: 20,00"><small>Deixe em branco se o valor ainda não foi informado.</small></div></div>
 <label for="link-ingresso">Link do ingresso <span class="campo-opcional">Opcional</span></label><input id="link-ingresso" placeholder="https://" inputmode="url"><small>Use o link de venda ou deixe em branco.</small>
 <div class="evento-beneficios"><h4>Condições especiais</h4><p class="apoio">Aniversariantes, documentos necessários, horários limite e outros benefícios.</p><div id="condicoes-lista"></div><button id="adicionar-condicao" type="button" class="secundario">+ Adicionar condição</button><section id="lista-do-evento" class="situacao" aria-labelledby="titulo-lista-evento"><h4 id="titulo-lista-evento">Lista VIP e desconto</h4><p id="lista-evento-status" role="status"></p>
 <button id="abrir-lista-evento" type="button" hidden>Criar lista deste evento</button><a id="gerenciar-lista-evento" hidden>Gerenciar lista deste evento</a><button id="atualizar-lista-evento" type="button" class="secundario" hidden>Atualizar lista</button>
@@ -78,6 +78,7 @@
 </section>
 <section id="evento-arte" class="evento-bloco" aria-labelledby="titulo-arte"><header class="evento-bloco-topo"><span class="evento-numero" aria-hidden="true">05</span><div><h3 id="titulo-arte">Arte e visibilidade</h3><p>Confira a imagem e como esta edição aparecerá no catálogo.</p></div></header>
 <div id="imagem-nova"><label for="imagem-url-nova">Alterar imagem do evento — URL HTTPS</label><input id="imagem-url-nova" type="url" placeholder="https://" maxlength="2000" disabled><p class="apoio">Cole a URL pública da nova arte. Deixe em branco para manter a imagem atual.</p></div>
+<div id="previa-imagem-container" class="previa-imagem-container" hidden><p class="apoio">Prévia da arte</p><img id="previa-imagem" alt="Prévia da nova arte do evento"></div><p id="erro-previa-imagem" class="erro" role="status" hidden>Não foi possível carregar esta imagem. Confira se a URL é pública e válida.</p>
 <div class="imagem-atual" aria-label="Imagem atual"><img id="imagem" alt="Arte atual do evento" hidden><p id="sem-imagem" class="apoio">Imagem não informada.</p></div>
 <label class="check"><input id="ativo" type="checkbox">Exibir este evento no catálogo público</label>
 </section>
@@ -95,5 +96,5 @@
 <dialog id="confirmacao" aria-labelledby="titulo-confirmacao"><h2 id="titulo-confirmacao" tabindex="-1"></h2><p id="texto-confirmacao"></p><dl id="resumo-confirmacao"></dl><div class="acoes"><button id="cancelar-confirmacao" type="button" class="secundario">Voltar</button><button id="confirmar" type="button">Confirmar</button></div></dialog>
 <dialog id="confirmacao-lista-evento" aria-labelledby="titulo-confirmacao-lista"><h2 id="titulo-confirmacao-lista">Criar lista deste evento?</h2><p id="resumo-lista-evento" class="resumo-lista-evento"></p><div class="acoes"><button id="voltar-lista-evento" type="button" class="secundario">Voltar</button><button id="confirmar-lista-evento" type="button">Criar lista</button></div></dialog>
 </main>
-<script type="module" src="js/gestao.js?v=imagem-evento-1"></script>
+<script type="module" src="js/gestao.js?v=status-card-9"></script>
 <script type="module" src="js/navegacaoGestao.js?v=lista-evento-1"></script></body></html>

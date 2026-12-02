@@ -1,0 +1,14 @@
+.resumo-fixo-evento{position:sticky;top:12px;z-index:5;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin:0 0 18px;padding:12px 16px;background:#fff;border:1px solid var(--borda);border-radius:12px;box-shadow:0 4px 14px #142f2612}
+.resumo-fixo-evento strong{font-family:var(--fonte-display);font-size:1.1rem}
+.resumo-fixo-evento>span{color:var(--cor-texto-suave)}
+.aviso-data-passada{padding:4px 9px;border-radius:999px;background:var(--cor-gold-claro);color:var(--cor-texto)!important;font-size:.85rem;font-weight:600}
+.evento-secoes a[aria-current=step]{background:var(--cor-pine);color:#fff}
+.progresso-evento{margin:8px 0;color:var(--cor-texto-suave);font-size:.85rem;font-weight:600}
+.previa-data-evento{margin:12px 0;padding:10px 12px;border-radius:8px;background:var(--cor-pine-claro);color:var(--cor-pine);font-weight:600}
+.previa-imagem-container{margin:12px 0}
+.previa-imagem-container img{display:block;width:min(100%,420px);max-height:320px;object-fit:contain;object-position:left center;border:1px solid var(--borda);border-radius:12px;background:var(--cor-paper)}
+.lista-eventos button span{display:block;font-weight:600}
+.lista-eventos button small{margin-top:4px;color:inherit;opacity:.78}
+.lista-eventos button[aria-pressed=true] small{color:#fff}
+.evento-acoes{position:sticky;bottom:8px;z-index:4;padding:12px;background:#fff;border:1px solid var(--borda);border-radius:14px;box-shadow:0 -4px 16px #142f2612}
+@media(max-width:760px){.resumo-fixo-evento{position:static}.evento-acoes{bottom:4px}.previa-imagem-container img{max-height:240px}}

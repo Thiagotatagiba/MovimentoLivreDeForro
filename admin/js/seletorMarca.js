@@ -7,7 +7,7 @@ export function filtrarMarcas(opcoes,busca){
 export function criarSeletorMarca({raiz,select,botao,busca,painel,lista,vazio,status,singular='marca',plural='marcas',aoEscolher=()=>{}}){
  let resultados=[],ativo=-1;
  function fechar(devolverFoco=false){painel.hidden=true;botao.setAttribute('aria-expanded','false');busca.setAttribute('aria-expanded','false');busca.removeAttribute('aria-activedescendant');if(devolverFoco)botao.focus();}
- function sincronizar(){botao.querySelector('span').textContent=select.selectedOptions[0]?.textContent??'Selecione uma marca';}
+ function sincronizar(){botao.querySelector('span').textContent=select.selectedOptions[0]?.textContent??'SELECIONE UMA MARCA';}
  function destacar(indice){
   ativo=indice;
   [...lista.children].forEach((el,i)=>el.classList.toggle('em-foco',i===ativo));
