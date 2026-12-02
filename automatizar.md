@@ -89,6 +89,13 @@ O exemplo é apenas demonstrativo. O painel deve continuar aplicando suas valida
 - Repetir uma tentativa de rede não cria duplicata, respeitando a idempotência atual.
 - O fluxo manual continua funcionando e nenhum dado é alterado antes da confirmação da revisão.
 
+## Manutenção obrigatória do prompt
+
+- Sempre que uma mudança no código alterar o cadastro de eventos — campos, obrigatoriedade, validações, formatos aceitos, condições especiais, atrações ou o JSON esperado — atualizar `prompt_cadastro.md` na mesma alteração para que as instruções e o exemplo continuem compatíveis com o formulário.
+- Sempre que uma marca for adicionada ou o catálogo de marcas mudar, confirmar que o prompt baixado continua trazendo a lista completa e atualizada. A lista deve ser obtida dinamicamente das marcas cadastradas no Supabase a cada download; não manter uma contagem fixa nem uma lista manual desatualizada em `prompt_cadastro.md`.
+- Ao mudar a origem ou o formato dessa lista dinâmica, atualizar também `prompt_cadastro.md` para explicar o comportamento atual e ajustar a geração do download. Verificar que o prompt resultante contém todas as marcas ativas disponíveis no catálogo.
+- Incluir ou atualizar verificações automatizadas para cobrir mudanças no contrato do JSON e na geração da lista de marcas.
+
 ## Entrega e reversão
 
 Implementar primeiro em homologação, validar o fluxo com conta autorizada e revisar as diferenças entre rascunho e catálogo público. O recurso é uma mudança de interface e validação; não deve exigir migração. Se houver problema, retirar ou desabilitar a opção de cadastro por código e reverter a alteração de interface, preservando os rascunhos já criados. Produção só deve receber a mudança pelo fluxo normal de revisão e publicação do projeto.
