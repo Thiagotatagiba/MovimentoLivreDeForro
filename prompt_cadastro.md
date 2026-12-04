@@ -24,14 +24,14 @@ Use somente estas chaves no objeto:
   "terminoEstimado": false,
   "descricao": "Descrição, se houver",
   "lineup": { "bandas": ["Atração confirmada"], "djs": ["DJ ou comitiva confirmada"] },
-  "ingresso": { "tipoEntrada": "Tipo de entrada, se informado", "precoAPartirDe": null, "link": "https://..." },
+  "ingresso": { "tipoEntrada": "Ingresso Online", "precoAPartirDe": null, "link": "https://..." },
   "imagemUrl": "https://...",
   "ativo": true,
   "condicoesEspeciais": [ { "tipo": "outros", "descricao": "Condição confirmada" } ]
 }
 ```
 
-Omita campos opcionais sem informação. Para ingresso, use `precoAPartirDe` como número quando houver preço ou `null` quando não houver. `condicoesEspeciais` aceita `tipo` igual a `aniversariante` ou `outros`. Use listas vazias para `bandas`, `djs` ou `condicoesEspeciais` quando não houver itens confirmados. `terminoEstimado` deve ser `false` somente depois de confirmado o horário de término. Não gere SQL, código executável, IDs, slugs, local ou estado de publicação.
+Para `ingresso.tipoEntrada`, use somente um destes valores: `Gratuito`, `Ingresso Online`, `Ingresso no Local` ou `Cover`. Escolha apenas quando o material confirmar claramente o tipo. Se não for possível identificar, omita `tipoEntrada` (não use `Outros` nem invente um tipo). Para ingresso, use `precoAPartirDe` como número quando houver preço ou `null` quando não houver. `condicoesEspeciais` aceita `tipo` igual a `aniversariante` ou `outros`. Use listas vazias para `bandas`, `djs` ou `condicoesEspeciais` quando não houver itens confirmados. `terminoEstimado` deve ser `false` somente depois de confirmado o horário de término. Não gere SQL, código executável, IDs, slugs, local ou estado de publicação.
 
 Na resposta final, copie para o painel apenas o objeto JSON puro, sem a linha da marca sugerida. Revise tudo antes de criar o rascunho.
 
