@@ -2,7 +2,7 @@ import {acessosMenu} from '../admin/js/navegacaoModelo.js?v=lista-evento-1';
 
 export function destinoGestao(contexto) {
   const acesso=acessosMenu(contexto);
-  if(acesso.eventos||acesso.marcas) return 'admin/gestao.html';
+  if(acesso.eventos||acesso.marcas) return 'gestao.html';
   if(acesso.listas) return 'admin/listas.html';
   if(acesso.gerentes) return 'admin/convites.html';
   return null;

@@ -13,11 +13,13 @@ export function inicializarPainelUsuario() {
   const acaoEl = document.getElementById('painel-usuario-acao');
   // Item do menu que só faz sentido pra quem está logado (pode não existir na página).
   const carteiraEl = document.getElementById('menu-carteira');
-  const atualizarGestao=criarAtalhoGestao({elemento:document.getElementById('menu-gestao-publico'),
-    carregarContexto:async()=>{
-      const {administracao}=await import('../services/administracaoService.js');
-      return administracao.carregarContexto();
-    }});
+  const carregarContexto=async()=>{
+    const {administracao}=await import('../services/administracaoService.js');
+    return administracao.carregarContexto();
+  };
+  const atalhosGestao=['menu-gestao-publico','topo-gestao'].map(id=>
+    criarAtalhoGestao({elemento:document.getElementById(id),carregarContexto}));
+  const atualizarGestao=usuario=>Promise.all(atalhosGestao.map(atualizar=>atualizar(usuario)));
   let geracao=0;
   let usuarioMenu=null;
   window.addEventListener('menu-aberto',()=>atualizarGestao(usuarioMenu));
