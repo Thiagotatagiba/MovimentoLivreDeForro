@@ -132,7 +132,7 @@ sozinho). Vale lembrar disso se um teste futuro do menu "falhar" de forma estran
 filtra "Bailes de [dia]" **na própria Home**, não navega pra outra página — bate com a
 prioridade de "poucos cliques" do `CLAUDE.md`. Seleção é exclusiva (só um dia ativo por
 vez), "Hoje" vem selecionado por padrão — o que efetivamente traz de volta a resposta
-direta a "onde tem forró hoje?" (a missão declarada do produto), só que pelo mecanismo
+direta a "onde tem forró hoje?" (a pergunta que inspirou o produto à época), só que pelo mecanismo
 do card em vez de um banner fixo como era antes da Tira de Dias existir.
 
 **Decidido explicitamente que NÃO entra agora:** indicador visual de "esse dia tem

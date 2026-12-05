@@ -1,7 +1,8 @@
 # Vai Ter Forró!
 
-Plataforma para descobrir eventos de forró pé de serra — começando pela Grande
-Vitória (ES), com arquitetura pensada para crescer para o Brasil.
+**Agenda de Forró da Grande Vitória - ES.**
+
+Seu novo jeito de saber onde tem Forró.
 
 **Site:** [vaiterforro.com.br](https://vaiterforro.com.br) · **PWA instalável** ·
 **Stack:** HTML/CSS/JavaScript puro (sem build), Supabase para autenticação e
@@ -15,7 +16,7 @@ dados de usuário, catálogo em JSON, deploy no GitHub Pages.
 
 - **Agenda** com filtro por categoria e agrupada por dia — **só eventos reais**.
 - **Busca** por marca, local ou evento na Home.
-- **Bloco "Hoje"** na Home, que responde "onde tem forró hoje?" (ou mostra o
+- **Bloco "Hoje"** na Home, que mostra os bailes de hoje (ou o
   próximo baile quando não tem).
 - **Páginas de Evento, Marca e Local** com capa curta, compartilhar, "adicionar
   ao calendário" (.ics) e rota no mapa.
