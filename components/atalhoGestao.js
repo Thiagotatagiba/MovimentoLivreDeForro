@@ -21,7 +21,7 @@ export function criarAtalhoGestao({elemento,carregarContexto}) {
       const contexto=await carregarContexto();
       if(atual!==geracao)return;
       const destino=destinoGestao(contexto);
-      if(destino){elemento.href=destino;elemento.hidden=false;}
+      if(destino){elemento.href=`/${destino.replace(/^\/+/, '')}`;elemento.hidden=false;}
     } catch { /* Unconfirmed permissions keep the shortcut hidden. */ }
   };
 }
