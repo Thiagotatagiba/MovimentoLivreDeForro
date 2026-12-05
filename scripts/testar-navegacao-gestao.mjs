@@ -21,7 +21,7 @@ test('logout and account switches invalidate pending permission checks; failure 
  pendentes[1].resolve({acessos:[]});await b;pendentes[0].resolve({administradorSistema:true});await a;
  assert.equal(elemento.hidden,true);
  pendentes.length=0;const falha=atualizar({id:'b'});pendentes.shift().reject(Error('offline'));await falha;assert.equal(elemento.hidden,true);
- const permitido=atualizar({id:'a'});pendentes.shift().resolve({administradorSistema:true});await permitido;assert.equal(elemento.hidden,false);assert.equal(elemento.href,'gestao.html');
+ const permitido=atualizar({id:'a'});pendentes.shift().resolve({administradorSistema:true});await permitido;assert.equal(elemento.hidden,false);assert.equal(elemento.href,'/gestao.html');
  const revogado=atualizar({id:'a'});assert.equal(elemento.hidden,true);pendentes.shift().resolve({acessos:[]});await revogado;assert.equal(elemento.href,undefined);
 });
 test('global has the five explicit areas and creation actions',()=>{

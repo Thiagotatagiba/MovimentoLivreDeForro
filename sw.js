@@ -14,7 +14,7 @@
 // - instalação: pré-cacheia a casca (incluindo os módulos JS), então o app
 //   instalado abre offline em vez de mostrar página vazia.
 
-const CACHE_NOME = 'vai-ter-forro-v11';
+const CACHE_NOME = 'vai-ter-forro-v12';
 
 const EH_LOCALHOST = self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1';
 
@@ -27,6 +27,12 @@ const ARQUIVOS_ESTATICOS = [
   'privacidade.html',
   'evento.html',
   'marca.html',
+  'musico.html',
+  'dj.html',
+  'professor-danca.html',
+  'banda.html',
+  'comitiva.html',
+  'escolas-projetos.html',
   'local.html',
   'perfil.html',
   'perfil-editar.html',
@@ -34,9 +40,13 @@ const ARQUIVOS_ESTATICOS = [
   'gestao.html',
   'agenda-instagram.html',
   'whatsapp-agenda.html',
+  'revisar-agenda.html',
+  'sorteios.html',
   'css/tokens.css',
   'css/base.css',
   'css/components.css',
+  'css/musico.css',
+  'css/artista.css',
   'css/perfil.css',
   'css/perfil-visualizar.css',
   'css/carteira.css',
@@ -63,6 +73,8 @@ const ARQUIVOS_ESTATICOS = [
   'js/pages/carteira.js',
   'js/pages/agenda-instagram.js',
   'js/pages/whatsapp-agenda.js',
+  'js/pages/revisar-agenda.js',
+  'js/pages/sorteios.js',
   'js/repositories/catalogoConfig.js',
   'js/repositories/catalogoAdapter.js',
   'js/repositories/catalogoSupabase.js',

@@ -1,0 +1,30 @@
+.musico { width: min(1080px, calc(100% - 40px)); margin: 0 auto; padding: 28px 0 80px; color: var(--cor-texto); }
+.musico-breadcrumb { display:flex; gap:10px; align-items:center; color:var(--cor-texto-suave); font-size:var(--tam-caption); margin-bottom:24px; }
+.musico-breadcrumb a,.musico-link { color:var(--cor-pine); text-decoration:none; }
+.musico-hero { display:grid; grid-template-columns: minmax(220px, 340px) 1fr; gap:clamp(24px,5vw,64px); align-items:center; padding:clamp(24px,5vw,56px); border-radius:24px; background:var(--cor-pine); color:var(--cor-paper-alta); }
+.musico-foto-wrap { aspect-ratio:1; overflow:hidden; border-radius:20px; background:var(--cor-pine-claro); }
+.musico-foto { width:100%;height:100%;object-fit:cover; }
+.musico-kicker { margin:0 0 10px; color:var(--cor-clay-forte); font-size:11px; font-weight:600; letter-spacing:.14em; }
+.musico-hero .musico-kicker { color:#F2BD76; }
+.musico-identidade h1 { margin:0; font-family:var(--fonte-display); font-size:clamp(38px,6vw,64px); line-height:1.05; }
+.musico-cidade { margin:14px 0 0; color:#E4EAE5; }
+.musico-resumo { max-width:580px; font-size:clamp(17px,2vw,21px); line-height:1.55; }
+.musico-tags { display:flex;flex-wrap:wrap;gap:8px;margin:18px 0; }
+.musico-tags span { padding:7px 12px;border-radius:999px;background:var(--cor-pine-claro);color:var(--cor-pine-escuro);font-size:var(--tam-caption); }
+.musico-hero .musico-tags span { background:#ffffff20;color:white; }
+.musico-acoes { display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:24px; }
+.musico-botao { display:inline-flex;justify-content:center;padding:12px 20px;border-radius:999px;background:var(--cor-clay-forte);color:white;text-decoration:none;font-weight:600; }
+.musico-hero .musico-botao { background:#F2BD76;color:#241F19; }
+.musico-hero .musico-link { color:white; }
+.musico-colunas { display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(28px,5vw,64px);margin-top:40px; }
+.musico-secao { padding:26px 0;border-bottom:1px solid var(--cor-paper-linha); }
+.musico-secao h2,.musico-contato h2,.musico-redes h2 { margin:0 0 14px;font-family:var(--fonte-display);font-size:clamp(23px,3vw,30px);color:var(--cor-pine); }
+.musico-secao>p:not(.musico-kicker),.musico-contato>p:not(.musico-kicker) { line-height:1.75;color:var(--cor-texto-suave); }
+.musico-evento { display:flex;align-items:center;gap:16px;padding:16px;background:var(--cor-paper-alta);border:1px solid var(--cor-paper-linha);border-radius:16px; }
+.musico-data { min-width:54px;text-align:center;color:var(--cor-clay-escuro); }.musico-data strong,.musico-data span { display:block; }.musico-data strong { font-size:25px; }.musico-data span {font-size:10px;letter-spacing:.1em}
+.musico-evento h3,.musico-evento p { margin:0 0 5px; }.musico-evento p,.musico-evento>a,.musico-nota { color:var(--cor-texto-suave);font-size:var(--tam-caption); }.musico-evento>a { margin-left:auto;white-space:nowrap; }
+.musico-nota { margin-top:12px; }
+.musico-contato { display:grid;gap:10px;padding:22px 0;border-bottom:1px solid var(--cor-paper-linha); }.musico-contato h2,.musico-redes h2 { margin:0 0 4px;font-family:var(--fonte-display);font-size:22px;color:var(--cor-pine); }.musico-contato a,.musico-redes a { color:var(--cor-pine);text-decoration:none;overflow-wrap:anywhere; }
+.musico-redes { display:grid;gap:12px;padding:22px 0; }.musico-redes h2 {font-size:22px}
+.musico-bandas { display:grid;gap:12px;margin-top:18px; }.musico-banda { display:flex;align-items:center;gap:14px;padding:16px;background:var(--cor-paper-alta);border:1px solid var(--cor-paper-linha);border-radius:16px; }.musico-banda-avatar { display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:var(--cor-pine-claro);color:var(--cor-pine);font-size:24px; }.musico-banda h3,.musico-banda p { margin:0 0 4px; }.musico-banda h3 { color:var(--cor-pine);font-size:17px; }.musico-banda p,.musico-banda a { color:var(--cor-texto-suave);font-size:var(--tam-caption); }.musico-banda a { text-decoration:none; }
+@media(max-width:720px) { .musico{width:min(100% - 28px,560px);padding-top:18px}.musico-hero{grid-template-columns:1fr;gap:22px;padding:22px;border-radius:20px}.musico-foto-wrap{width:min(100%,220px);aspect-ratio:1;margin:auto}.musico-identidade{text-align:center}.musico-tags,.musico-acoes{justify-content:center}.musico-colunas{grid-template-columns:1fr;margin-top:22px}.musico-lateral{display:grid;grid-template-columns:1fr}.musico-evento{align-items:flex-start;flex-wrap:wrap}.musico-evento>a{margin-left:70px} }

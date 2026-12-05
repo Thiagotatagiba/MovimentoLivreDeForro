@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorteios — Vai Ter Forró!</title><meta name="description" content="Crie e participe de sorteios da comunidade Vai Ter Forró!">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="components/modal-login.css"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#142F26">
+<style>
+.sorteios{max-width:850px;margin:0 auto;padding:var(--esp-xl) var(--esp-md)}.sorteios-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:var(--esp-lg)}.sorteios h1,.sorteios h2{font-family:Fraunces,serif}.sorteio-form,.sorteio-card,.sorteios-vazio{background:var(--cor-surface,#fff);border:1px solid var(--cor-borda,#ddd);border-radius:16px;padding:var(--esp-lg);margin:var(--esp-md) 0}.sorteio-form label{display:block;font-weight:600;margin:.9rem 0 .35rem}.sorteio-form input,.sorteio-form textarea{box-sizing:border-box;width:100%;padding:.8rem;border:1px solid var(--cor-borda,#bbb);border-radius:8px;font:inherit}.sorteio-form textarea{min-height:90px}.sorteio-form-actions{display:flex;gap:.75rem;margin-top:1rem}.sorteio-card h2{margin-top:0}.sorteio-meta{color:var(--cor-texto-suave,#666);font-size:.92rem}.sorteio-status{display:inline-block;padding:.25rem .6rem;border-radius:99px;background:#e7f0e9;color:#174532;font-size:.85rem}.sorteios-aviso{padding:1rem;background:#fff5e3;border-radius:10px}
+.sorteio-gerenciar{border-top:1px solid var(--cor-borda,#ddd);margin-top:1rem;padding-top:1rem}.sorteio-participantes{margin-top:.75rem;padding-left:1.25rem}.sorteio-acoes{display:flex;gap:.5rem;flex-wrap:wrap}
+</style>
+</head>
+<body><script src="js/barraTopo.js"></script>
+<main class="sorteios">
+<header class="sorteios-head"><div><p class="rotulo-eyebrow">Comunidade</p><h1>Sorteios</h1></div><button class="botao botao-primario" id="criar-sorteio">Criar sorteio</button></header>
+<p class="sorteios-aviso">Participar do sorteio não garante prêmio. Cada campanha deve informar suas condições e período de participação.</p>
+<section class="sorteio-form" id="form-wrap" hidden><h2>Novo sorteio</h2><form id="form-sorteio">
+<label for="titulo">Título *</label><input id="titulo" maxlength="120" required>
+<label for="premio">Prêmio *</label><input id="premio" maxlength="160" required>
+<label for="condicoes">Condições para participar *</label><textarea id="condicoes" maxlength="2000" required placeholder="Descreva claramente quem pode participar e as regras"></textarea>
+<label for="descricao">Detalhes adicionais</label><textarea id="descricao" maxlength="2000"></textarea>
+<label for="inicio">Início da participação *</label><input id="inicio" type="datetime-local" required>
+<label for="fim">Encerramento *</label><input id="fim" type="datetime-local" required>
+<div class="sorteio-form-actions"><button class="botao botao-primario" type="submit">Publicar sorteio</button><button class="botao" type="button" id="cancelar">Cancelar</button></div>
+</form></section>
+<div id="sorteios-lista" aria-live="polite"><p class="sorteios-vazio">Carregando sorteios...</p></div>
+</main><script src="js/pwa.js"></script><script type="module" src="js/pages/sorteios.js"></script></body></html>

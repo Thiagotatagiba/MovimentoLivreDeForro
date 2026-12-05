@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfil da comitiva — Vai Ter Forró!</title>
+<meta name="description" content="Conheça a comitiva, seus integrantes e encontros de forró." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/artista.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#142F26">
+<link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+</head>
+<body data-voltar-topo="agenda.html">
+<script src="js/barraTopo.js"></script>
+<main class="musico" id="conteudo-musico">
+  <nav class="musico-breadcrumb" aria-label="Navegação estrutural"><a href="agenda.html">Agenda</a><span aria-hidden="true">/</span><span>Comitiva</span></nav>
+  <header class="musico-hero">
+    <div class="musico-foto-wrap"><img class="musico-foto" src="assets/icons/icon-512.png" alt="Foto de [Nome artístico]" /></div>
+    <div class="musico-identidade">
+      <p class="musico-kicker">COMITIVA · FORRÓ</p>
+      <h1>[Nome da comitiva]</h1>
+      <p class="musico-cidade">📍 [Cidade, estado]</p>
+      <p class="musico-resumo">[Uma frase curta que apresenta a comunidade e sua relação com o forró.]</p>
+      <div class="musico-tags"><span>[Cidade / região]</span><span>[Desde 20XX]</span><span>[Aberta a novos integrantes]</span></div>
+      <div class="musico-acoes"><a class="musico-botao" href="[link de contato]">Entrar em contato</a><a class="musico-link" href="#agenda">Ver agenda ↓</a></div>
+    </div>
+  </header>
+  <div class="musico-colunas">
+    <div class="musico-principal">
+      <section class="musico-secao" aria-labelledby="sobre-titulo"><p class="musico-kicker">NOSSA HISTÓRIA</p><h2 id="sobre-titulo">Sobre a comitiva</h2><p>[Conte como a comitiva surgiu, sua história e o que une seus integrantes.]</p></section>
+      <section class="musico-secao" aria-labelledby="atividades-titulo"><p class="musico-kicker">NA ESTRADA E NO SALÃO</p><h2 id="atividades-titulo">Atividades</h2><p>[Descreva encontros, viagens, ações culturais e atividades promovidas pelo grupo.]</p><div class="musico-tags"><span>[Encontros]</span><span>[Viagens]</span><span>[Forró]</span></div></section>
+      <section class="musico-secao" aria-labelledby="integrantes-titulo"><p class="musico-kicker">QUEM FAZ PARTE</p><h2 id="integrantes-titulo">Integrantes</h2><p>[Apresente as pessoas da comitiva. A lista pode ter vários integrantes.]</p><div class="musico-bandas"><article class="musico-banda"><div class="musico-banda-avatar" aria-hidden="true">♫</div><div><h3>[Nome do integrante]</h3><p>[Integrante · desde 2022]</p><a href="[link do perfil]">Ver perfil ↗</a></div></article><article class="musico-banda"><div class="musico-banda-avatar" aria-hidden="true">♫</div><div><h3>[Outro integrante]</h3><p>[Integrante · desde 2024]</p><a href="[link do perfil]">Ver perfil ↗</a></div></article></div></section>
+      <section class="musico-secao" id="agenda" aria-labelledby="agenda-titulo"><p class="musico-kicker">AO VIVO</p><h2 id="agenda-titulo">Próximas apresentações</h2><article class="musico-evento"><div class="musico-data"><strong>00</strong><span>MÊS</span></div><div><h3>[Nome do evento]</h3><p>[Dia da semana] · [horário] · [Local, cidade]</p></div><a href="evento.html" aria-label="Ver detalhes do evento [Nome do evento]">Ver evento ↗</a></article><p class="musico-nota">A agenda será exibida quando houver apresentações cadastradas.</p></section>
+    </div>
+    <aside class="musico-lateral"><section class="musico-contato" aria-labelledby="contato-titulo"><h2 id="contato-titulo">Contato</h2><a href="mailto:[email]">[email]</a><a href="tel:[telefone]">[telefone]</a></section><section class="musico-redes"><h2>Redes sociais</h2><a href="[link do Instagram]">Instagram ↗</a><a href="[link do YouTube]">YouTube ↗</a><a href="[link do TikTok]">TikTok ↗</a><a href="[link de streaming]">Ouça os sets ↗</a></section></aside>
+  </div>
+</main>
+<script src="js/pwa.js"></script>
+</body>
+</html>

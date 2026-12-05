@@ -1,6 +1,6 @@
 # ROADMAP.md
 
-Última atualização: 2026-10-28
+Última atualização: 2026-12-04
 
 Este documento existe pra responder uma pergunta simples: **o que vem depois?**
 Prioridade é sempre de cima pra baixo — não pular etapa por parecer mais
@@ -58,21 +58,34 @@ O backlog completo, com tudo que foi auditado e o que ficou pendente, vive em
 
 ## 🔧 Em andamento / pendência imediata
 
-- [ ] **Validar a rodada no Chrome real** (o levantamento e os ajustes foram
-      feitos com render headless + testes de lógica em Node):
-      - menu lateral/drawer (foco, `inert`, Esc)
-      - login Google e magic link em produção
-      - admin gravando JSON (File System Access)
-      - instalação do PWA e cache offline
-- [ ] **Revisar a contagem social**: a política `select using (true)` de
-      `interacoes` permite listar quem favoritou o quê. Decidir entre view
-      agregada (só números) ou leitura pública documentada.
-- [ ] **Exclusão de conta** (LGPD): a página `privacidade.html` já explica e dá
-      canal, mas o fluxo automático (Edge Function) ainda não existe.
+Este bloco foi reconciliado em 2026-12-04 com as entregas administrativas
+documentadas em `docs/ESTADO_ATUAL_2026-11-15.md` e `docs/GUIA_USO_PAINEL.md`.
+Itens antigos não são considerados pendentes só por aparecerem no backlog de
+outubro. O relatório detalhado, incluindo limitações e evidências, está em
+[`docs/RELATORIO_PENDENCIAS_2026-12-04.md`](docs/RELATORIO_PENDENCIAS_2026-12-04.md).
+
+- [ ] **Auditar privacidade de `interacoes`** no projeto Supabase correto e
+      decidir se a leitura individual é pública ou se será exposta somente uma
+      agregação. Não implementar contagem social antes dessa decisão. A
+      configuração remota atual ainda precisa ser confirmada.
+- [ ] **Definir e documentar o processo de exclusão de conta (LGPD)**. A
+      exclusão automática por Edge Function não está registrada como entregue;
+      decidir se o canal manual atual basta ou especificar fluxo automatizado.
+- [ ] **Validação autenticada pelo responsável**: login Google/Magic Link em
+      produção e conferência dos recursos com a própria conta, sem compartilhar
+      credenciais. Homologação anterior não substitui essa conferência.
+- [ ] **Validar instalação e comportamento offline do PWA** em navegador real;
+      documentar limites dos dados que dependem da rede/Supabase.
+- [ ] **Reconciliar limitações do painel** (upload/substituição de imagem,
+      cadastro de aniversariante, edição de prazos de listas e e-mail). A edição
+      de marcas/locais e outras entregas posteriores podem ter superado parte
+      da lista datada de 15/11; conferir antes de abrir tarefas.
+- [ ] **Investigar o relato de navegação desktop** somente se reproduzido no
+      build atual; preservar a navegação inferior e os atalhos móveis.
 
 ---
 
-## 📌 Próximos passos (ordem de prioridade)
+## 📌 Próximos passos de produto (após fechar as pendências imediatas)
 
 1. **Entidade Festival** — Marca → Festival → Dias do Festival → Eventos
    Diários. Nunca modelar Festival como Evento único (ver `ARQUITETURA.md`).
