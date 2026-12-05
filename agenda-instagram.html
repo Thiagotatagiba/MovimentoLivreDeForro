@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142f26">
+  <title>Agenda para Instagram — Vai Ter Forró!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light;--verde:#142f26;--creme:#f5f0e5;--laranja:#e8793e;--texto:#20382d}
+    *{box-sizing:border-box}body{margin:0;background:#e9e5dc;color:var(--texto);font-family:'Work Sans',sans-serif;overflow-x:hidden}
+    .controles{width:min(980px,calc(100% - 32px));margin:20px auto 30px;padding:18px 22px;display:grid;grid-template-columns:minmax(190px,auto) 1fr auto;grid-template-areas:"modo formato datas" "acoes acoes acoes" "status status status";align-items:center;gap:16px 22px;background:#fffdf8;border:1px solid #e5ddcc;border-radius:18px;box-shadow:0 6px 22px #20382d0d}.grupo-agenda{grid-area:modo;display:grid;grid-template-columns:auto auto;align-items:center;gap:10px 14px}.grupo-formato{grid-area:formato}.grupo-datas{grid-area:datas}.acoes-controles{grid-area:acoes;justify-content:center;padding-top:14px;border-top:1px solid #eee9df}.controles .status{grid-area:status}.grupo-modo{display:inline-flex;align-items:center;gap:4px;padding:4px;background:#eee9df;border-radius:12px}.grupo-agenda{grid-area:modo;display:grid;grid-template-columns:auto auto;align-items:center;gap:10px 14px;flex:0 0 auto}.grupo-formato{grid-area:formato;flex:0 0 auto;justify-self:center}.acoes-controles{flex:0 0 auto}.grupo-agenda .grupo-datas{padding:0;border:0;justify-content:flex-start}.grupo-agenda .grupo-datas:has(#rotulo-data-final:not([hidden])){padding-top:2px}.grupo-modo button{border:0;background:transparent;color:#526358;padding:9px 14px;min-height:38px;border-radius:9px;font:600 14px 'Work Sans',sans-serif;cursor:pointer}.grupo-modo button.ativo{background:var(--verde)!important;color:#fff!important;box-shadow:0 2px 6px #142f2626}.grupo-modo button:not(.ativo){background:transparent!important;color:#526358!important;box-shadow:none!important}.grupo-formato,.grupo-datas{grid-area:datas;display:flex;align-items:center;gap:10px}.grupo-datas{grid-area:datas;display:flex;align-items:center;gap:10px}.campo-data[hidden]{display:none}.campo-data{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#526358}.acoes-controles{grid-area:acoes;display:flex;gap:8px;justify-content:center;padding-top:14px;border-top:1px solid #eee9df}.controles .status{grid-area:status;flex-basis:100%}
+    .controles button,.controles a{border:0;border-radius:999px;padding:12px 18px;background:var(--verde);color:white;font:600 14px 'Work Sans',sans-serif;text-decoration:none;cursor:pointer;min-height:44px}
+    .chave-formato{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--texto)}.chave-formato input{position:absolute;opacity:0;width:1px;height:1px}.trilho-formato{position:relative;width:52px;height:30px;border-radius:999px;background:#c9c2b4;cursor:pointer;transition:background .2s}.trilho-formato:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}.chave-formato input:checked+.trilho-formato{background:var(--verde)}.chave-formato input:checked+.trilho-formato:after{transform:translateX(22px)}.chave-formato input:focus-visible+.trilho-formato{outline:3px solid var(--laranja);outline-offset:2px}.controles input{min-height:44px;padding:8px 12px;border:1px solid #cfc6b5;border-radius:10px;background:#fffdf8;font:500 15px 'Work Sans',sans-serif;color:var(--texto)}
+    .controles a{background:white;color:var(--verde)}.status{font-size:14px;text-align:center}
+    .poster{width:1080px;height:1350px;margin:0 auto 32px;padding:82px 78px;overflow:hidden;position:relative;background:var(--creme);display:flex;flex-direction:column;flex:none;zoom:var(--poster-scale, 1)}
+    .poster.poster--story{height:1920px}.poster.poster--export{zoom:1!important;margin:0 auto 32px!important}
+    .poster:before{content:'';position:absolute;width:600px;height:600px;border:1px solid #d8cdb6;border-radius:50%;right:-300px;top:-270px}
+    .marca{display:grid;grid-template-columns:64px auto;grid-template-rows:auto auto;column-gap:16px;row-gap:6px;align-items:center;width:max-content;font-size:28px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--verde)}.marca img{width:64px;height:64px;object-fit:contain;grid-column:1;grid-row:1/3}.marca-nome{grid-column:2;grid-row:1}.localizacao-marca{display:flex;align-items:center;gap:9px;grid-column:2;grid-row:2;font-size:23px;font-weight:500;letter-spacing:.02em;text-transform:none;color:#53675b}.localizacao-marca svg{width:26px;height:26px;flex:none}
+    .topo{position:relative;z-index:1;margin-top:92px}.eyebrow{color:var(--laranja);font-size:32px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+    h1{font:700 116px/1 'Fraunces',serif;color:var(--verde);margin:20px 0 16px;letter-spacing:-.035em}.subtitulo{font-size:36px;color:#66766a;margin:0}
+    .lista{position:relative;z-index:1;margin-top:68px;display:grid;gap:24px}.evento{padding:32px 34px;background:#fffdf8;border:1px solid #e5ddcc;border-radius:22px;display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:12px;row-gap:20px;align-items:center}
+    .hora{font:600 40px 'Fraunces',serif;color:var(--laranja);grid-column:1;grid-row:1/3}.info-evento{grid-column:2;grid-row:1;min-width:0}.nome{font:600 44px/1.08 'Fraunces',serif;color:var(--verde);margin:0;white-space:normal;overflow-wrap:anywhere}.detalhe{grid-column:2;grid-row:2;justify-self:start;align-self:center;font-size:23px;line-height:1.25;color:#53675b;margin:0}.selo{font-size:23px;font-weight:700;color:var(--laranja);margin-top:12px}.separador-dia{position:relative;z-index:1;margin:30px 0 0;padding-bottom:8px;border-bottom:1px solid #d8cdb6;color:var(--verde);font:600 32px/1.2 'Fraunces',serif}.poster--periodo h1{font-size:58px;margin:6px 0 12px;padding-bottom:10px;border-bottom:4px solid var(--laranja);width:max-content;max-width:100%}.poster--periodo .topo{margin-top:38px}.poster--periodo .lista{margin-top:24px;gap:18px}.poster--periodo .separador-dia{margin-top:44px;padding-bottom:12px}.poster--periodo .separador-dia:first-child{margin-top:0}.poster--periodo .separador-dia .dia-nome{display:inline;font-size:40px;line-height:1.08}.poster--periodo .separador-dia .dia-data{display:inline;margin:0 0 0 10px;font:700 22px/1.2 'Work Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--laranja);vertical-align:baseline}.poster--periodo .hora-periodo{color:var(--laranja)}.poster--periodo .evento{grid-template-columns:minmax(0,1fr) auto;padding:24px 24px;column-gap:8px;row-gap:12px;border-radius:16px}.poster--periodo .info-evento{grid-column:1;grid-row:1}.poster--periodo .nome{font-size:34px;line-height:1.05;padding:0;border:0;width:auto;max-width:none;margin:0}.poster--periodo .detalhe{grid-column:1;grid-row:2;font-size:20px;line-height:1.15;max-width:none!important}.poster--periodo .tag-entrada{grid-column:2;grid-row:2;padding:7px 10px;font-size:16px;max-width:190px}.poster--periodo .selo{font-size:18px;margin-top:6px}
+    .tag-entrada{grid-column:2;grid-row:2;justify-self:end;align-self:center;max-width:230px;padding:12px 16px;border:1px solid #d8cdb6;border-radius:999px;color:var(--verde);font-size:20px;font-weight:600;text-align:center;line-height:1.2}.evento:has(.tag-entrada) .detalhe{max-width:calc(100% - 250px)}.vazio{padding:42px;background:#fffdf8;border-radius:18px;font-size:36px;line-height:1.35}.rodape{position:relative;margin-top:auto;padding:24px 0 0;border-top:1px solid #d8cdb6;display:flex;align-items:center;column-gap:16px;color:#526358;font-size:24px}.arroba{font-weight:700;color:var(--verde);text-align:right;white-space:nowrap;margin-left:auto}
+    .paginas{display:flex;flex-direction:column;align-items:center;width:100%}.rodape{display:flex;justify-content:space-between;align-items:center;gap:16px}.rodape .arroba{margin-left:auto}.pagina-numero{display:none}
+    .modal-preview[hidden]{display:none}.modal-preview{position:fixed;inset:0;z-index:20;background:rgba(10,20,16,.92);display:flex;align-items:center;justify-content:center;gap:20px;padding:24px}.modal-preview img{display:block;max-height:calc(100dvh - 48px);max-width:min(70vw,calc((100dvh - 48px)*.5625));aspect-ratio:auto;object-fit:contain;background:var(--creme);box-shadow:0 12px 48px #0008}.modal-preview button{border:0;border-radius:50%;width:48px;height:48px;background:#fff;color:var(--verde);font-size:32px;cursor:pointer}.modal-preview .fechar-preview{position:absolute;top:18px;right:18px}.modal-preview #contador-preview{position:absolute;bottom:14px;color:white;font-size:14px}
+    @media(max-width:1100px){.paginas{display:flex;width:100%;padding:0 12px;overflow-x:hidden;align-items:flex-start}.poster{margin-left:auto;margin-right:auto}}
+    @media(max-width:700px){.controles{width:calc(100% - 20px);max-width:none;margin:12px 10px 20px;padding:14px;justify-content:center;border-radius:16px;gap:12px}.grupo-agenda{flex:1 1 100%;grid-template-columns:1fr;justify-items:center}.grupo-agenda .grupo-modo{justify-content:center}.grupo-agenda .grupo-datas{width:auto;padding:0;border:0;display:flex;flex-wrap:wrap;justify-content:center}.grupo-formato{flex:1 1 auto;justify-content:center}.campo-data{display:grid;gap:5px}.acoes-controles{width:100%;display:grid;grid-template-columns:1fr 1fr}.controles button,.controles a{grid-column:auto;text-align:center}.controles .status{grid-column:1/-1}.controles label{font-size:14px}.chave-formato{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--texto)}.chave-formato input{position:absolute;opacity:0;width:1px;height:1px}.trilho-formato{position:relative;width:52px;height:30px;border-radius:999px;background:#c9c2b4;cursor:pointer;transition:background .2s}.trilho-formato:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}.chave-formato input:checked+.trilho-formato{background:var(--verde)}.chave-formato input:checked+.trilho-formato:after{transform:translateX(22px)}.chave-formato input:focus-visible+.trilho-formato{outline:3px solid var(--laranja);outline-offset:2px}.controles input{width:100%;min-width:0}.controles button,.controles a{grid-column:1/-1;text-align:center}.status{grid-column:1/-1}.evento{grid-template-columns:112px minmax(0,1fr);column-gap:12px;row-gap:16px;padding:22px}.nome{font-size:40px;white-space:normal}.detalhe{font-size:20px}.evento:has(.tag-entrada) .detalhe{max-width:calc(100% - 200px)}.tag-entrada{grid-column:2;justify-self:end;margin-top:0;font-size:18px}.rodape{padding-top:20px;font-size:19px}.pagina-numero{font-size:15px;margin-top:4px}.arroba{font-size:19px}}
+
+    /* Painel de edição independente da arte exportada. */
+    .controles{width:min(1000px,calc(100% - 32px));max-width:none;margin:18px auto 28px;padding:18px 22px;display:grid;grid-template-columns:auto auto;grid-template-areas:"agenda formato" "acoes acoes" "status status";justify-content:center;align-items:center;column-gap:30px;row-gap:14px;background:#fffdf8;border:1px solid #e5ddcc;border-radius:18px;box-shadow:0 6px 22px #20382d0d}
+    .grupo-agenda{grid-area:agenda;display:flex;flex-direction:column;align-items:center;gap:10px}
+    .grupo-formato{grid-area:formato;justify-self:center}
+    .grupo-datas,.grupo-agenda .grupo-datas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0;border:0}
+    .acoes-controles{grid-area:acoes;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:14px 0 0;border-top:1px solid #eee9df}
+    .controles .status{grid-area:status;text-align:center}
+    @media(max-width:700px){.controles{width:calc(100% - 20px);margin:10px auto 20px;padding:16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"agenda" "formato" "acoes" "status";gap:14px}.grupo-agenda{width:100%}.grupo-datas,.grupo-agenda .grupo-datas{width:100%;display:flex;flex-wrap:wrap}.acoes-controles{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.acoes-controles a{grid-column:1/-1}.acoes-controles button,.acoes-controles a{width:100%;white-space:normal}.grupo-formato{justify-self:center}}
+    .controles{grid-template-columns:minmax(0,1.6fr) minmax(220px,.7fr);grid-template-areas:"titulo titulo" "agenda formato" "acoes acoes";justify-content:stretch;gap:18px 22px;padding:24px 28px}
+    .controles-titulo{grid-area:titulo;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid #e5ddcc}
+    .controles-sobretitulo{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--laranja)}
+    .controles-titulo h2{margin:4px 0 0;font:600 27px/1.1 'Fraunces',serif;color:var(--verde)}
+    .controles .voltar-site{min-height:auto;padding:8px 0;background:none;color:#526358;font-size:13px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+    .grupo-agenda,.grupo-formato{min-width:0;min-height:120px;padding:16px 18px;border-radius:14px;background:#f6f2e9;align-items:flex-start;justify-self:stretch}
+    .grupo-agenda{display:flex;flex-direction:column;gap:12px}.grupo-formato{display:flex;flex-direction:column;gap:18px}
+    .rotulo-grupo{font-size:12px;font-weight:700;letter-spacing:.04em;color:#526358}
+    .grupo-modo{align-self:flex-start}.grupo-datas,.grupo-agenda .grupo-datas{justify-content:flex-start}
+    .campo-data{flex-wrap:wrap}.campo-data input{width:165px;max-width:100%}
+    .chave-formato{position:relative;gap:12px}.chave-formato input{left:0;top:0;clip-path:inset(50%)}.chave-formato small{font-size:11px;font-weight:500;color:#66766a}
+    .acoes-controles{justify-content:flex-end;align-items:center;flex-wrap:wrap;padding-top:16px}
+    .acoes-controles button{white-space:nowrap}.acoes-controles #visualizar{background:#eef0e9;color:var(--verde)}
+    .acoes-controles #baixar{background:var(--verde);color:#fff}
+    .acoes-controles .status{grid-area:auto;margin-right:auto;text-align:left;font-size:13px;color:#526358}
+    @media(max-width:700px){.controles{width:calc(100% - 20px);grid-template-columns:minmax(0,1fr);grid-template-areas:"titulo" "agenda" "formato" "acoes";padding:18px;gap:12px}.controles-titulo h2{font-size:24px}.grupo-agenda,.grupo-formato{min-height:0;padding:14px}.grupo-datas,.grupo-agenda .grupo-datas{width:100%;justify-content:flex-start}.campo-data{flex:1 1 150px;display:flex;align-items:flex-start;flex-direction:column}.campo-data input{width:100%}.acoes-controles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.acoes-controles .status{grid-column:1/-1;grid-row:1;margin:0 0 3px}.acoes-controles button{width:100%;white-space:normal}.controles .voltar-site{font-size:12px}}
+    @media(max-width:380px){.controles-titulo{align-items:flex-start;flex-direction:column;gap:6px}.acoes-controles{grid-template-columns:1fr}}
+    @media(min-width:1000px){.grupo-agenda{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:16px;row-gap:9px;min-height:120px;padding:14px 18px}.grupo-agenda>.rotulo-grupo{grid-column:1/-1}.grupo-agenda .grupo-modo{grid-column:1;grid-row:2}.grupo-agenda .grupo-datas{grid-column:2;grid-row:2;flex-wrap:nowrap;gap:8px}.grupo-agenda .campo-data{flex-wrap:nowrap;gap:5px}.grupo-agenda .campo-data input{width:140px}}
+  </style>
+</head>
+<body>
+  <header class="controles" aria-label="Configura&ccedil;&atilde;o da arte">
+    <div class="controles-titulo"><div><span class="controles-sobretitulo">Vai Ter Forr&oacute;!</span><h2>Criar arte da agenda</h2></div><a class="voltar-site" href="index.html">Voltar para o site</a></div>
+    <div class="grupo-agenda">
+      <span class="rotulo-grupo">1. Escolha os eventos</span>
+      <div class="grupo-modo" role="group" aria-label="Tipo de agenda">
+        <button id="modo-dia" type="button" aria-pressed="true">Um dia</button>
+        <button id="modo-periodo" type="button" aria-pressed="false">Per&iacute;odo</button>
+      </div>
+      <div class="grupo-datas">
+        <label class="campo-data" for="data-escolhida"><span id="rotulo-data-inicio">Dia:</span><input id="data-escolhida" type="date"></label>
+        <label class="campo-data" for="data-final" id="rotulo-data-final" hidden><span>At&eacute;:</span><input id="data-final" type="date"></label>
+      </div>
+    </div>
+    <div class="grupo-formato"><span class="rotulo-grupo">2. Formato da arte</span><label class="chave-formato" for="formato-arte"><span>Feed <small>4:5</small></span><input id="formato-arte" type="checkbox" role="switch" aria-label="Formato da arte: Feed ou Story"><span class="trilho-formato" aria-hidden="true"></span><span>Story <small>9:16</small></span></label></div>
+    <div class="acoes-controles"><button id="visualizar" type="button">Visualizar imagem</button><button id="baixar" type="button">Baixar PNG</button><span class="status" id="status" role="status" aria-live="polite">Carregando agenda&hellip;</span></div>
+  </header>
+  <div class="modal-preview" id="modal-preview" hidden role="dialog" aria-modal="true" aria-label="Pré-visualização da arte">
+    <button class="fechar-preview" id="fechar-preview" type="button" aria-label="Fechar pré-visualização">×</button>
+    <button class="nav-preview" id="anterior-preview" type="button" aria-label="Página anterior">‹</button>
+    <img id="imagem-preview" alt="Pré-visualização da arte dos forrós">
+    <button class="nav-preview" id="proxima-preview" type="button" aria-label="Próxima página">›</button>
+    <span id="contador-preview"></span>
+  </div>
+  <div class="paginas" id="paginas"><main class="poster" id="poster" aria-label="Arte dos forrós selecionados">
+    <div class="marca"><img src="assets/icons/logo-64.png" alt=""><span class="marca-nome">Vai Ter Forró!</span><span class="localizacao-marca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Grande Vitória - ES</span></span></div>
+    <header class="topo"><div class="eyebrow" id="data">Data selecionada</div><h1>Forró</h1><p class="subtitulo" id="subtitulo">Agenda de eventos</p></header>
+    <section class="lista" id="lista"></section>
+    <footer class="rodape"><span>Salva e chama a turma ✳</span><span class="arroba">vaiterforro.com.br</span><span class="pagina-numero"></span></footer>
+  </main></div>
+  <script type="module" src="js/pages/agenda-instagram.js"></script>
+</body>
+</html>
+
+
+
+
+

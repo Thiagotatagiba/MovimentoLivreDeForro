@@ -52,6 +52,7 @@
         '<a href="agenda.html"' + atual('agenda.html') + '>Agenda</a>' +
         '<a href="favoritos.html"' + atual('favoritos.html') + '>Favoritos</a>' +
         '<a href="perfil.html"' + atual('perfil.html') + '>Perfil</a>' +
+        '<a id="topo-gestao" hidden>Gestão</a>' +
       '</nav>' +
       iconeDireita +
     '</div>';
