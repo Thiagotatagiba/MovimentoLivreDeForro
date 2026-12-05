@@ -1,4 +1,4 @@
-﻿import { listarEventosPorData } from '../services/eventoService.js';
+import { listarEventosPorData, listarEventosParaSugestao } from '../services/eventoService.js';
 import { capitalizar, formatarDataCompleta, paraISOLocal, inicioDoDia, escaparHtml } from '../utils/format.js';
 import { horarioEvento, situacaoEvento } from '../utils/eventoPublico.js';
 
@@ -9,7 +9,11 @@ const status = document.getElementById('status');
 const poster = document.getElementById('poster');
 const paginas = document.getElementById('paginas');
 const seletorData = document.getElementById('data-escolhida');
-const botaoCarregar = document.getElementById('carregar-dia');
+const modoAgenda = document.getElementById('modo-agenda');
+const formatoArte = document.getElementById('formato-arte');
+const seletorDataFinal = document.getElementById('data-final');
+const rotuloDataInicio = document.getElementById('rotulo-data-inicio');
+const rotuloDataFinal = document.getElementById('rotulo-data-final');
 const modalPreview = document.getElementById('modal-preview');
 const imagemPreview = document.getElementById('imagem-preview');
 const contadorPreview = document.getElementById('contador-preview');
@@ -17,14 +21,47 @@ let imagensPreview = [];
 let indicePreview = 0;
 let dataSelecionada = paraISOLocal(inicioDoDia());
 
+function ajustarEscalaPoster() {
+  const alturaPoster = formatoArte.checked ? 1920 : 1350;
+  const escalaLargura = (window.innerWidth - 48) / 1080;
+  const escalaAltura = (window.innerHeight - 48) / alturaPoster;
+  const escala = Math.min(1, escalaLargura, escalaAltura);
+  paginas.querySelectorAll('.poster').forEach((arte) => { arte.classList.toggle('poster--story', formatoArte.checked); arte.style.setProperty('--poster-scale', escala); });
+}
+
+formatoArte.addEventListener('change', ajustarEscalaPoster);
+window.addEventListener('resize', ajustarEscalaPoster);
+ajustarEscalaPoster();
+
 seletorData.value = dataSelecionada;
 await carregarData(dataSelecionada);
-botaoCarregar.addEventListener('click', () => seletorData.value && carregarData(seletorData.value));
-seletorData.addEventListener('change', () => seletorData.value && carregarData(seletorData.value));
+modoAgenda.addEventListener('change', () => {
+  const periodo = modoAgenda.value === 'periodo';
+  seletorDataFinal.hidden = rotuloDataFinal.hidden = !periodo;
+  rotuloDataInicio.textContent = periodo ? 'De:' : 'Dia:';
+  if (periodo) {
+    if (!seletorDataFinal.value || seletorDataFinal.value < seletorData.value) seletorDataFinal.value = seletorData.value;
+    carregarPeriodo(seletorData.value, seletorDataFinal.value);
+  } else if (seletorData.value) carregarData(seletorData.value);
+});
+seletorData.addEventListener('change', () => {
+  if (!seletorData.value) return;
+  if (modoAgenda.value === 'periodo') {
+    if (!seletorDataFinal.value || seletorDataFinal.value < seletorData.value) seletorDataFinal.value = seletorData.value;
+    carregarPeriodo(seletorData.value, seletorDataFinal.value);
+  } else carregarData(seletorData.value);
+});
+seletorDataFinal.addEventListener('change', () => {
+  if (modoAgenda.value === 'periodo' && seletorData.value && seletorDataFinal.value) {
+    carregarPeriodo(seletorData.value, seletorDataFinal.value);
+  }
+});
 
 async function carregarData(data) {
+  poster.classList.remove('poster--periodo');
   dataSelecionada = data;
   const rotuloData = capitalizar(formatarDataCompleta(data));
+  [...paginas.querySelectorAll('.poster:not(#poster)')].forEach((pagina) => pagina.remove());
   const dataSemDiaSemana = rotuloData.replace(/^[^,]+,\s*/, '');
   dataEl.textContent = dataSemDiaSemana;
   const diaSemana = capitalizar(new Intl.DateTimeFormat('pt-BR', { weekday: 'long', timeZone: 'UTC' }).format(new Date(`${data}T12:00:00Z`)));
@@ -32,7 +69,6 @@ async function carregarData(data) {
   [...paginas.querySelectorAll('.poster:not(#poster)')].forEach((pagina) => pagina.remove());
   lista.replaceChildren();
   status.textContent = 'Carregando agenda…';
-  botaoCarregar.disabled = true;
   try {
   const eventos = await listarEventosPorData(data);
   if (eventos.length) {
@@ -59,10 +95,59 @@ async function carregarData(data) {
   lista.innerHTML = '<div class="vazio">Não foi possível carregar a agenda. Tente novamente mais tarde.</div>';
   status.textContent = 'Falha ao carregar agenda';
   } finally {
-    botaoCarregar.disabled = false;
   }
 }
 
+async function carregarPeriodo(inicio, fim) {
+  if (!inicio || !fim || inicio > fim) {
+    status.textContent = 'Informe um período válido, com a data inicial antes da final.';
+    return;
+  }
+  poster.classList.add('poster--periodo');
+  status.textContent = 'Carregando eventos do período…';
+  [...paginas.querySelectorAll('.poster:not(#poster)')].forEach((pagina) => pagina.remove());
+  try {
+    // Inclui datas passadas: listarAgendaOrdenada filtra tudo que antecede hoje.
+    const eventos = (await listarEventosParaSugestao())
+      .filter((evento) => evento.data >= inicio && evento.data <= fim)
+      .sort((a, b) => a.data.localeCompare(b.data) || String(a.horario ?? '').localeCompare(String(b.horario ?? '')));
+    lista.replaceChildren();
+    poster.querySelector('#data').textContent = '';
+    poster.querySelector('h1').textContent = 'Agenda do Forró';
+    poster.querySelector('.subtitulo').textContent = '';
+    poster.setAttribute('data-data-arte', inicio);
+    if (!eventos.length) {
+      lista.innerHTML = '<div class="vazio">Nenhum baile cadastrado nesse período.</div>';
+      status.textContent = 'Nenhum evento encontrado nesse período.';
+      return;
+    }
+    const grupos = new Map();
+    eventos.forEach((evento) => {
+      if (!grupos.has(evento.data)) grupos.set(evento.data, []);
+      grupos.get(evento.data).push(evento);
+    });
+    const cards = [...grupos.entries()].flatMap(([data, eventosDia]) => {
+      const dia = capitalizar(new Intl.DateTimeFormat('pt-BR', { weekday: 'long', timeZone: 'UTC' }).format(new Date(`${data}T12:00:00Z`)));
+      const dataCurta = formatarDataCompleta(data).replace(/^[^,]+,\s*/, '');
+      return [`<h2 class="separador-dia"><span class="dia-nome">${escaparHtml(dia)}</span><span class="dia-data">${escaparHtml(dataCurta)}</span></h2>`, ...eventosDia.map((evento) => criarCard(evento))];
+    });
+    lista.innerHTML = cards.join('');
+    dividirEmPaginas(cards);
+    status.textContent = `Agenda do Forró pronta: ${grupos.size} ${grupos.size === 1 ? 'dia' : 'dias'}.`;
+  } catch (erro) {
+    console.error('Falha ao carregar período:', erro);
+    status.textContent = 'Não foi possível carregar o período.';
+  } finally {
+  }
+}
+
+function criarCard(evento) {
+  return `<article class="evento">
+    <div class="info-evento"><h2 class="nome">${escaparHtml(evento.horario ? `${horarioEvento({ horario: evento.horario })} - ${evento.marca?.nome ?? evento.titulo}` : (evento.marca?.nome ?? evento.titulo))}</h2>${situacaoEvento(evento) ? `<div class="selo">${escaparHtml(situacaoEvento(evento))}</div>` : ''}</div>
+    <p class="detalhe">${escaparHtml(evento.local?.cidade ?? evento.marca?.cidadeBase ?? 'Cidade a confirmar')}${evento.local?.nome ? ` &middot; ${escaparHtml(evento.local.nome)}` : ''}</p>
+    ${evento.ingresso?.tipoEntrada ? `<span class="tag-entrada">${escaparHtml(evento.ingresso.tipoEntrada)}</span>` : ''}
+  </article>`;
+}
 document.getElementById('visualizar').addEventListener('click', async () => {
   const botao = document.getElementById('visualizar');
   botao.disabled = true;
@@ -125,33 +210,43 @@ function dividirEmPaginas(htmlCards) {
   let paginaAtual = poster;
   let listaAtual = listaInicial;
 
-  htmlCards.forEach((html) => {
-    const recipiente = document.createElement('div');
-    recipiente.innerHTML = html;
-    const card = recipiente.firstElementChild;
-    listaAtual.append(card);
+  for (let indice = 0; indice < htmlCards.length; indice += 1) {
+    const bloco = document.createElement('div');
+    bloco.innerHTML = htmlCards[indice];
+    const primeiro = bloco.firstElementChild;
+    const itensBloco = [primeiro];
+    if (poster.classList.contains('poster--periodo') && primeiro.matches('.separador-dia') && htmlCards[indice + 1]) {
+      const proximo = document.createElement('div');
+      proximo.innerHTML = htmlCards[indice + 1];
+      itensBloco.push(proximo.firstElementChild);
+      indice += 1;
+    }
+
+    itensBloco.forEach((item) => listaAtual.append(item));
     const limite = paginaAtual.querySelector('.rodape').getBoundingClientRect().top;
-    if (card.getBoundingClientRect().bottom > limite - 24) {
-      card.remove();
+    const fimBloco = itensBloco.at(-1).getBoundingClientRect().bottom;
+    if (fimBloco > limite - 24) {
+      itensBloco.forEach((item) => item.remove());
       const novaPagina = modelo.cloneNode(true);
       novaPagina.style.position = 'relative';
       novaPagina.style.left = '';
       novaPagina.style.top = '';
       novaPagina.querySelector('h1').textContent = paginaAtual.querySelector('h1').textContent;
       novaPagina.querySelector('.subtitulo').textContent = subtitulo.textContent;
-      novaPagina.querySelector('#lista').append(card);
+      itensBloco.forEach((item) => novaPagina.querySelector('#lista').append(item));
       paginas.append(novaPagina);
       todasPaginas.push(novaPagina);
       paginaAtual = novaPagina;
       listaAtual = novaPagina.querySelector('#lista');
     }
-  });
+  }
 
   modelo.remove();
   todasPaginas.forEach((pagina, indice) => {
     pagina.querySelector('.pagina-numero').textContent = todasPaginas.length > 1 ? `${indice + 1}/${todasPaginas.length}` : '';
     pagina.setAttribute('aria-label', `Arte dos forrós de hoje, página ${indice + 1}`);
   });
+  ajustarEscalaPoster();
 }
 
 
@@ -161,9 +256,16 @@ async function gerarImagens() {
   await document.fonts.ready;
   const artes = [...paginas.querySelectorAll('.poster')];
   const imagens = [];
-  for (const arte of artes) {
-    const canvas = await html2canvas(arte, { scale: 2, backgroundColor: '#f5f0e5', width: 1080, height: 1350, windowWidth: 1080, windowHeight: 1350 });
-    imagens.push(canvas.toDataURL('image/png'));
+  artes.forEach((arte) => arte.classList.add('poster--export'));
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  try {
+    for (const arte of artes) {
+      const canvas = await html2canvas(arte, { scale: 2, backgroundColor: '#f5f0e5', width: 1080, height: formatoArte.checked ? 1920 : 1350, windowWidth: 1080, windowHeight: formatoArte.checked ? 1920 : 1350 });
+      imagens.push(canvas.toDataURL('image/png'));
+    }
+  } finally {
+    artes.forEach((arte) => arte.classList.remove('poster--export'));
+    ajustarEscalaPoster();
   }
   return imagens;
 }
@@ -184,5 +286,8 @@ function fecharPreview() {
   modalPreview.hidden = true;
   document.body.style.overflow = '';
 }
+
+
+
 
 

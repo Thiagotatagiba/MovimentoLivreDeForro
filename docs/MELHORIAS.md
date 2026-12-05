@@ -1,4 +1,21 @@
-# MELHORIAS.md — Backlog completo do Vai Ter Forró!
+# MELHORIAS.md — Backlog histórico e itens a revalidar do Vai Ter Forró!
+
+> **Reconciliação em 2026-12-04:** esta auditoria de 2026-10-26/28 é uma linha
+> de base histórica, não uma lista de defeitos atuais. Várias tarefas P0/P1/P2
+> foram entregues em outubro e o painel/catálogo evoluiu em novembro. Não
+> implementar itens abaixo sem confirmar o estado no código e nos registros de
+> publicação. O roadmap atual fica em [`../ROADMAP.md`](../ROADMAP.md); a
+> reconciliação e os itens que ainda precisam de decisão/validação estão em
+> [`RELATORIO_PENDENCIAS_2026-12-04.md`](RELATORIO_PENDENCIAS_2026-12-04.md).
+>
+> **Pendente confirmado por documentação:** exclusão automática de conta não
+> está registrada como entregue; envio/agendamento automático de e-mail está
+> desligado e depende de configuração em homologação; CSV de listas não foi
+> aprovado; recorrência automática foi deliberadamente removida. **A confirmar**
+> no ambiente atual: policy de leitura de `interacoes`, login de produção pelo
+> responsável, PWA offline, limitações do painel e relato de navegação desktop.
+> Os demais IDs preservam a auditoria original e não significam que a tarefa
+> continua aberta.
 
 > Auditoria feita em **2026-10-26** sobre o commit `e99d6f9` (branch `main`,
 > sincronizada com `origin/main`). Levantamento por leitura de código,
