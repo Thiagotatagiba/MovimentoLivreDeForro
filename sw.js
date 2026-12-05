@@ -2,10 +2,9 @@
 //
 // Estratégia (revisada em 2026-10-28 — ver MELHORIAS.md, TEC-01/TEC-02):
 //
-// - same-origin estático (HTML/CSS/JS/ícones): stale-while-revalidate.
-//   Serve o cache na hora e atualiza em background. Resolve o problema de
-//   deploy antigo ficar "congelado" até alguém trocar CACHE_NOME à mão, sem
-//   perder a velocidade de abrir offline.
+// - HTML/CSS/JS: rede primeiro, cache como fallback offline. Assim um deploy
+//   novo não fica escondido pela versão antiga do menu ou das páginas.
+// - demais arquivos estáticos: stale-while-revalidate.
 // - dados (data/*.json): network-only — agenda desatualizada é pior que nada.
 // - cross-origin (Supabase, Google Fonts, esm.sh): network-only, sem cache.
 //   Antes, TODO GET fora de /data/ era cacheado, incluindo chamadas do
@@ -14,7 +13,7 @@
 // - instalação: pré-cacheia a casca (incluindo os módulos JS), então o app
 //   instalado abre offline em vez de mostrar página vazia.
 
-const CACHE_NOME = 'vai-ter-forro-v12';
+const CACHE_NOME = 'vai-ter-forro-v13';
 
 const EH_LOCALHOST = self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1';
 
@@ -159,8 +158,30 @@ self.addEventListener('fetch', (evento) => {
     return;
   }
 
+  if (request.mode === 'navigate' || /\.(?:html|css|js)$/.test(url.pathname)) {
+    evento.respondWith(responderRedePrimeiro(request));
+    return;
+  }
+
   evento.respondWith(responderComCache(evento));
 });
+
+async function responderRedePrimeiro(request) {
+  const cache = await caches.open(CACHE_NOME);
+  try {
+    const resposta = await fetch(request);
+    if (resposta.ok) await cache.put(request, resposta.clone()).catch(() => {});
+    return resposta;
+  } catch {
+    const anterior = await cache.match(request, { ignoreSearch: true });
+    if (anterior) return anterior;
+    if (request.mode === 'navigate') {
+      const home = await cache.match('index.html');
+      if (home) return home;
+    }
+    return Response.error();
+  }
+}
 
 async function responderComCache(evento) {
   const { request } = evento;
