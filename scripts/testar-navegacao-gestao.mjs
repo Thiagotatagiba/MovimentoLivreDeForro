@@ -3,8 +3,8 @@ import {acessosMenu,itensGestao,destinoAtalho} from '../admin/js/navegacaoModelo
 import {destinoGestao,criarAtalhoGestao} from '../components/atalhoGestao.js';
 
 test('public menu uses panel permissions and routes list-only accounts directly to lists',()=>{
- assert.equal(destinoGestao({administradorSistema:true}),'admin/gestao.html');
- for(const permissao of ['gerenciar_eventos','publicar_eventos'])assert.equal(destinoGestao({acessos:[{permissoes:[permissao]}]}),'admin/gestao.html');
+ assert.equal(destinoGestao({administradorSistema:true}),'gestao.html');
+ for(const permissao of ['gerenciar_eventos','publicar_eventos'])assert.equal(destinoGestao({acessos:[{permissoes:[permissao]}]}),'gestao.html');
  for(const permissao of ['gerenciar_listas','consultar_listas'])assert.equal(destinoGestao({acessos:[{permissoes:[permissao]}]}),'admin/listas.html');
  assert.equal(destinoGestao({acessos:[{administrador:true}]}),'admin/convites.html');
  assert.equal(destinoGestao({acessos:[],user_metadata:{administradorSistema:true}}),null);
@@ -21,7 +21,7 @@ test('logout and account switches invalidate pending permission checks; failure 
  pendentes[1].resolve({acessos:[]});await b;pendentes[0].resolve({administradorSistema:true});await a;
  assert.equal(elemento.hidden,true);
  pendentes.length=0;const falha=atualizar({id:'b'});pendentes.shift().reject(Error('offline'));await falha;assert.equal(elemento.hidden,true);
- const permitido=atualizar({id:'a'});pendentes.shift().resolve({administradorSistema:true});await permitido;assert.equal(elemento.hidden,false);assert.equal(elemento.href,'admin/gestao.html');
+ const permitido=atualizar({id:'a'});pendentes.shift().resolve({administradorSistema:true});await permitido;assert.equal(elemento.hidden,false);assert.equal(elemento.href,'gestao.html');
  const revogado=atualizar({id:'a'});assert.equal(elemento.hidden,true);pendentes.shift().resolve({acessos:[]});await revogado;assert.equal(elemento.href,undefined);
 });
 test('global has the five explicit areas and creation actions',()=>{

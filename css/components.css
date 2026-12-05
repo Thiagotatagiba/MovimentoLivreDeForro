@@ -89,6 +89,7 @@
   font-weight: 600;
   opacity: 0.85;
 }
+.barra-topo-nav a[hidden] { display: none; }
 
 .barra-topo-nav a:hover { background: rgba(245, 239, 225, 0.12); opacity: 1; }
 .barra-topo-nav a[aria-current="page"] { background: rgba(245, 239, 225, 0.16); opacity: 1; }

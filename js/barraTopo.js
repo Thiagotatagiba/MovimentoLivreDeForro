@@ -53,6 +53,7 @@
         '<a href="agenda.html"' + atual('agenda.html') + '>Eventos</a>' +
         '<a href="favoritos.html"' + atual('favoritos.html') + '>Favoritos</a>' +
         '<a href="perfil.html"' + atual('perfil.html') + '>Meu Perfil</a>' +
+        '<a id="topo-gestao" hidden>Gestão</a>' +
         '<button type="button" class="barra-topo-menu botao-menu-global" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-lateral">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>' +
           '<span>Menu</span>' +
