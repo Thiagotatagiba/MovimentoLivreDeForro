@@ -6,7 +6,7 @@ export function acessosMenu(contexto){
   gerentes:global||marcas.some(m=>m.administrador===true)};
 }
 export const itensGestao=[
- {id:'eventos',nome:'Eventos',url:'gestao.html',acao:'Cadastrar evento',novo:'gestao.html?acao=novo',descricao:'Crie uma edição com data, horário, atrações e ingresso. Depois revise e publique.'},
+ {id:'eventos',nome:'Eventos',url:'cadastro_eventos.html',acao:'Cadastrar evento',novo:'cadastro_eventos.html?acao=novo',descricao:'Crie uma edição com data, horário, atrações e ingresso. Depois revise e publique.'},
  {id:'locais',nome:'Locais',url:'cadastros.html?aba=local',acao:'Cadastrar local',novo:'cadastros.html?aba=local',descricao:'Cadastre o espaço, confira o endereço no mapa ou edite um local existente.'},
  {id:'marcas',nome:'Marcas',url:'cadastros.html?aba=marca',acao:'Cadastrar marca',novo:'cadastros.html?aba=marca',descricao:'Cadastre a marca do baile e escolha seu local padrão.'},
  {id:'listas',nome:'Listas',url:'listas.html',acao:'Gerenciar listas',novo:'listas.html',descricao:'Acompanhe listas e inscrições de todos os eventos. Para criar uma lista, abra o evento publicado.'},

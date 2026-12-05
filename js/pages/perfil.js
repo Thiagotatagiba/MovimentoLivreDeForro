@@ -126,7 +126,22 @@ function renderizar(usuario, perfil) {
 
 async function carregar() {
   mostrarEstado('carregando');
-  const usuario = await obterUsuarioAtual();
+  const idSolicitado = new URLSearchParams(window.location.search).get('id');
+  const usuario = idSolicitado ? null : await obterUsuarioAtual();
+
+  if (idSolicitado) {
+    try {
+      const { data, error } = await (await import('../../data/supabaseClient.js')).supabase.rpc('perfis_publicos_por_ids', { ids: [idSolicitado] });
+      if (error || !data?.length) { mostrarEstado('bloqueado'); return; }
+      const publico = data[0];
+      renderizar({ email: '' }, { ...publico, apelido: [publico.nome, publico.sobrenome].filter(Boolean).join(' ') });
+      // Em links públicos escondemos qualquer campo que não seja nome.
+      ['itemLocalizacao','itemInstagram','itemWhatsapp','itemNascimento','itemGenero'].forEach(k => { if (els[k]) els[k].hidden = true; });
+      document.querySelector('.perfil-card-botao-editar')?.remove();
+      mostrarEstado('visualizacao');
+      return;
+    } catch (erro) { console.error('Não foi possível carregar perfil público:', erro); mostrarEstado('bloqueado'); return; }
+  }
 
   if (!usuario) {
     mostrarEstado('bloqueado');

@@ -9,7 +9,8 @@ const status = document.getElementById('status');
 const poster = document.getElementById('poster');
 const paginas = document.getElementById('paginas');
 const seletorData = document.getElementById('data-escolhida');
-const modoAgenda = document.getElementById('modo-agenda');
+const botaoModoDia = document.getElementById('modo-dia');
+const botaoModoPeriodo = document.getElementById('modo-periodo');
 const formatoArte = document.getElementById('formato-arte');
 const seletorDataFinal = document.getElementById('data-final');
 const rotuloDataInicio = document.getElementById('rotulo-data-inicio');
@@ -35,24 +36,42 @@ ajustarEscalaPoster();
 
 seletorData.value = dataSelecionada;
 await carregarData(dataSelecionada);
-modoAgenda.addEventListener('change', () => {
-  const periodo = modoAgenda.value === 'periodo';
-  seletorDataFinal.hidden = rotuloDataFinal.hidden = !periodo;
+let modoSelecionado = 'dia';
+function selecionarModoVisual(modo) {
+  const periodo = modo === 'periodo';
+  botaoModoDia.classList.toggle('ativo', !periodo);
+  botaoModoPeriodo.classList.toggle('ativo', periodo);
+  botaoModoDia.setAttribute('aria-pressed', String(!periodo));
+  botaoModoPeriodo.setAttribute('aria-pressed', String(periodo));
+}
+function selecionarModo(modo) {
+  modoSelecionado = modo;
+  const periodo = modo === 'periodo';
+  botaoModoDia.setAttribute('aria-pressed', String(!periodo));
+  botaoModoDia.classList.toggle('ativo', !periodo);
+  botaoModoPeriodo.setAttribute('aria-pressed', String(periodo));
+  botaoModoPeriodo.classList.toggle('ativo', periodo);
+  rotuloDataFinal.hidden = !periodo;
+  seletorDataFinal.hidden = !periodo;
   rotuloDataInicio.textContent = periodo ? 'De:' : 'Dia:';
+  document.querySelector('.grupo-datas').classList.toggle('grupo-datas--periodo', periodo);
   if (periodo) {
     if (!seletorDataFinal.value || seletorDataFinal.value < seletorData.value) seletorDataFinal.value = seletorData.value;
     carregarPeriodo(seletorData.value, seletorDataFinal.value);
   } else if (seletorData.value) carregarData(seletorData.value);
-});
+}
+botaoModoDia.addEventListener('click', () => selecionarModo('dia'));
+botaoModoPeriodo.addEventListener('click', () => selecionarModo('periodo'));
+selecionarModoVisual('dia');
 seletorData.addEventListener('change', () => {
   if (!seletorData.value) return;
-  if (modoAgenda.value === 'periodo') {
+  if (modoSelecionado === 'periodo') {
     if (!seletorDataFinal.value || seletorDataFinal.value < seletorData.value) seletorDataFinal.value = seletorData.value;
     carregarPeriodo(seletorData.value, seletorDataFinal.value);
   } else carregarData(seletorData.value);
 });
 seletorDataFinal.addEventListener('change', () => {
-  if (modoAgenda.value === 'periodo' && seletorData.value && seletorDataFinal.value) {
+  if (modoSelecionado === 'periodo' && seletorData.value && seletorDataFinal.value) {
     carregarPeriodo(seletorData.value, seletorDataFinal.value);
   }
 });
@@ -89,7 +108,7 @@ async function carregarData(data) {
     document.querySelector('#poster h1').innerHTML = 'Sem bailes<br>neste dia';
     subtitulo.textContent = 'Escolha outra data para ver os forrós';
   }
-  status.textContent = `${eventos.length} ${eventos.length === 1 ? 'evento' : 'eventos'} carregados`;
+  status.textContent = `${eventos.length} ${eventos.length === 1 ? 'evento carregado' : 'eventos carregados'}`;
 } catch (erro) {
   console.error('Não foi possível carregar os forrós da data selecionada:', erro);
   lista.innerHTML = '<div class="vazio">Não foi possível carregar a agenda. Tente novamente mais tarde.</div>';
@@ -143,7 +162,7 @@ async function carregarPeriodo(inicio, fim) {
 
 function criarCard(evento) {
   return `<article class="evento">
-    <div class="info-evento"><h2 class="nome">${escaparHtml(evento.horario ? `${horarioEvento({ horario: evento.horario })} - ${evento.marca?.nome ?? evento.titulo}` : (evento.marca?.nome ?? evento.titulo))}</h2>${situacaoEvento(evento) ? `<div class="selo">${escaparHtml(situacaoEvento(evento))}</div>` : ''}</div>
+    <div class="info-evento"><h2 class="nome">${evento.horario ? `<span class="hora-periodo">${escaparHtml(horarioEvento({ horario: evento.horario }))}</span> - ` : ''}${escaparHtml(evento.marca?.nome ?? evento.titulo)}</h2>${situacaoEvento(evento) ? `<div class="selo">${escaparHtml(situacaoEvento(evento))}</div>` : ''}</div>
     <p class="detalhe">${escaparHtml(evento.local?.cidade ?? evento.marca?.cidadeBase ?? 'Cidade a confirmar')}${evento.local?.nome ? ` &middot; ${escaparHtml(evento.local.nome)}` : ''}</p>
     ${evento.ingresso?.tipoEntrada ? `<span class="tag-entrada">${escaparHtml(evento.ingresso.tipoEntrada)}</span>` : ''}
   </article>`;
@@ -190,7 +209,7 @@ document.getElementById('baixar').addEventListener('click', async (evento) => {
     status.textContent = 'Não foi possível gerar a imagem. Confira sua conexão e tente novamente.';
   } finally {
     botao.disabled = false;
-    botao.textContent = 'Baixar imagem PNG';
+    botao.textContent = 'Baixar PNG';
   }
 });
 

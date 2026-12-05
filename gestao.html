@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#142f26">
+  <title>Gestão — Vai Ter Forró!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light;--verde:#142f26;--creme:#f5f0e5;--laranja:#e8793e;--texto:#20382d}
+    *{box-sizing:border-box}
+    body{min-height:100vh;margin:0;background:var(--creme);color:var(--texto);font-family:'Work Sans',sans-serif}
+    .topo{max-width:1120px;margin:auto;padding:28px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .marca{display:inline-flex;align-items:center;gap:12px;color:var(--verde);text-decoration:none;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .marca img{width:42px;height:42px;object-fit:contain}
+    .voltar{color:#526358;font-size:14px;text-underline-offset:3px}
+    main{max-width:1120px;margin:36px auto 0;padding:0 24px 80px}
+    .chamada{max-width:680px;margin-bottom:36px}
+    .sobretitulo{color:var(--laranja);font-size:12px;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
+    h1{margin:12px 0 10px;color:var(--verde);font:700 clamp(48px,7vw,76px)/1 'Fraunces',serif;letter-spacing:-.04em}
+    .chamada p{margin:0;color:#526358;font-size:17px;line-height:1.5}
+    .opcoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .opcao{min-height:260px;padding:30px;display:flex;flex-direction:column;align-items:flex-start;border:1px solid #e5ddcc;border-radius:22px;background:#fffdf8;color:var(--texto);text-decoration:none;box-shadow:0 8px 24px #142f2608;transition:transform .2s,box-shadow .2s,border-color .2s}
+    .opcao:hover{transform:translateY(-3px);border-color:#d8cdb6;box-shadow:0 14px 30px #142f2618}
+    .opcao:focus-visible,.marca:focus-visible,.voltar:focus-visible{outline:3px solid var(--laranja);outline-offset:4px}
+    .icone{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#f7e9d7;color:var(--laranja);font-size:26px;font-weight:700}
+    .opcao h2{margin:24px 0 8px;color:var(--verde);font:600 34px/1.1 'Fraunces',serif}
+    .opcao p{margin:0;color:#526358;font-size:15px;line-height:1.5}
+    .acao{margin-top:auto;padding-top:24px;color:var(--verde);font-size:14px;font-weight:700}
+    .acao::after{content:' →';color:var(--laranja)}
+    @media(max-width:640px){.topo{padding:20px 18px}.marca{font-size:12px}.marca img{width:36px;height:36px}main{margin-top:24px;padding:0 18px 50px}.chamada{margin-bottom:26px}.opcoes{grid-template-columns:1fr;gap:14px}.opcao{min-height:220px;padding:24px}.opcao h2{margin-top:18px;font-size:30px}}
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html"><img src="assets/icons/logo-64.png" alt="">Vai Ter Forró!</a>
+    <a class="voltar" href="index.html">Voltar ao site</a>
+  </header>
+  <main>
+    <div class="chamada">
+      <span class="sobretitulo">Ferramentas</span>
+      <h1>Gestão</h1>
+      <p>Escolha o que deseja fazer.</p>
+    </div>
+    <nav class="opcoes" aria-label="Ferramentas de gestão">
+      <a class="opcao" href="admin/index.html">
+        <span class="icone" aria-hidden="true">+</span>
+        <h2>Cadastro</h2>
+        <p>Cadastre e edite eventos, marcas e locais.</p>
+        <span class="acao">Abrir cadastro</span>
+      </a>
+      <a class="opcao" href="agenda-instagram.html">
+        <span class="icone" aria-hidden="true">✳</span>
+        <h2>Gerar Postagem</h2>
+        <p>Crie artes da agenda para o feed ou os stories.</p>
+        <span class="acao">Criar arte</span>
+      </a>
+      <a class="opcao" href="whatsapp-agenda.html">
+        <span class="icone" aria-hidden="true">💬</span>
+        <h2>Compartilhar no WhatsApp</h2>
+        <p>Monte uma lista de bailes por período, pronta para copiar ou enviar.</p>
+        <span class="acao">Preparar mensagem</span>
+      </a>
+    </nav>
+  </main>
+</body>
+</html>

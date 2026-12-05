@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#142f26">
+  <title>Agenda para WhatsApp — Vai Ter Forró!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--verde:#142f26;--creme:#f5f0e5;--laranja:#e8793e;--texto:#20382d}*{box-sizing:border-box}body{margin:0;background:#e9e5dc;color:var(--texto);font-family:'Work Sans',sans-serif}.topo{max-width:1000px;margin:auto;padding:22px;display:flex;justify-content:space-between;align-items:center}.marca{display:flex;align-items:center;gap:10px;color:var(--verde);font-size:14px;font-weight:700;letter-spacing:.1em;text-decoration:none;text-transform:uppercase}.marca img{width:42px;height:42px;object-fit:contain}.topo>a:last-child{color:#526358;font-size:14px}main{width:min(1000px,calc(100% - 32px));margin:10px auto 50px;padding:28px;background:#fffdf8;border:1px solid #e5ddcc;border-radius:20px;box-shadow:0 8px 28px #20382d0c}.intro{margin-bottom:24px}.intro span{color:var(--laranja);font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}h1{margin:8px 0;color:var(--verde);font:700 clamp(34px,5vw,48px)/1.08 'Fraunces',serif}.intro p{margin:0;color:#526358}.datas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:18px}.datas label{display:grid;gap:6px;color:#526358;font-size:13px;font-weight:600}.datas input{min-height:44px;padding:8px 12px;border:1px solid #cfc6b5;border-radius:10px;background:#fff;font:500 15px 'Work Sans',sans-serif;color:var(--texto)}.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.acoes button{min-height:44px;padding:11px 18px;border:0;border-radius:999px;background:var(--verde);color:white;font:600 14px 'Work Sans',sans-serif;cursor:pointer}.acoes button.secundario{background:#eef0e9;color:var(--verde)}.status{min-height:22px;color:#526358;font-size:13px}.resultado{width:100%;min-height:300px;padding:20px;border:1px solid #ded6c6;border-radius:14px;background:#fff;font:400 16px/1.65 'Work Sans',sans-serif;color:#26382f;resize:vertical}.nota{margin:10px 0 0;color:#66766a;font-size:12px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:600px){main{padding:20px}.datas{display:grid;grid-template-columns:1fr 1fr}.datas label{min-width:0}.datas input{width:100%}.acoes{display:grid;grid-template-columns:1fr}.resultado{min-height:360px}}
+  </style>
+</head>
+<body>
+  <header class="topo"><a class="marca" href="index.html"><img src="assets/icons/logo-64.png" alt="">Vai Ter Forró!</a><a href="gestao.html">Voltar à Gestão</a></header>
+  <main>
+    <section class="intro"><span>Compartilhe a programação</span><h1>Agenda para WhatsApp</h1><p>Escolha o período e prepare uma mensagem para enviar à turma.</p></section>
+    <section class="datas" aria-label="Período da agenda"><label for="data-inicio">De<input id="data-inicio" type="date"></label><label for="data-fim">Até<input id="data-fim" type="date"></label></section>
+    <div class="acoes"><button id="copiar" type="button" class="secundario">Copiar texto</button><button id="compartilhar" type="button">Compartilhar no WhatsApp</button></div>
+    <p class="status" id="status" role="status" aria-live="polite">Carregando agenda…</p>
+    <label class="sr" for="mensagem">Mensagem da agenda</label><textarea class="resultado" id="mensagem" spellcheck="true"></textarea>
+    <p class="nota">Os links de Instagram aparecem quando estiverem cadastrados na marca. Você pode editar o texto antes de compartilhar.</p>
+  </main>
+  <script type="module" src="js/pages/whatsapp-agenda.js"></script>
+</body>
+</html>
