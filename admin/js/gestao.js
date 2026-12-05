@@ -1,12 +1,12 @@
 import {dependencias as deps} from './gestaoDependencias.js?v=menu-1';
-import {criarEditor,validarParaPublicar} from './editorModelo.js?v=menu-1';
-import {imagemDoEvento} from '../../js/utils/format.js';
-import {criarNovoEvento,conteudoNovoEvento,errosNovoEvento,resumoNovoEvento,interpretarCodigoEvento} from './novoEventoModelo.js?v=cadastro-codigo-1';
+import {criarEditor,validarParaPublicar,mesmoConteudo} from './editorModelo.js?v=status-card-1';
+import {imagemDoEvento,formatarDataCompleta,formatarHora,paraData} from '../../js/utils/format.js';
+import {criarNovoEvento,conteudoNovoEvento,errosNovoEvento,resumoNovoEvento,interpretarCodigoEvento} from './novoEventoModelo.js?v=rotulo-couvert-1';
 import {criarServicoListasVip} from '../../services/listasVipService.js';
 import {criarSolicitadorVip,mensagemErroVip} from '../../js/utils/vipModelo.js';
 import {eventoDaBusca,estadoListaNoEvento} from './listaNoEventoModelo.js?v=1';
-import {criarSeletorMarca,melhorarSelect} from './seletorMarca.js?v=2';
-import {estadoTipoEntrada,lerTipoEntrada} from './entradaEvento.js?v=1';
+import {criarSeletorMarca,melhorarSelect} from './seletorMarca.js?v=marca-placeholder-1';
+import {estadoTipoEntrada,lerTipoEntrada,rotuloTipoEntrada} from './entradaEvento.js?v=2';
 import {criarLeitorCatalogo} from '../../js/repositories/catalogoRepository.js';
 const $=id=>document.getElementById(id);
 const seletorMarca=criarSeletorMarca({raiz:$('seletor-marca'),select:$('marca'),botao:$('marca-abrir'),busca:$('marca-busca'),painel:$('marca-painel'),lista:$('marcas-opcoes'),vazio:$('marca-vazia'),status:$('marca-resultados')});
@@ -102,7 +102,8 @@ function lerForm(){
    precoAPartirDe:$('preco').value===''?null:Number($('preco').value),
    link:$('link-ingresso').value.trim()||'em breve'},ativo:$('ativo').checked};
  if(!novo){const legado=$('local-novo').selectedOptions[0]?.dataset.legado;if(legado)conteudo.localId=legado;}
- if(novo){const url=$('imagem-url-nova').value.trim();if(url)conteudo.imagemUrl=url;else delete conteudo.imagemUrl;}
+ const urlImagem=$('imagem-url-nova').value.trim();
+ if(urlImagem)conteudo.imagemUrl=urlImagem;else if(novo)delete conteudo.imagemUrl;
  return conteudo;
 }
 function preencherLocais(conteudo,eventoId=null){
@@ -129,7 +130,7 @@ function escreverForm(c){
  $('bandas').value=(c.lineup?.bandas??[]).join('\n');$('djs').value=(c.lineup?.djs??[]).join('\n');
  const entrada=estadoTipoEntrada(c.ingresso?.tipoEntrada??'');$('tipo-entrada').value=entrada.opcao;$('tipo-entrada-outro').value=entrada.outro;atualizarTipoEntrada();$('preco').value=c.ingresso?.precoAPartirDe??'';
  $('link-ingresso').value=c.ingresso?.link==='em breve'?'':c.ingresso?.link??'';$('ativo').checked=!!c.ativo;
- if(novo)$('imagem-url-nova').value=c.imagemUrl??'';
+ $('imagem-url-nova').value=c.imagemUrl??'';
  const imagem=imagemDoEvento(c);$('imagem').hidden=!imagem;$('sem-imagem').hidden=!!imagem;
  if(imagem) $('imagem').src=new URL(imagem,new URL('../',location.href)).href; else $('imagem').removeAttribute('src');
 }
@@ -137,30 +138,29 @@ function atualizar(){
  $('marca').disabled=busy;seletorMarca.desabilitar(busy);
  $('novo-evento').hidden=deps.demonstracao||!pode('gerenciar_eventos');$('novo-evento').disabled=busy;
  $('cadastro-por-codigo').hidden=deps.demonstracao||!pode('gerenciar_eventos');$('cadastro-por-codigo').disabled=busy;
- $('imagem-nova').hidden=!novo;$('cancelar-novo').hidden=!novo;$('cancelar-novo').disabled=busy;
- $('salvar').textContent=novo?'Revisar novo evento':'Salvar rascunho';$('recarregar').hidden=novo;
+ $('imagem-nova').hidden=false;$('cancelar-novo').hidden=!novo;$('cancelar-novo').disabled=busy;
+ $('recarregar').hidden=novo;
  for(const button of $('eventos').querySelectorAll('button')) button.disabled=busy;
  const state=editor?.estado();
+ $('salvar').textContent=novo?'Revisar novo evento':state?.alterado?'Salvar alterações':'Salvar rascunho';
  $('importar-codigo-evento').hidden=!novo||!modoCodigo;$('interpretar-codigo-evento').disabled=busy;$('copiar-prompt-codigo').disabled=busy;
- $('resumo-novo-evento').hidden=!novo;$('duracao-evento').hidden=!novo;
+ $('resumo-novo-evento').hidden=!novo;$('duracao-evento').hidden=!novo;atualizarPreviaData();atualizarPreviaImagem();
  if(novo&&state){const linhas=linhasNovoEvento(state.conteudo);escreverResumo($('dados-resumo-evento'),linhas.slice(0,8));$('duracao-evento').textContent='Duração desta edição: '+linhas.find(([r])=>r==='Duração')[1]+'. Horários de Brasília.';errosCadastro(state.conteudo);}
  atualizarListaDoEvento(state);
  if(!state?.snapshot) return;
  const s=state.snapshot,travado=busy||!!state.conflito;
  if(!deps.demonstracao){const url=new URL(location.href);if(s.evento.id){url.searchParams.set('evento',s.evento.id);url.searchParams.delete('acao');}else if(novo){url.searchParams.delete('evento');url.searchParams.set('acao','novo');}if(url.href!==location.href)history.replaceState(null,'',url.href);}
- for(const b of $('eventos').querySelectorAll('button'))if(b.dataset.id===s.evento.id){
-  const titulo=s.evento.versao?.conteudo.titulo??s.conteudo.titulo??s.evento.slug,data=dataDoEvento({...s.evento,rascunho:{conteudo:s.conteudo}});
-  b.dataset.titulo=titulo;b.dataset.data=data;b.querySelector('span').textContent=titulo;b.querySelector('.data-evento').textContent=rotuloDataEvento(data);ordenarListaEventos();
- }
+ for(const b of $('eventos').querySelectorAll('button'))if(b.dataset.id===s.evento.id)
+  atualizarBotaoEvento(b,{...s.evento,rascunho:s.rascunho?{conteudo:s.conteudo}:null});
  $('campos').disabled=travado||!pode('gerenciar_eventos');
- $('local-novo').disabled=travado||!pode('gerenciar_eventos')||!$('local-novo').options.length;$('imagem-url-nova').disabled=!novo||travado||!pode('gerenciar_eventos');
+ $('local-novo').disabled=travado||!pode('gerenciar_eventos')||!$('local-novo').options.length;$('imagem-url-nova').disabled=travado||!pode('gerenciar_eventos');
  seletorLocal.sincronizar();
  $('salvar').disabled=travado||!pode('gerenciar_eventos');
  $('publicar').disabled=travado||!pode('publicar_eventos')||state.alterado||!state.publicacaoPendente;
  $('recarregar').disabled=busy;
  $('situacao').disabled=travado||!pode('publicar_eventos')||!s.evento.versao_publicada_id||state.alterado;
  $('alterar-situacao').disabled=$('situacao').disabled;
- $('titulo-editor').textContent=state.conteudo.titulo||s.evento.slug;
+ $('titulo-editor').textContent=state.conteudo.titulo||s.evento.slug;atualizarResumoFixo(state);
  $('estado-editor').textContent=novo?'Novo evento · ainda não salvo':s.rascunho?'Rascunho · revisão '+s.revisao:'Versão publicada · sem rascunho';
  $('publicado').textContent=s.evento.versao?
   'Publicada: '+s.evento.versao.conteudo.titulo+' · versão '+s.evento.versao.numero+' · '+rotuloSituacao(s.evento.versao.situacao):
@@ -181,7 +181,7 @@ function valor(campo,value){
  if(campo==='terminoEstimado')return value?'Horário estimado':'Horário confirmado';
  if(campo==='condicoesEspeciais')return value.map(c=>(c.tipo==='aniversariante'?'Aniversariante':'Outros')+': '+c.descricao).join('\n')||'Nenhuma condição especial';
  if(campo==='lineup')return [...(value.bandas??[]),...(value.djs??[])].join('\n')||'Nenhuma atração informada';
- if(campo==='ingresso')return [value.tipoEntrada,value.precoAPartirDe==null?'Valor não informado':
+ if(campo==='ingresso')return [rotuloTipoEntrada(value.tipoEntrada),value.precoAPartirDe==null?'Valor não informado':
   Number(value.precoAPartirDe).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),value.link].filter(Boolean).join('\n');
  return String(value);
 }
@@ -225,14 +225,39 @@ function aceitarTroca(){
  return (!listaFormAlterado&&!editor?.estado().alterado&&!codigoDigitado&&!(novo&&$('local-novo').value))||window.confirm('Há alterações não salvas. Deseja descartá-las e continuar?');
 }
 function sairModoNovo(){novo=false;modoCodigo=false;tentouCriar=false;errosCadastro({});criacao?.limpar();criacao=null;}
-function dataDoEvento(e){return e.versao?.conteudo?.data??e.rascunho?.conteudo?.data??e.conteudo?.data??'';}
-function rotuloDataEvento(data){if(!/^\d{4}-\d{2}-\d{2}$/.test(data))return 'Data não informada';const [ano,mes,dia]=data.split('-');return `${dia}/${mes}/${ano}`;}
-function ordenarListaEventos(){const botoes=[...$('eventos').querySelectorAll('button')];botoes.sort((a,b)=>b.dataset.data.localeCompare(a.dataset.data)||a.dataset.titulo.localeCompare(b.dataset.titulo,'pt-BR'));$('eventos').append(...botoes);}
 function botaoEvento(e){
- const b=document.createElement('button'),titulo=e.versao?.conteudo.titulo??e.rascunho?.conteudo?.titulo??e.slug,data=dataDoEvento(e);
- b.type='button';b.dataset.id=e.id;b.dataset.data=data;b.dataset.titulo=titulo;b.setAttribute('aria-pressed','false');
- const nome=document.createElement('span'),dataEl=document.createElement('small');nome.textContent=titulo;dataEl.className='data-evento';dataEl.textContent=rotuloDataEvento(data);b.append(nome,dataEl);
- b.addEventListener('click',()=>abrirEvento(e.id));return b;
+ const b=document.createElement('button');b.type='button';b.dataset.id=e.id;b.setAttribute('aria-pressed','false');
+ b.addEventListener('click',()=>abrirEvento(e.id));atualizarBotaoEvento(b,e);return b;
+}
+function formatarDataEvento(iso){const [ano,mes,dia]=iso.split('-');return `${dia}/${mes}/${ano}`;}
+function atualizarBotaoEvento(b,e){
+ const conteudo=e.rascunho?.conteudo??e.versao?.conteudo??{},data=conteudo.data??'';
+ const rascunhoPendente=!!e.rascunho&&(!e.versao||!mesmoConteudo(e.rascunho.conteudo,e.versao.conteudo));
+ b.dataset.data=data;b.dataset.status=rascunhoPendente?'Rascunho para publicar':e.estado_publicacao==='publicado'?'Publicado':e.estado_publicacao==='arquivado'?'Arquivado':'Sem publicação';
+ const titulo=document.createElement('span'),detalhe=document.createElement('small');titulo.textContent=conteudo.titulo??e.slug;detalhe.textContent=[data?formatarDataEvento(data):'Data não informada',b.dataset.status].join(' · ');b.replaceChildren(titulo,detalhe);
+}
+function atualizarResumoFixo(state){
+ const conteudo=state.conteudo??{},data=conteudo.data??'',hora=conteudo.horario??'',local=locais.find(item=>item.id===$('local-novo').value)?.nome;
+ $('resumo-fixo-titulo').textContent=conteudo.titulo||'Novo evento';$('resumo-fixo-data').textContent=[data?formatarDataCompleta(data):'Data a definir',hora?formatarHora(hora):'',local].filter(Boolean).join(' · ');
+ const hoje=new Date();hoje.setHours(0,0,0,0);$('alerta-evento-passado').hidden=!(data&&paraData(data)<hoje);
+}
+function atualizarPreviaData(){
+ const inicio=$('data').value,fim=$('dataTermino').value,hora=$('horario').value,horaFim=$('horarioTermino').value;
+ $('previa-data-evento').textContent=inicio&&hora&&fim&&horaFim?`Prévia: ${formatarDataCompleta(inicio)} · ${formatarHora(hora)} até ${formatarDataCompleta(fim)} · ${formatarHora(horaFim)} (horário de Brasília)`:'';
+}
+function atualizarPreviaImagem(){
+ const estado=editor?.estado(),url=$('imagem-url-nova').value.trim(),atual=estado?.snapshot?.evento?.versao?.conteudo?.imagemUrl??'',src=url&&url!==atual?url:'';
+ if(!src){$('previa-imagem-container').hidden=true;$('erro-previa-imagem').hidden=true;$('previa-imagem').removeAttribute('src');return;}
+ $('erro-previa-imagem').hidden=true;$('previa-imagem-container').hidden=false;$('previa-imagem').src=src;
+}
+function atualizarProgresso(id){
+ const secoes=[['evento-sobre','Sobre'],['evento-quando','Data e horários'],['evento-atracoes','Atrações'],['evento-entrada','Entrada'],['evento-arte','Arte']],indice=secoes.findIndex(([secao])=>secao===id),atual=Math.max(0,indice);
+ $('progresso-evento').textContent=`Etapa ${atual+1} de ${secoes.length}: ${secoes[atual][1]}`;
+ for(const link of document.querySelectorAll('.evento-secoes a')){if(link.hash==='#'+secoes[atual][0])link.setAttribute('aria-current','step');else link.removeAttribute('aria-current');}
+}
+function ordenarBotoesEvento(){
+ const botoes=[...$('eventos').querySelectorAll('button[data-id]')].sort((a,b)=>b.dataset.data.localeCompare(a.dataset.data));
+ $('eventos').replaceChildren(...botoes);
 }
 async function abrirNovoEvento(modo='formulario'){
  if(busy||!pode('gerenciar_eventos')||!aceitarTroca())return;
@@ -271,7 +296,10 @@ async function escolherMarca(){
  try{
   const eventos=await deps.servico.listarEventos(marca.id);
   if(atual!==epoch)return;
-  $('eventos').append(...eventos.map(botaoEvento));ordenarListaEventos();
+  eventos.sort((a,b)=>(b.versao?.conteudo?.data??b.rascunho?.conteudo?.data??'').localeCompare(a.versao?.conteudo?.data??a.rascunho?.conteudo?.data??''));
+  for(const e of eventos){
+   $('eventos').append(botaoEvento(e));
+  }
   mensagem(eventos.length?'Escolha um evento para revisar.':'Nenhum evento disponível para esta marca.');
  }catch(e){if(atual===epoch)mensagem(e.message||'Não foi possível carregar os eventos.',true);}
  finally{if(atual===epoch){busy=false;atualizar();}}
@@ -291,15 +319,17 @@ async function iniciar(){
  try{
   const novoContexto=await deps.servico.carregarContexto();if(atual!==epoch)return;contexto=novoContexto;
   if(!contexto.marcas.length){mensagem('Sua conta ainda não tem acesso à gestão de eventos.');return;}
+  const opcaoMarca=new Option('SELECIONE UMA MARCA','');opcaoMarca.disabled=true;$('marca').append(opcaoMarca);
   for(const m of contexto.marcas){
    const nome=contexto.marcas.filter(x=>x.nome===m.nome).length>1?m.nome+' ('+m.slug+')':m.nome;
    $('marca').append(new Option(nome,m.id));
   }
+  $('marca').selectedIndex=0;sincronizarMarca();
   const solicitado=eventoDaBusca(location.search);
   if(solicitado){const destino=await deps.servico.carregarEvento(solicitado);if(atual!==epoch)return;if(!contexto.marcas.some(m=>m.id===destino.evento.marca_id))throw Error('Evento solicitado indisponível para sua conta.');$('marca').value=destino.evento.marca_id;}
-  $('painel').hidden=false;await escolherMarca();
-  if(solicitado)await abrirEvento(solicitado);
-  if(!solicitado&&new URLSearchParams(location.search).get('acao')==='novo'&&pode('gerenciar_eventos')&&!deps.demonstracao)await abrirNovoEvento();
+  $('painel').hidden=false;
+  if(solicitado){await escolherMarca();await abrirEvento(solicitado);}
+  else{marca=null;sincronizarMarca();atualizar();mensagem('Selecione uma marca para começar.');}
  }catch(e){if(atual===epoch){contexto=null;mensagem(e.codigo==='SEM_PERMISSAO'?e.message:'A gestão de eventos está indisponível no momento. Tente novamente mais tarde.',true);}}
 }
 function sincronizarMarca(){seletorMarca.sincronizar();}
@@ -335,6 +365,13 @@ $('form-evento').addEventListener('input',()=>{
  if(!editor||busy||!pode('gerenciar_eventos'))return;
  editor.editar(lerForm());atualizar();
 });
+for(const id of ['imagem-url-nova','data','horario','dataTermino','horarioTermino'])$(id).addEventListener('input',()=>{atualizarPreviaData();atualizarPreviaImagem();});
+$('previa-imagem').addEventListener('error',()=>{$('previa-imagem-container').hidden=true;$('erro-previa-imagem').hidden=false;});
+const observadorSecoes=new IntersectionObserver(entradas=>{
+ const visiveis=entradas.filter(item=>item.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+ if(visiveis[0])atualizarProgresso(visiveis[0].target.id);
+},{rootMargin:'-18% 0px -65% 0px',threshold:0});
+for(const id of ['evento-sobre','evento-quando','evento-atracoes','evento-entrada','evento-arte'])observadorSecoes.observe($(id));
 $('form-evento').addEventListener('submit',event=>{
  event.preventDefault();if(!pode('gerenciar_eventos'))return;
  if(novo){
@@ -346,7 +383,7 @@ $('form-evento').addEventListener('submit',event=>{
    if(atual!==epoch||!novo)throw Error('O evento em edição mudou. Confira os dados novamente.');
    const data=await criacao.salvar(args);if(atual!==epoch)return;
    editor.carregar(data);sairModoNovo();escreverForm(data.conteudo);
-   const button=botaoEvento({...data.evento,rascunho:data.rascunho});button.setAttribute('aria-pressed','true');$('eventos').append(button);ordenarListaEventos();
+   const button=botaoEvento({...data.evento,rascunho:data.rascunho});button.setAttribute('aria-pressed','true');$('eventos').append(button);ordenarBotoesEvento();
   };
   mensagemConfirmacao='Novo evento criado como rascunho. Confira os dados e use Revisar publicação para colocá-lo no site.';
   $('titulo-confirmacao').textContent='Criar o rascunho deste evento?';$('texto-confirmacao').textContent='Confira a marca, o local e os horários de Brasília. Confirmar salva um rascunho; o evento só entra no site após Revisar publicação.';

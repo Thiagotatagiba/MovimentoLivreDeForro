@@ -37,7 +37,7 @@ function textoIngresso(ingresso) {
   const preco = formatarPreco(ingresso?.precoAPartirDe);
   const tipo = ingresso?.tipoEntrada;
   if (!tipo || tipo === 'Gratuito') return preco;
-  return `${preco} · ${tipo}`;
+  return `${preco} · ${tipo === 'Cover' ? 'Couvert Artístico' : tipo}`;
 }
 
 function avatarMarcaHtml(marca, classe = 'avatar-letra') {

@@ -11,6 +11,7 @@ export function normalizarConteudoEditor(c) {
   ingresso:{...c.ingresso,tipoEntrada:c.ingresso?.tipoEntrada??'',
    precoAPartirDe:c.ingresso?.precoAPartirDe??null,link:c.ingresso?.link||'em breve'},ativo:!!c.ativo};
 }
+export function mesmoConteudo(a,b){return equal(normalizarConteudoEditor(a??{}),normalizarConteudoEditor(b??{}));}
 export const CAMPOS_EDITAVEIS=[
  ['titulo','Título'],['data','Data de início'],['horario','Horário de início'],
  ['dataTermino','Data de término'],['horarioTermino','Horário de término'],
