@@ -707,7 +707,7 @@ coexistindo por especificidade de CSS.
 O campo `ingresso.plataforma` no admin era texto livre (placeholder "Na porta,
 Sympla...") e já estava sendo usado informalmente pra indicar tipo de acesso,
 não a plataforma de venda em si. Thiago pediu pra formalizar isso como um
-vocabulário fechado: Ingresso Online, Ingresso no Local, Cover, Gratuito.
+vocabulário fechado: Ingresso Online, Ingresso no Local, Couvert, Gratuito.
 
 **Mudança:** campo renomeado de `plataforma` pra `tipoEntrada` (nome mais
 honesto pro que ele guarda agora), e o input de texto virou `<select>` com as

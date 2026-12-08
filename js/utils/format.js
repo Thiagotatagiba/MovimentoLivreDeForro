@@ -129,6 +129,12 @@ export function formatarPreco(precoAPartirDe) {
   return `A partir de R$ ${texto}`;
 }
 
+export function rotuloTipoEntrada(tipoEntrada) {
+  return tipoEntrada === 'Cover' || tipoEntrada === 'Couvert'
+    ? 'Couvert Artístico'
+    : tipoEntrada;
+}
+
 export function enderecoResumido(endereco) {
   if (!endereco) return 'Endereço em breve';
   const partes = [endereco.logradouro, endereco.numero].filter(Boolean);

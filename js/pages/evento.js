@@ -26,6 +26,7 @@ import {
   linkInstagram,
   linkWhatsapp,
   linkRota,
+  rotuloTipoEntrada,
 } from '../utils/format.js';
 import { atualizarMeta, atualizarCanonical } from '../utils/meta.js';
 import { estadoVazioHtml } from '../utils/ui.js';
@@ -37,7 +38,7 @@ function textoIngresso(ingresso) {
   const preco = formatarPreco(ingresso?.precoAPartirDe);
   const tipo = ingresso?.tipoEntrada;
   if (!tipo || tipo === 'Gratuito') return preco;
-  return `${preco} · ${tipo === 'Cover' ? 'Couvert Artístico' : tipo}`;
+  return `${preco} · ${rotuloTipoEntrada(tipo)}`;
 }
 
 function avatarMarcaHtml(marca, classe = 'avatar-letra') {
@@ -158,7 +159,7 @@ function montarHtml(evento) {
   // Ingresso vendido na portaria não tem link online: a mensagem precisa dizer
   // isso, em vez de "venda não divulgada" (que seria falso). Evento gratuito
   // sem link também não deve falar em venda.
-  const vendaNoLocal = tipo === 'Ingresso no Local' || tipo === 'Cover';
+  const vendaNoLocal = tipo === 'Ingresso no Local' || tipo === 'Couvert' || tipo === 'Cover';
   const entradaGratuita = tipo === 'Gratuito' || evento.ingresso?.precoAPartirDe === 0;
   const ingressoViaWhatsapp = !!linkIngresso && /wa\.me|api\.whatsapp\.com/i.test(linkIngresso);
   // "Grátis" + "Gratuito" seria repetição: quando já há selo de gratuidade,

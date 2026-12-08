@@ -1,5 +1,5 @@
 import { listarEventosParaSugestao } from '../services/eventoService.js';
-import { inicioDoDia, paraISOLocal } from '../utils/format.js';
+import { inicioDoDia, paraISOLocal, rotuloTipoEntrada } from '../utils/format.js';
 import { horarioEvento } from '../utils/eventoPublico.js';
 
 const inicio = document.getElementById('data-inicio');
@@ -57,7 +57,7 @@ async function gerar() {
           const lugar = [evento.local?.cidade ?? evento.marca?.cidadeBase, evento.local?.nome].filter(Boolean).join(' · ');
           linhas.push(`🪗 *${horario} — ${nome}*`);
           if (lugar) linhas.push(`📍 _${lugar}_`);
-          if (evento.ingresso?.tipoEntrada) linhas.push(`🎟️ ${evento.ingresso.tipoEntrada}`);
+          if (evento.ingresso?.tipoEntrada) linhas.push(`🎟️ ${rotuloTipoEntrada(evento.ingresso.tipoEntrada)}`);
           const ig = instagram(evento.marca);
           if (ig) linhas.push(`📲 ${ig}`);
           linhas.push('');

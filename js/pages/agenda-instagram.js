@@ -1,5 +1,5 @@
 import { listarEventosPorData, listarEventosParaSugestao } from '../services/eventoService.js';
-import { capitalizar, formatarDataCompleta, paraISOLocal, inicioDoDia, escaparHtml } from '../utils/format.js';
+import { capitalizar, formatarDataCompleta, paraISOLocal, inicioDoDia, escaparHtml, rotuloTipoEntrada } from '../utils/format.js';
 import { horarioEvento, situacaoEvento } from '../utils/eventoPublico.js';
 
 const lista = document.getElementById('lista');
@@ -99,7 +99,7 @@ async function carregarData(data) {
           ${situacaoEvento(evento) ? `<div class="selo">${escaparHtml(situacaoEvento(evento))}</div>` : ''}
         </div>
         <p class="detalhe">${escaparHtml(evento.local?.cidade ?? evento.marca?.cidadeBase ?? 'Cidade a confirmar')}${evento.local?.nome ? ` &middot; ${escaparHtml(evento.local.nome)}` : ''}</p>
-        ${evento.ingresso?.tipoEntrada ? `<span class="tag-entrada">${escaparHtml(evento.ingresso.tipoEntrada)}</span>` : ''}
+        ${evento.ingresso?.tipoEntrada ? `<span class="tag-entrada">${escaparHtml(rotuloTipoEntrada(evento.ingresso.tipoEntrada))}</span>` : ''}
       </article>`);
     lista.innerHTML = cards.join('');
     dividirEmPaginas(cards);
@@ -164,7 +164,7 @@ function criarCard(evento) {
   return `<article class="evento">
     <div class="info-evento"><h2 class="nome">${evento.horario ? `<span class="hora-periodo">${escaparHtml(horarioEvento({ horario: evento.horario }))}</span> - ` : ''}${escaparHtml(evento.marca?.nome ?? evento.titulo)}</h2>${situacaoEvento(evento) ? `<div class="selo">${escaparHtml(situacaoEvento(evento))}</div>` : ''}</div>
     <p class="detalhe">${escaparHtml(evento.local?.cidade ?? evento.marca?.cidadeBase ?? 'Cidade a confirmar')}${evento.local?.nome ? ` &middot; ${escaparHtml(evento.local.nome)}` : ''}</p>
-    ${evento.ingresso?.tipoEntrada ? `<span class="tag-entrada">${escaparHtml(evento.ingresso.tipoEntrada)}</span>` : ''}
+    ${evento.ingresso?.tipoEntrada ? `<span class="tag-entrada">${escaparHtml(rotuloTipoEntrada(evento.ingresso.tipoEntrada))}</span>` : ''}
   </article>`;
 }
 document.getElementById('visualizar').addEventListener('click', async () => {

@@ -193,4 +193,4 @@ Clique em **Revisar novo evento**. Se faltar algo, o formulário mostra os campo
 
 O editor tem cinco seções. Use os atalhos **Sobre**, **Data e horários**, **Atrações**, **Entrada** e **Arte** para ir direto ao campo desejado. As ações de salvar/revisar acompanham a rolagem.
 
-Em **Tipo de entrada**, selecione **Gratuito**, **Ingresso online**, **Ingresso no local** ou **Cover**. Para uma condição diferente, escolha **Outro tipo** e descreva. Tipos personalizados de eventos antigos são preservados. Trocar o tipo não altera automaticamente o preço nem o link do ingresso; confira os dois antes de salvar.
+Em **Tipo de entrada**, selecione **Gratuito**, **Ingresso online**, **Ingresso no local** ou **Couvert**. Para uma condição diferente, escolha **Outro tipo** e descreva. Tipos personalizados de eventos antigos são preservados. Trocar o tipo não altera automaticamente o preço nem o link do ingresso; confira os dois antes de salvar.

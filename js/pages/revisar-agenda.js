@@ -1,5 +1,5 @@
 import { listarAgendaOrdenada } from '../services/eventoService.js';
-import { capitalizar, formatarDataCompleta, inicioDoDia, paraISOLocal } from '../utils/format.js';
+import { capitalizar, formatarDataCompleta, inicioDoDia, paraISOLocal, rotuloTipoEntrada } from '../utils/format.js';
 import { horarioEvento } from '../utils/eventoPublico.js';
 
 const lista = document.getElementById('lista');
@@ -43,7 +43,7 @@ function renderizar() {
     const faltas = verificar(evento);
     const local = evento.local;
     const detalhes = [local?.cidade ?? evento.marca?.cidadeBase, local?.nome].filter(Boolean).join(' · ');
-    return `${cabecalho}<article class="evento"><div><h2>${escapar(evento.marca?.nome ?? evento.titulo ?? 'Evento sem nome')}</h2><p class="meta">${escapar(evento.horario ? horarioEvento({ horario: evento.horario }) : 'Horário não informado')}${detalhes ? ` · ${escapar(detalhes)}` : ''}${evento.ingresso?.tipoEntrada ? ` · ${escapar(evento.ingresso.tipoEntrada)}` : ''}</p><div class="pendencias">${faltas.length ? faltas.map((f) => `<span class="pendencia">Falta: ${escapar(f)}</span>`).join('') : '<span class="ok">Pronto para divulgar</span>'}</div></div><a class="editar" href="admin/gestao.html">Abrir cadastro</a></article>`;
+    return `${cabecalho}<article class="evento"><div><h2>${escapar(evento.marca?.nome ?? evento.titulo ?? 'Evento sem nome')}</h2><p class="meta">${escapar(evento.horario ? horarioEvento({ horario: evento.horario }) : 'Horário não informado')}${detalhes ? ` · ${escapar(detalhes)}` : ''}${evento.ingresso?.tipoEntrada ? ` · ${escapar(rotuloTipoEntrada(evento.ingresso.tipoEntrada))}` : ''}</p><div class="pendencias">${faltas.length ? faltas.map((f) => `<span class="pendencia">Falta: ${escapar(f)}</span>`).join('') : '<span class="ok">Pronto para divulgar</span>'}</div></div><a class="editar" href="admin/gestao.html">Abrir cadastro</a></article>`;
   }).join('');
 }
 
