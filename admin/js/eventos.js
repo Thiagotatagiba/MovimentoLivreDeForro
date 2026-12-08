@@ -170,13 +170,14 @@ export function abrirFormulario(id = null, { duplicarDeId = null } = {}) {
 
   document.getElementById('ev-titulo').value = dadosBase?.titulo ?? '';
   dataEl.value = evt?.data ?? ''; // duplicar sempre nasce com a data em branco de propósito
-  document.getElementById('ev-horario').value = dadosBase?.horario ?? '';
+  document.getElementById('ev-horario').value = dadosBase?.horario ?? (!evt ? estado.marcas.find(m=>m.id===marcaSelectEl.value)?.horarioInicioPadrao ?? '' : '');
   document.getElementById('ev-descricao').value = dadosBase?.descricao ?? '';
   document.getElementById('ev-preco').value = dadosBase?.ingresso?.precoAPartirDe ?? 0;
   document.getElementById('ev-tipo-entrada').value = dadosBase?.ingresso?.tipoEntrada ?? 'Ingresso Online';
   document.getElementById('ev-link').value = dadosBase?.ingresso?.link ?? '';
   document.getElementById('ev-bandas').value = (dadosBase?.lineup?.bandas ?? []).join(', ');
   document.getElementById('ev-djs').value = (dadosBase?.lineup?.djs ?? []).join(', ');
+  document.getElementById('ev-professores').value = (dadosBase?.lineup?.professores ?? []).join(', ');
   document.getElementById('ev-imagem').value = dadosBase?.imagemUrl ?? 'em breve';
   document.getElementById('ev-ativo').checked = evt ? evt.ativo : true; // duplicado sempre nasce ativo
   slugEl.value = evt?.slug ?? '';
@@ -229,6 +230,7 @@ async function salvar(eventoSubmit) {
     lineup: {
       bandas: textoParaLista(document.getElementById('ev-bandas').value),
       djs: textoParaLista(document.getElementById('ev-djs').value),
+      professores: textoParaLista(document.getElementById('ev-professores').value),
     },
     imagemUrl: document.getElementById('ev-imagem').value.trim() || 'em breve',
     condicoesEspeciais: condicoesForm.filter((c) => c.descricao && c.descricao.trim() !== ''),
@@ -270,6 +272,8 @@ export function configurarAbaEventos() {
 
   marcaSelectEl.addEventListener('change', () => {
     atualizarCampoDeLocal(null);
+    const inicio=estado.marcas.find(m=>m.id===marcaSelectEl.value)?.horarioInicioPadrao;
+    if(inicio&&!editandoId)document.getElementById('ev-horario').value=inicio;
     sugerirSlug();
   });
   dataEl.addEventListener('change', sugerirSlug);

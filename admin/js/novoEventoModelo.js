@@ -1,4 +1,4 @@
-import {validarParaPublicar} from './editorModelo.js?v=condicoes-1';
+import {validarParaPublicar} from './editorModelo.js?v=professores-1';
 import {rotuloTipoEntrada} from './entradaEvento.js?v=2';
 const chavesEvento=new Set(['titulo','data','horario','dataTermino','horarioTermino','terminoEstimado','descricao','lineup','ingresso','imagemUrl','ativo','condicoesEspeciais']);
 function conferirChaves(objeto,permitidas,caminho){
@@ -19,13 +19,13 @@ export function interpretarCodigoEvento(codigo){
  for(const campo of ['titulo','data','horario','dataTermino','horarioTermino','descricao','imagemUrl']){
   const valor=textoOpcional(entrada[campo],campo);if(valor!==undefined)conteudo[campo]=valor;
  }
- if(entrada.terminoEstimado!==false)throw Error('Informe "terminoEstimado": false somente quando o horário de término estiver confirmado.');
- conteudo.terminoEstimado=false;
+ if(entrada.terminoEstimado!==undefined&&typeof entrada.terminoEstimado!=='boolean')throw Error('terminoEstimado deve ser true ou false.');
+ conteudo.terminoEstimado=entrada.terminoEstimado===true;
  if(entrada.ativo!==undefined){if(typeof entrada.ativo!=='boolean')throw Error('ativo deve ser true ou false.');conteudo.ativo=entrada.ativo;}
  if(entrada.lineup!==undefined){
-  if(!entrada.lineup||typeof entrada.lineup!=='object'||Array.isArray(entrada.lineup))throw Error('lineup deve ser um objeto com as listas bandas e djs.');
-  conferirChaves(entrada.lineup,new Set(['bandas','djs']),'lineup');
-  for(const campo of ['bandas','djs']){
+  if(!entrada.lineup||typeof entrada.lineup!=='object'||Array.isArray(entrada.lineup))throw Error('lineup deve ser um objeto com as listas bandas, djs e professores.');
+  conferirChaves(entrada.lineup,new Set(['bandas','djs','professores']),'lineup');
+  for(const campo of ['bandas','djs','professores']){
    const lista=entrada.lineup[campo];if(lista===undefined)continue;
    if(!Array.isArray(lista)||lista.some(item=>typeof item!=='string'||!item.trim()))throw Error(`lineup.${campo} deve ser uma lista de textos não vazios.`);
    conteudo.lineup[campo]=lista.map(item=>item.trim());
@@ -63,7 +63,6 @@ export function errosNovoEvento(c,localId){
  const horaValida=h=>/^([01]\d|2[0-3]):[0-5]\d$/.test(h??'');
  for(const [campo,rotulo,validar] of [['data','a data de início',dataValida],['horario','o horário de início',horaValida],['dataTermino','a data de término',dataValida],['horarioTermino','o horário de término',horaValida]])if(!validar(c[campo]))add(campo,'Informe '+rotulo+' '+(campo.startsWith('data')?'válida.':'válido.'));
  if(dataValida(c.data)&&dataValida(c.dataTermino)&&horaValida(c.horario)&&horaValida(c.horarioTermino)&&c.dataTermino+'T'+c.horarioTermino<=c.data+'T'+c.horario)add('dataTermino','O término deve ser depois do início. Se o baile atravessa a meia-noite, escolha a data do dia seguinte.');
- if(c.terminoEstimado)add('horarios-confirmados','Confirme os horários de início e término com o produtor.');
  if(c.ingresso?.precoAPartirDe!=null&&(!Number.isFinite(c.ingresso.precoAPartirDe)||c.ingresso.precoAPartirDe<0))add('preco','Informe um preço válido ou deixe em branco.');
  try{validarImagemNova(c.imagemUrl);}catch(error){add('imagem-url-nova',error.message);}
  return erros;
@@ -74,10 +73,10 @@ export function resumoNovoEvento({conteudo:c,marca,local}){
  let duracao='Informe início e término';
  if(!errosNovoEvento(c,'local').some(e=>['data','horario','dataTermino','horarioTermino'].includes(e.campo))){const minutos=(Date.parse(c.dataTermino+'T'+c.horarioTermino+':00Z')-Date.parse(c.data+'T'+c.horario+':00Z'))/60000;duracao=Math.floor(minutos/60)+'h'+(minutos%60?' '+minutos%60+'min':'');}
  const ingresso=c.ingresso??{},preco=ingresso.precoAPartirDe;
- return [['Evento',c.titulo?.trim()||'Título não informado'],['Marca',marca||'Não selecionada'],['Local',local||'Não selecionado'],['Início',inicio],['Término',fim],['Duração',duracao],['Atrações',[...(c.lineup?.bandas??[]),...(c.lineup?.djs??[])].join(' · ')||'Não informadas'],['Ingresso',(rotuloTipoEntrada(ingresso.tipoEntrada)||'Tipo não informado')+(Number.isFinite(preco)?' · a partir de '+preco.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'')],['Link do ingresso',ingresso.link&&ingresso.link!=='em breve'?ingresso.link:'Não informado'],['Descrição',c.descricao?.trim()||'Não informada'],['Condições especiais',(c.condicoesEspeciais??[]).map(x=>(x.tipo==='aniversariante'?'Aniversariante':'Outros')+': '+x.descricao).join('\n')||'Não informadas'],['Imagem',c.imagemUrl||'Não informada'],['Após publicar',c.ativo?'Visível no catálogo':'Oculto do catálogo']];
+ return [['Evento',c.titulo?.trim()||'Título não informado'],['Marca',marca||'Não selecionada'],['Local',local||'Não selecionado'],['Início',inicio],['Término',fim],['Duração',duracao],['Atrações',[...(c.lineup?.bandas??[]),...(c.lineup?.djs??[])].join(' · ')||'Não informadas'],['Professores do aulão',(c.lineup?.professores??[]).join(' · ')||'Não informados'],['Ingresso',(rotuloTipoEntrada(ingresso.tipoEntrada)||'Tipo não informado')+(Number.isFinite(preco)?' · a partir de '+preco.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'')],['Link do ingresso',ingresso.link&&ingresso.link!=='em breve'?ingresso.link:'Não informado'],['Descrição',c.descricao?.trim()||'Não informada'],['Condições especiais',(c.condicoesEspeciais??[]).map(x=>(x.tipo==='aniversariante'?'Aniversariante':'Outros')+': '+x.descricao).join('\n')||'Não informadas'],['Imagem',c.imagemUrl||'Não informada'],['Após publicar',c.ativo?'Visível no catálogo':'Oculto do catálogo']];
 }
 export function conteudoNovoEvento(){return {titulo:'',data:'',horario:'',dataTermino:'',horarioTermino:'',
- terminoEstimado:true,descricao:'',lineup:{bandas:[],djs:[]},ingresso:{tipoEntrada:'',precoAPartirDe:null,link:'em breve'},ativo:true};}
+ terminoEstimado:true,descricao:'',lineup:{bandas:[],djs:[],professores:[]},ingresso:{tipoEntrada:'',precoAPartirDe:null,link:'em breve'},ativo:true};}
 export function validarImagemNova(value){
  if(!value)return;
  let url;try{url=new URL(value);}catch{throw Error('Informe uma URL HTTPS válida para a imagem ou deixe em branco.');}

@@ -1,6 +1,6 @@
 // Contrato público: UUIDs e metadados administrativos nunca saem desta camada.
 const campos = {
-  marcas: 'descricao frequencia diasSemana categorias cidadeBase instagram whatsapp site logo capa',
+  marcas: 'descricao frequencia diasSemana categorias cidadeBase horarioInicioPadrao horarioTerminoPadrao instagram whatsapp site logo capa',
   locais: 'tipo mapsLink fotoCapa fotoPerfil instagram site telefone descricao origem criadoEm atualizadoEm',
   eventos: 'titulo data horario descricao ingresso lineup imagemUrl ativo condicoesEspeciais dataTermino horarioTermino terminoEstimado',
 };

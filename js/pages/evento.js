@@ -149,6 +149,7 @@ function montarHtml(evento) {
   const marca = evento.marca;
   const local = evento.local;
   const lineup = [...(evento.lineup?.bandas ?? []), ...(evento.lineup?.djs ?? [])];
+  const professores = evento.lineup?.professores ?? [];
   const linkIngresso = evento.ingresso?.link && evento.ingresso.link !== 'em breve'
     ? evento.ingresso.link
     : null;
@@ -236,6 +237,13 @@ function montarHtml(evento) {
             <section class="secao">
               <h2>Line-up</h2>
               <p class="texto-suave">${lineup.map(escaparHtml).join(' · ')}</p>
+            </section>
+          ` : ''}
+
+          ${professores.length ? `
+            <section class="secao">
+              <h2>Professores do aulão de forró</h2>
+              <p class="texto-suave">${professores.map(escaparHtml).join(' · ')}</p>
             </section>
           ` : ''}
 

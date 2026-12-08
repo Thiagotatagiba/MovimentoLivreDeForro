@@ -1,7 +1,7 @@
 import {dependencias as deps} from './gestaoDependencias.js?v=menu-1';
-import {criarEditor,validarParaPublicar,mesmoConteudo} from './editorModelo.js?v=status-card-1';
+import {criarEditor,validarParaPublicar,mesmoConteudo} from './editorModelo.js?v=professores-1';
 import {imagemDoEvento,formatarDataCompleta,formatarHora,paraData} from '../../js/utils/format.js';
-import {criarNovoEvento,conteudoNovoEvento,errosNovoEvento,resumoNovoEvento,interpretarCodigoEvento} from './novoEventoModelo.js?v=rotulo-couvert-1';
+import {criarNovoEvento,conteudoNovoEvento,errosNovoEvento,resumoNovoEvento,interpretarCodigoEvento} from './novoEventoModelo.js?v=professores-1';
 import {criarServicoListasVip} from '../../services/listasVipService.js';
 import {criarSolicitadorVip,mensagemErroVip} from '../../js/utils/vipModelo.js';
 import {eventoDaBusca,estadoListaNoEvento} from './listaNoEventoModelo.js?v=1';
@@ -23,7 +23,8 @@ async function gerarPromptCadastro(){
  if(!resposta.ok)throw Error('Não foi possível carregar o modelo do prompt.');
  const modelo=await resposta.text(),marcas=[...catalogo.marcas].sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
  const lista=marcas.length?marcas.map(m=>`- ${m.nome} — slug: \`${m.slug}\`${m.cidadeBase?` — cidade base: ${m.cidadeBase}`:''}`).join('\n'):'_Nenhuma marca ativa encontrada no catálogo._';
- return modelo.replace('<!-- MARCAS_CADASTRADAS -->',lista);
+ const horarios=marcas.map(m=>`- ${m.nome}: início ${m.horarioInicioPadrao||'não definido'}; término ${m.horarioTerminoPadrao||'não definido'}`).join('\n');
+ return modelo.replace('<!-- MARCAS_CADASTRADAS -->',lista).replace('<!-- HORARIOS_POR_MARCA -->',horarios);
 }
 function baixarTexto(nome,texto){const url=URL.createObjectURL(new Blob([texto],{type:'text/markdown;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function escreverResumo(destino,linhas){destino.replaceChildren();for(const [rotulo,texto] of linhas){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=rotulo;dd.textContent=texto;destino.append(dt,dd);}}
@@ -97,7 +98,7 @@ function lerForm(){
   dataTermino:$('dataTermino').value,horarioTermino:$('horarioTermino').value,
   terminoEstimado:!$('horarios-confirmados').checked,descricao:$('descricao').value,
   condicoesEspeciais:[...$('condicoes-lista').children].map(row=>({tipo:row.querySelector('select').value,descricao:row.querySelector('textarea').value})).filter(c=>c.descricao.trim()),
-  lineup:{bandas:listaLinhas($('bandas').value),djs:listaLinhas($('djs').value)},
+  lineup:{bandas:listaLinhas($('bandas').value),djs:listaLinhas($('djs').value),professores:listaLinhas($('professores').value)},
   ingresso:{...base.ingresso,tipoEntrada:lerTipoEntrada($('tipo-entrada').value,$('tipo-entrada-outro').value),
    precoAPartirDe:$('preco').value===''?null:Number($('preco').value),
    link:$('link-ingresso').value.trim()||'em breve'},ativo:$('ativo').checked};
@@ -127,7 +128,8 @@ function escreverForm(c){
  if(!novo&&c.localId){const local=locais.find(item=>item.id_legado===c.localId);if(local)$('local-novo').value=local.id;seletorLocal.sincronizar();}
  for(const id of ['titulo','data','horario','dataTermino','horarioTermino','descricao']) $(id).value=c[id]??'';
  $('horarios-confirmados').checked=!c.terminoEstimado;
- $('bandas').value=(c.lineup?.bandas??[]).join('\n');$('djs').value=(c.lineup?.djs??[]).join('\n');
+ $('horarios-confirmados').disabled=false;
+ $('bandas').value=(c.lineup?.bandas??[]).join('\n');$('djs').value=(c.lineup?.djs??[]).join('\n');$('professores').value=(c.lineup?.professores??[]).join('\n');
  const entrada=estadoTipoEntrada(c.ingresso?.tipoEntrada??'');$('tipo-entrada').value=entrada.opcao;$('tipo-entrada-outro').value=entrada.outro;atualizarTipoEntrada();$('preco').value=c.ingresso?.precoAPartirDe??'';
  $('link-ingresso').value=c.ingresso?.link==='em breve'?'':c.ingresso?.link??'';$('ativo').checked=!!c.ativo;
  $('imagem-url-nova').value=c.imagemUrl??'';
@@ -180,7 +182,7 @@ function valor(campo,value){
  if(campo==='ativo')return value?'Visível':'Oculto';
  if(campo==='terminoEstimado')return value?'Horário estimado':'Horário confirmado';
  if(campo==='condicoesEspeciais')return value.map(c=>(c.tipo==='aniversariante'?'Aniversariante':'Outros')+': '+c.descricao).join('\n')||'Nenhuma condição especial';
- if(campo==='lineup')return [...(value.bandas??[]),...(value.djs??[])].join('\n')||'Nenhuma atração informada';
+ if(campo==='lineup')return [...(value.bandas??[]),...(value.djs??[]),...(value.professores??[]).map(nome=>'Professor: '+nome)].join('\n')||'Nenhuma atração informada';
  if(campo==='ingresso')return [rotuloTipoEntrada(value.tipoEntrada),value.precoAPartirDe==null?'Valor não informado':
   Number(value.precoAPartirDe).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),value.link].filter(Boolean).join('\n');
  return String(value);
@@ -267,7 +269,15 @@ async function abrirNovoEvento(modo='formulario'){
   const sugestao=locais.find(l=>l.id===marca.local_padrao_id);
   preencherLocais(sugestao?{localId:sugestao.id_legado}:{});
   novo=true;modoCodigo=modo==='codigo';$('codigo-evento').value='';$('status-codigo-evento').textContent='';criacao=criarNovoEvento({servico:deps.servico});editor=criarEditor({servico:deps.servico});
-  editor.carregar({evento:{id:null,slug:'Novo evento',versao_publicada_id:null,versao:null},rascunho:null,conteudo:conteudoNovoEvento(),revisao:0});
+  const conteudoInicial=conteudoNovoEvento();
+  const horaInicio=marca.horarioInicioPadrao??'';
+  const horaTermino=marca.horarioTerminoPadrao??'';
+  if(horaInicio)conteudoInicial.horario=horaInicio;
+  if(horaTermino){
+   conteudoInicial.horarioTermino=horaTermino;
+   conteudoInicial.terminoEstimado=true;
+  }
+  editor.carregar({evento:{id:null,slug:'Novo evento',versao_publicada_id:null,versao:null},rascunho:null,conteudo:conteudoInicial,revisao:0});
   escreverForm(editor.estado().conteudo);$('imagem-url-nova').value='';$('editor').hidden=false;
   for(const b of $('eventos').querySelectorAll('button'))b.setAttribute('aria-pressed','false');
   mensagem(modoCodigo?'Cole o JSON do evento e valide para preencher o formulário.':'Preencha os dados para criar uma nova edição como rascunho.');
