@@ -23,11 +23,21 @@ Use somente estas chaves no objeto:
   "horarioTermino": "HH:MM",
   "terminoEstimado": true,
   "descricao": "Descrição, se houver",
-  "lineup": { "bandas": ["Atração confirmada"], "djs": ["DJ ou comitiva confirmada"], "professores": ["Professor do aulão confirmado"] },
-  "ingresso": { "tipoEntrada": "Ingresso Online", "precoAPartirDe": null, "link": "https://..." },
+  "lineup": {
+    "bandas": ["Atração confirmada"],
+    "djs": ["DJ ou comitiva confirmada"],
+    "professores": ["Professor do aulão confirmado"]
+  },
+  "ingresso": {
+    "tipoEntrada": "Ingresso Online",
+    "precoAPartirDe": null,
+    "link": "https://..."
+  },
   "imagemUrl": "https://...",
   "ativo": true,
-  "condicoesEspeciais": [ { "tipo": "outros", "descricao": "Condição confirmada" } ]
+  "condicoesEspeciais": [
+    { "tipo": "outros", "descricao": "Condição confirmada" }
+  ]
 }
 ```
 

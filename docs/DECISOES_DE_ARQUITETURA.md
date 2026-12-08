@@ -1,6 +1,7 @@
 # DECISOES_DE_ARQUITETURA.md
 
 ## 2026-07-18
+
 - Criada entidade Marca.
 - Eventos separados da Marca.
 - JSON como fonte inicial.
@@ -17,8 +18,8 @@ documentos de arquitetura (VISION, ARQUITETURA, MODELO_DE_DADOS, CLAUDE.md), man
 fielmente as decisões já registradas.
 
 **Inspiração de UX:** Thiago trouxe prints do app "Vibe" como referência visual. Decisão
-foi separar o que é *padrão estrutural de UI* do que é *identidade visual* e do que é
-*camada de produto (gamificação)*:
+foi separar o que é _padrão estrutural de UI_ do que é _identidade visual_ e do que é
+_camada de produto (gamificação)_:
 
 - **Adotado**: cards de evento com Marca em destaque sobre a imagem, badge de data,
   pills de filtro por categoria, mini-card de localização com CTA de rota, botão de
@@ -57,6 +58,7 @@ navegador nenhum permite isso por padrão. Documentado no README com comandos
 específicos pra Windows.
 
 **Pendente para a próxima sessão:**
+
 - Página/painel do Cadastro Geral (admin) ainda não reconstruída neste pacote — só o
   site público (Home, Agenda, Evento, Marca, Local, Sobre).
 - Filtro de categoria na Agenda é derivado de `marca.categorias`; ainda não há entidade
@@ -74,6 +76,7 @@ campos novos: `frequencia`, `localPadraoId`, `site`, `logo` na Marca; `tipo`,
 normalmente acontece. Por enquanto uma Marca só pode ter **um** Local (`localPadraoId`
 único). O `Evento.localId` continua existindo como campo independente (não foi
 substituído por uma derivação automática do `localPadraoId`), porque:
+
 1. Preserva a integridade histórica — se uma Marca mudar de Local no futuro, eventos
    passados continuam apontando pro Local onde realmente aconteceram.
 2. Prepara terreno pra quando uma Marca puder ter mais de um Local (dito explicitamente
@@ -91,6 +94,7 @@ já estava pendente na documentação anterior sobre integridade referencial no
 de exemplo agora respeitam a regra acima (testado programaticamente antes da entrega).
 
 **Campos novos exibidos na interface:**
+
 - Marca (`marca.html`): frequência do baile ("Baile mensal"/"Baile semanal"), Local
   padrão (nome + bairro/cidade, linkando pra `local.html`), botão de Site quando existir.
 - Local (`local.html`): tipo (exibido no eyebrow, ex. "Local · Bar Aberto"), descrição
@@ -167,6 +171,7 @@ mais, já que o clique agora abre um overlay temporário em vez de mudar o estad
 página. Badge do card de evento voltou a mostrar a data.
 
 **Implementado:**
+
 - `#story-viewer`: overlay fixo em tela cheia (`position: fixed; inset: 0`), com barra
   de progresso segmentada (1 segmento por evento do dia, preenchendo conforme avança) —
   o mesmo padrão visual do Instagram, mas nas cores da Terra Acesa.
@@ -192,7 +197,7 @@ eventos existem naquele dia (`9+` acima de 9). Só aparece quando há pelo menos
 **Ordem de execução importa aqui, de novo:** os cards renderizam de forma síncrona
 (sem esperar a contagem), exatamente como decidido antes quando esse mesmo tipo de
 problema apareceu na seta/controle direita. A contagem (`contarEventosPorData`, nova
-em `eventoService.js`) roda depois, de forma assíncrona, e só *preenche* os badges já
+em `eventoService.js`) roda depois, de forma assíncrona, e só _preenche_ os badges já
 existentes no DOM — nunca re-renderiza os cards. Isso evita repetir o bug de medir
 `scrollWidth` de um container vazio.
 
@@ -269,6 +274,7 @@ verificado em runtime (`apiDisponivel()`) e mostra aviso claro em vez de quebrar
 silenciosamente em navegador sem suporte.
 
 **Arquitetura do admin, separada do site público:**
+
 - `fileAccess.js` — única camada que toca disco de verdade (abrir pasta, ler/escrever
   JSON). Isolada de propósito, pra nenhum outro módulo precisar saber como a
   persistência funciona por baixo.
@@ -362,6 +368,7 @@ pros 7 dias da semana em português. Marca sem `diasSemana` não mostra nada ext
 emoji (🎂 aniversariante, ℹ️ outros) + a descrição. Evento sem `condicoesEspeciais`
 não mostra a seção (testado). Descrição com aspas e "&" testada especificamente, já
 que o texto vem direto do que foi digitado no admin.
+
 ## 2026-09-28 — Login com Google + entidade Perfil (primeira feature de Fase 2)
 
 **Contexto:** login com Google via Supabase Auth já estava desenhado (ver
@@ -371,6 +378,7 @@ página de Perfil (Foto, Nome, Sobrenome, apelido, e-mail, cidade/estado/país,
 Instagram, data de nascimento, gênero).
 
 **Bugs corrigidos na configuração de auth:**
+
 - `authService.js` usava `window.location.origin` no `redirectTo`/`emailRedirectTo` —
   quebraria em produção no GitHub Pages, porque o site não vive na raiz do domínio
   (`.../MovimentoLivreDeForro/`, não `https://thiagotatagiba.github.io/`). Trocado
@@ -448,6 +456,7 @@ misturar visualização e edição numa página só deixava a tela sempre cheia 
 mesmo pra quem só queria conferir os próprios dados.
 
 **Decisão:** duas páginas, cada uma com uma responsabilidade:
+
 - `perfil.html` — visualização, somente leitura. É o destino de todo link "Meu Perfil"
   e do clique no nome no menu lateral (nenhuma outra página precisou mudar por causa
   disso). Mostra apelido como nome principal, foto, localização, Instagram (como link
@@ -606,6 +615,7 @@ então era uma lista `<dl>` plana (rótulo em cima, valor embaixo, repetido).
 
 **Decisão:** reaproveitar padrões visuais já existentes no site, em vez de
 criar um estilo novo:
+
 - Localização vira uma pílula no estilo do filtro "Grande Vitória" da Home
   (`--cor-pine-claro`, `--raio-pilula`), com o mesmo ícone de pin já usado lá.
 - Instagram e WhatsApp viram **chips clicáveis** lado a lado (estilo
@@ -771,6 +781,7 @@ link acima do título é o que fica (é funcional: leva à página da Marca).
 só editável à mão no JSON); agora ganhou campo no formulário, e `marca.capa` é
 novo. Mesmo padrão de `evento.imagemUrl`: texto livre, caminho local
 (`assets/marcas/...`) ou URL. Opcionais — Marca sem imagem continua igual.
+
 - `marca.html`: capa vira fundo do cabeçalho (gradiente escuro por cima pra
   manter o texto legível), logo circular ao lado do título.
 - `evento.html`: mini-logo no link da Marca.
@@ -787,7 +798,7 @@ lado do coração (`.midia-acoes` + `.botao-midia` substituíram o antigo
 `.botao-favoritar` absoluto).
 
 **Limitação conhecida do compartilhar:** o link compartilhado abre certo, mas
-a *prévia* (título/imagem que o WhatsApp mostra) será genérica — as páginas
+a _prévia_ (título/imagem que o WhatsApp mostra) será genérica — as páginas
 são montadas por JavaScript no navegador, e os robôs que geram prévias não
 executam JS. Resolver exige HTML por evento com meta tags Open Graph
 (gerado no deploy, ou servido por uma Edge Function do Supabase). Não feito.
@@ -892,6 +903,7 @@ testáveis sem Supabase. A Carteira só aparece no menu logado
 Ao sair da conta, os cartões são removidos da tela.
 
 **Fora do escopo desta versão (limitações conhecidas):**
+
 - **Sem internet na porta do evento a imagem não abre.** Para funcionar offline
   é preciso guardar a lista e as imagens no aparelho (IndexedDB) e limpar no
   logout. É o próximo passo mais valioso; hoje o print na galeria do celular é
@@ -1016,16 +1028,17 @@ OG pré-renderizada; lint/CI; Festival, Bandas/DJs, importadores e mapa (P3).
 
 ## 2026-10-28 (continuação 2) — Capa curta e página de evento em duas colunas
 
-Feedback depois do teste no navegador: *"a capa da marca ou evento ficaram
+Feedback depois do teste no navegador: _"a capa da marca ou evento ficaram
 enormes quando acessadas do computador, a ideia é ficar pequena a altura; na
 capa tem que ter a foto de perfil da Marca e a marca a que pertence; a página
-de evento é a que mais precisa ser melhorada."*
+de evento é a que mais precisa ser melhorada."_
 
 **Causa:** a página de evento usava `aspect-ratio: 16/10` em largura total —
 **791px de altura no desktop** (medido). Marca e Local usavam a capa como fundo
-de um cabeçalho de 261px, com a identidade da Marca *abaixo* da imagem.
+de um cabeçalho de 261px, com a identidade da Marca _abaixo_ da imagem.
 
 **Decisões:**
+
 - **Capa do evento:** altura `clamp(180px, 24vw, 280px)`; foto de perfil da
   Marca (ou inicial, quando não há logo) + rótulo "Marca" + nome sobrepostos,
   e as ações (compartilhar/favoritar) no canto direito.
@@ -1071,9 +1084,9 @@ Marca/Local"), `js/pages/evento.js`, `js/pages/marca.js`, `js/pages/local.js`,
 
 ## 2026-10-28 (continuação 3) — Ocorrências semanais geradas foram removidas
 
-Depois de ver o site, o Thiago pediu: *"esses eventos testes que você criou, que
+Depois de ver o site, o Thiago pediu: _"esses eventos testes que você criou, que
 tá escrito 'Toda Quinta', pode excluir — não encontrei ele no código para
-remover."*
+remover."_
 
 **Por que não achava:** as ocorrências não existiam no JSON. Eram geradas em
 memória por `js/services/recorrenciaService.js` a partir de
@@ -1083,6 +1096,7 @@ apagar.
 
 **Decisão:** remover a geração e o arquivo. A agenda volta a listar **somente
 eventos reais**. Motivos:
+
 1. a ocorrência não é confirmada pela Marca — podia prometer baile que não
    acontece (mesmo risco que o selo "Semanal" já tinha);
 2. não é editável/excluível no admin, o que gera confusão legítima;
@@ -1158,7 +1172,6 @@ foi feito agora.
 `css/components.css`, `scripts/gerar-compartilhamento.js`,
 `compartilhar/*.html` (gerados), `scripts/validar-dados.js` e docs.
 
-
 ## 2026-11-11 - Leitura publica gradual do catalogo Supabase
 
 Adaptador preserva IDs legados e slugs; a FK composta seleciona somente a
@@ -1192,7 +1205,6 @@ também pelo backend B1. A demonstração é somente loopback/PGlite e depende d
 opção explícita no servidor; nenhum parâmetro de URL ativa acesso administrativo
 real. Administração fica fora do cache do PWA. Ver PAINEL_EVENTOS.md.
 
-
 ## 13/11/2026 — Homologação Auth/PostgREST separada (B3)
 
 O verificador de Auth/PostgREST usa chave pública e três contas de teste com
@@ -1205,7 +1217,6 @@ A disponibilidade do ambiente separado é pré-condição para comprovar os test
 reais; APIs simuladas locais não comprovam Auth nem concorrência remota.
 Procedimento e limites: docs/HOMOLOGACAO_AUTH.md.
 
-
 ## 13/11/2026 — Conflitos terminais e homologação Supabase real (B4)
 
 O projeto separado qmhrlexpnnbjntpecjis foi criado na organização confirmada,
@@ -1217,7 +1228,6 @@ antiga exige comparação explícita, nunca repetição automática com nova rev
 O histórico remoto de instalação recebeu timestamps novos pelo conector; não
 executar db push/reset sem reconciliação. Produção permanece com sete migrações,
 sem a base administrativa. Relatório: docs/HOMOLOGACAO_SUPABASE.md.
-
 
 ## 14/11/2026 — Convites de equipe com aceitação explícita (B5)
 

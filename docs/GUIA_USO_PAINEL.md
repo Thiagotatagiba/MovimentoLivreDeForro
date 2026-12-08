@@ -25,12 +25,12 @@ Somente administrador ativo da marca ou administrador do sistema pode convidar.
 
 O link só fica disponível na sessão em que foi criado. Se perdê-lo, revogue o convite e crie outro. O convite vale sete dias. Criar um convite não concede acesso imediatamente. No estado atual, nenhum e-mail é enviado automaticamente.
 
-| Permissão | Alcance |
-| --- | --- |
-| Editar a marca | Permissão registrada; a tela de edição de marca ainda não foi entregue neste painel. |
-| Editar eventos | Editar e salvar rascunhos dos eventos existentes da marca. |
-| Publicar eventos | Publicar rascunhos salvos e alterar a situação dos eventos publicados. |
-| Gerenciar listas | Criar/encerrar listas, conferir grupos e corrigir nomes após fechamento. |
+| Permissão        | Alcance                                                                                    |
+| ---------------- | ------------------------------------------------------------------------------------------ |
+| Editar a marca   | Permissão registrada; a tela de edição de marca ainda não foi entregue neste painel.       |
+| Editar eventos   | Editar e salvar rascunhos dos eventos existentes da marca.                                 |
+| Publicar eventos | Publicar rascunhos salvos e alterar a situação dos eventos publicados.                     |
+| Gerenciar listas | Criar/encerrar listas, conferir grupos e corrigir nomes após fechamento.                   |
 | Consultar listas | Conferir grupos e preparar texto após fechamento; não permite criar, encerrar ou corrigir. |
 
 Editar e publicar são permissões separadas. Uma pessoa que só publica não pode editar o rascunho. Um administrador da marca tem as permissões de administração dessa marca, não das demais.
@@ -99,15 +99,15 @@ A situação é uma operação separada do rascunho. Cancelar ou adiar mantém a
 
 ## 8. Resolver problemas comuns
 
-| O que aconteceu | O que fazer |
-| --- | --- |
-| Nenhuma marca aparece | Confira a conta e peça ao administrador que confira o vínculo ativo. |
-| Convite não aparece ou não permite aceitar | Reabra o link original, confira e-mail primário confirmado, validade e estado. |
-| Link foi perdido ou copiado incompleto | Administrador deve revogar e gerar outro; não é possível recuperar o token pela lista. |
-| Não recebi e-mail | O envio automático ainda está desativado. Use o link particular compartilhado pelo administrador. |
-| Falha de conexão ao confirmar | Tente novamente sem mudar os dados. O painel reutiliza a solicitação para evitar duplicação. |
-| Botão de publicar não aparece ou está indisponível | Confira permissão, rascunho salvo, horários e confirmação dos dados. |
-| Alteração não apareceu no site de produção | Homologação é separada. Salvar rascunho também não publica. Confira onde a operação foi feita. |
+| O que aconteceu                                    | O que fazer                                                                                       |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Nenhuma marca aparece                              | Confira a conta e peça ao administrador que confira o vínculo ativo.                              |
+| Convite não aparece ou não permite aceitar         | Reabra o link original, confira e-mail primário confirmado, validade e estado.                    |
+| Link foi perdido ou copiado incompleto             | Administrador deve revogar e gerar outro; não é possível recuperar o token pela lista.            |
+| Não recebi e-mail                                  | O envio automático ainda está desativado. Use o link particular compartilhado pelo administrador. |
+| Falha de conexão ao confirmar                      | Tente novamente sem mudar os dados. O painel reutiliza a solicitação para evitar duplicação.      |
+| Botão de publicar não aparece ou está indisponível | Confira permissão, rascunho salvo, horários e confirmação dos dados.                              |
+| Alteração não apareceu no site de produção         | Homologação é separada. Salvar rascunho também não publica. Confira onde a operação foi feita.    |
 
 Para suporte, informe a tela, a marca/evento, a ação e o horário aproximado. Não envie senha, chave de API ou link completo de convite em chamados públicos. O responsável técnico encontra configuração e limites em [ENVIO_CONVITES.md](ENVIO_CONVITES.md) e [AGENDAMENTO_CONVITES.md](AGENDAMENTO_CONVITES.md).
 
@@ -178,8 +178,8 @@ Após entrar na sua conta, abra **Menu → Gestão** para acessar o painel. O at
 Na Gestão de eventos, clique no nome da **Marca** para abrir as opções. Use **Buscar marca** para filtrar e clique no resultado desejado. Digitar não troca a marca automaticamente. A marca selecionada aparece com ✓. Pelo teclado, use as setas e Enter; Escape fecha a busca mantendo a marca atual.
 
 ## Busca em locais e marcas
-No formulário, o seletor pesquisável **Local desta edição** também aparece ao editar um evento. A troca fica no rascunho e só altera o local público quando a nova versão é publicada. A seção **Lista VIP e desconto** aparece junto às condições especiais; a lista só pode ser criada quando a edição estiver publicada e confirmada.
 
+No formulário, o seletor pesquisável **Local desta edição** também aparece ao editar um evento. A troca fica no rascunho e só altera o local público quando a nova versão é publicada. A seção **Lista VIP e desconto** aparece junto às condições especiais; a lista só pode ser criada quando a edição estiver publicada e confirmada.
 
 O mesmo seletor com busca está disponível para escolher cadastros de **Locais** e **Marcas**, o **Local padrão** da marca, o **Local desta edição** ao criar evento e a marca dos convites. Clique no nome selecionado, digite para filtrar e escolha o resultado. Buscar não altera o cadastro. **Sem local fixo** continua disponível para marcas itinerantes; cadastros inativos continuam identificados na edição.
 
