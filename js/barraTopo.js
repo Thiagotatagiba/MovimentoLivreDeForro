@@ -36,29 +36,25 @@
 
   var html =
     '<div class="barra-topo' + (temBusca ? ' barra-topo-com-busca' : '') + '">' +
-      '<a class="barra-topo-marca" href="index.html" aria-label="Vai Ter Forró! — início">' +
+      '<a class="barra-topo-marca" href="index.html" aria-label="Vai Ter Forró! — início"' + atual('index.html') + '>' +
         '<img src="assets/icons/logo-64.png" alt="" width="26" height="26">' +
         '<span>Vai Ter Forró!</span>' +
       '</a>' +
       '<span class="barra-topo-espaco-mobile"></span>' +
-      '<button type="button" class="barra-topo-conta-entrar" id="topo-entrar">Entrar</button>' +
       '<a href="favoritos.html" class="barra-topo-icone barra-topo-favoritos" id="topo-favoritos" aria-label="Ver favoritos" hidden>' + svgCoracao + '</a>' +
-      '<a class="barra-topo-conta-perfil" id="topo-perfil" href="perfil.html" aria-label="Abrir meu perfil" hidden>' +
-        '<img src="assets/icons/avatar-padrao.svg" alt="" width="40" height="40">' +
-      '</a>' +
       '<span class="barra-topo-espaco"></span>' +
       '<nav class="barra-topo-nav" aria-label="Navega\u00e7\u00e3o principal">' +
-        '<a href="index.html"' + atual('index.html') + '>In\u00edcio</a>' +
         '<a href="index.html?buscar=1" class="barra-topo-buscar">Buscar</a>' +
         '<a href="agenda.html"' + atual('agenda.html') + '>Eventos</a>' +
-        '<a href="favoritos.html"' + atual('favoritos.html') + '>Favoritos</a>' +
-        '<a href="perfil.html"' + atual('perfil.html') + '>Meu Perfil</a>' +
-        '<a id="topo-gestao" hidden>Gestão</a>' +
         '<button type="button" class="barra-topo-menu botao-menu-global" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-lateral">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>' +
           '<span>Menu</span>' +
         '</button>' +
       '</nav>' +
+      '<button type="button" class="barra-topo-conta-entrar" id="topo-entrar">Entrar</button>' +
+      '<a class="barra-topo-conta-perfil" id="topo-perfil" href="perfil.html" aria-label="Abrir meu perfil" hidden>' +
+        '<img src="assets/icons/avatar-padrao.svg" alt="" width="40" height="40">' +
+      '</a>' +
       iconeDireita +
     '</div>';
 

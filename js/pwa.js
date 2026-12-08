@@ -75,15 +75,22 @@ function gerarMenuLateral() {
   const html = `
 <div class="menu-overlay" id="menu-overlay" hidden></div>
 <aside class="menu-lateral" id="menu-lateral" aria-hidden="true" inert>
+  <button type="button" class="menu-lateral-fechar" aria-label="Fechar menu">&times;</button>
   <div class="menu-lateral-topo">
     <p>Bem vindo,</p>
     <h2 id="painel-usuario-nome">Forrozeiro</h2>
     <button type="button" id="painel-usuario-acao" class="menu-lateral-acao-auth">Entrar</button>
   </div>
+  <div class="menu-lateral-convite" id="menu-convite-login" hidden>
+    <p class="menu-lateral-convite-kicker">Seu forró, do seu jeito</p>
+    <h2>Guarde o que você quer viver</h2>
+    <p>Salve eventos e acompanhe suas marcas favoritas em um só lugar.</p>
+    <button type="button" id="menu-convite-entrar">Entrar ou criar conta</button>
+  </div>
   <nav class="menu-lateral-links" aria-label="Menu">
-    <a href="index.html">In\u00edcio</a>
-    <a href="index.html?buscar=1">Buscar</a>
-    <a href="agenda.html">Eventos</a>
+    <a class="menu-lateral-primario" href="index.html">In\u00edcio</a>
+    <a class="menu-lateral-primario" href="index.html?buscar=1">Buscar</a>
+    <a class="menu-lateral-primario" href="agenda.html">Eventos</a>
     <a href="favoritos.html">Favoritos</a>
     <a href="perfil.html">Meu Perfil</a>
     <a href="carteira.html" id="menu-carteira" hidden>Carteira de ingressos</a>
@@ -119,7 +126,7 @@ function configurarMenuLateral() {
   if (botoesMenu.length === 0 || !menuLateral || !overlay) return;
   let botaoAcionador = botoesMenu[0];
 
-  const focaveis = () => [...menuLateral.querySelectorAll('a[href], button:not([disabled])')].filter(el=>!el.hidden);
+  const focaveis = () => [...menuLateral.querySelectorAll('a[href], button:not([disabled])')].filter(el=>!el.hidden && getComputedStyle(el).display !== 'none');
 
   function abrirMenu(botao) {
     botaoAcionador = botao;
@@ -151,6 +158,7 @@ function configurarMenuLateral() {
   }));
 
   overlay.addEventListener('click', () => fecharMenu());
+  menuLateral.querySelector('.menu-lateral-fechar').addEventListener('click', () => fecharMenu());
 
   document.addEventListener('keydown', (evento) => {
     if (evento.key === 'Escape' && menuLateral.classList.contains('aberto')) {
