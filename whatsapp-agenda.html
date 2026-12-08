@@ -15,6 +15,7 @@
   <main>
     <section class="intro"><span>Compartilhe a programação</span><h1>Agenda para WhatsApp</h1><p>Escolha o período e prepare uma mensagem para enviar à turma.</p></section>
     <section class="datas" aria-label="Período da agenda"><label for="data-inicio">De<input id="data-inicio" type="date"></label><label for="data-fim">Até<input id="data-fim" type="date"></label></section>
+    <label class="opcao-atracoes" for="adicionar-atracoes" style="display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;color:#526358;font-size:14px;font-weight:600;cursor:pointer"><input id="adicionar-atracoes" type="checkbox" checked><span>Adicionar atrações</span></label>
     <div class="acoes"><button id="copiar" type="button" class="secundario">Copiar texto</button><button id="compartilhar" type="button">Compartilhar no WhatsApp</button></div>
     <p class="status" id="status" role="status" aria-live="polite">Carregando agenda…</p>
     <label class="sr" for="mensagem">Mensagem da agenda</label><textarea class="resultado" id="mensagem" spellcheck="true"></textarea>

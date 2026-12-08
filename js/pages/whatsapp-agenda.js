@@ -8,6 +8,7 @@ import { horarioEvento } from "../utils/eventoPublico.js";
 
 const inicio = document.getElementById("data-inicio");
 const fim = document.getElementById("data-fim");
+const adicionarAtracoes = document.getElementById("adicionar-atracoes");
 const mensagem = document.getElementById("mensagem");
 const status = document.getElementById("status");
 const hoje = paraISOLocal(inicioDoDia());
@@ -23,6 +24,14 @@ function dataBonita(iso, comDiaSemana = false) {
   }).format(new Date(`${iso}T12:00:00Z`));
 }
 
+function periodoBonito(inicioIso, fimIso) {
+  if (inicioIso.slice(0, 7) === fimIso.slice(0, 7)) {
+    const diaInicio = Number(inicioIso.slice(8, 10));
+    return `${diaInicio} a ${dataBonita(fimIso)}`;
+  }
+  return `${dataBonita(inicioIso)} a ${dataBonita(fimIso)}`;
+}
+
 function instagram(marca) {
   const url = marca?.instagram;
   if (!url) return "";
@@ -30,6 +39,23 @@ function instagram(marca) {
   if (/^@[\w.]+$/.test(url))
     return `https://www.instagram.com/${url.slice(1)}/`;
   return "";
+}
+
+function instagramCurto(url) {
+  return url
+    .replace(/^https?:\/\/(?:www\.)?/i, "")
+    .replace(/\/+$/, "");
+}
+
+function formatarAtracoes(lineup) {
+  const bandas = [...new Set((lineup?.bandas ?? []).map((nome) => String(nome).trim()).filter(Boolean))];
+  const djs = [...new Set((lineup?.djs ?? []).map((nome) => String(nome).trim()).filter(Boolean))];
+  const professores = [...new Set((lineup?.professores ?? []).map((nome) => String(nome).trim()).filter(Boolean))];
+  const grupos = [];
+  if (bandas.length) grupos.push(`🎤 ${bandas.join(" · ")}`);
+  if (djs.length) grupos.push(`🎧 ${djs.join(" · ")}`);
+  if (professores.length) grupos.push("👣 " + professores.join(" · "));
+  return grupos.join(" · ");
 }
 
 async function gerar() {
@@ -55,10 +81,9 @@ async function gerar() {
     }
     const linhas = [
       "🎶 *AGENDA DE FORRÓ*",
-      "*Vai Ter Forró!*",
-      "vaiterforro.com.br",
-      "",
-      `📅 ${dataBonita(inicio.value)} a ${dataBonita(fim.value)}`,
+      "*Vai Ter Forró!* vaiterforro.com.br",
+      `📅 *${periodoBonito(inicio.value, fim.value)}*`,
+      "━━━━━━━━━━━━",
       "",
     ];
     if (!eventos.length) {
@@ -87,18 +112,24 @@ async function gerar() {
             .filter(Boolean)
             .join(" · ");
           linhas.push(`🪗 *${horario} — ${nome}*`);
+          if (adicionarAtracoes.checked) {
+            const atracoes = formatarAtracoes(evento.lineup);
+            if (atracoes) linhas.push(atracoes);
+          }
           if (lugar) linhas.push(`📍 _${lugar}_`);
           if (evento.ingresso?.tipoEntrada)
             linhas.push(`🎟️ ${rotuloTipoEntrada(evento.ingresso.tipoEntrada)}`);
           const ig = instagram(evento.marca);
-          if (ig) linhas.push(`📲 ${ig}`);
+          if (ig) linhas.push(`📲 ${instagramCurto(ig)}`);
           linhas.push("");
         }
       }
     }
     linhas.push(
       "💚 Mais informações e agenda completa: https://vaiterforro.com.br",
-      `> Lista atualizada ${dataBonita(hoje)}`,
+      "Nos siga no Instagram: instagram.com/vaiterforro.app",
+      "",
+      `> Lista atualizada ${dataBonita(hoje)} - Região da Grande Vitória - ES`,
     );
     mensagem.value = linhas.join("\n");
     status.textContent = eventos.length
@@ -115,6 +146,7 @@ inicio.addEventListener("change", () => {
   gerar();
 });
 fim.addEventListener("change", gerar);
+adicionarAtracoes.addEventListener("change", gerar);
 document.getElementById("copiar").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(mensagem.value);

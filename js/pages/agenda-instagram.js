@@ -45,7 +45,10 @@ function handleInstagram(valor) {
     const handle = url.pathname.split("/").filter(Boolean)[0];
     return handle ? `@${handle}` : "";
   } catch {
-    const handle = texto.replace(/^https?:\/\//, "").split("/").filter(Boolean)[0];
+    const handle = texto
+      .replace(/^https?:\/\//, "")
+      .split("/")
+      .filter(Boolean)[0];
     return handle ? `@${handle.replace(/^@/, "")}` : "";
   }
 }
@@ -66,24 +69,35 @@ function atualizarLegenda(eventos) {
   });
 
   const linhas = [];
-  [...grupos.entries()].sort(([dataA], [dataB]) => dataA.localeCompare(dataB)).forEach(([data, eventosDia]) => {
-    const dataCompleta = formatarDataLegenda(data);
-    const diaSemana = new Intl.DateTimeFormat("pt-BR", { weekday: "long", timeZone: "UTC" })
-      .format(new Date(`${data}T12:00:00Z`))
-      .toLocaleUpperCase("pt-BR");
+  [...grupos.entries()]
+    .sort(([dataA], [dataB]) => dataA.localeCompare(dataB))
+    .forEach(([data, eventosDia]) => {
+      const dataCompleta = formatarDataLegenda(data);
+      const diaSemana = new Intl.DateTimeFormat("pt-BR", {
+        weekday: "long",
+        timeZone: "UTC",
+      })
+        .format(new Date(`${data}T12:00:00Z`))
+        .toLocaleUpperCase("pt-BR");
 
-    if (linhas.length) linhas.push("");
-    linhas.push(dataCompleta);
-    linhas.push(diaSemana);
-    linhas.push("");
+      if (linhas.length) linhas.push("");
+      linhas.push(dataCompleta);
+      linhas.push(diaSemana);
+      linhas.push("");
 
-    [...eventosDia].sort((a, b) => String(a.horario ?? "").localeCompare(String(b.horario ?? ""))).forEach((evento) => {
-      const hora = evento.horario ? horarioEvento({ horario: evento.horario }) : "Horário a confirmar";
-      const marca = evento.marca?.nome ?? evento.titulo;
-      const perfil = handleInstagram(evento.marca?.instagram);
-      linhas.push(`🪗 ${hora} - ${marca}${perfil ? ` ${perfil}` : ""}`);
+      [...eventosDia]
+        .sort((a, b) =>
+          String(a.horario ?? "").localeCompare(String(b.horario ?? "")),
+        )
+        .forEach((evento) => {
+          const hora = evento.horario
+            ? horarioEvento({ horario: evento.horario })
+            : "Horário a confirmar";
+          const marca = evento.marca?.nome ?? evento.titulo;
+          const perfil = handleInstagram(evento.marca?.instagram);
+          linhas.push(`🪗 ${hora} - ${marca}${perfil ? ` ${perfil}` : ""}`);
+        });
     });
-  });
 
   legendaInstagram.value = linhas.join("\n");
   legendaStatus.textContent = eventos.length
@@ -212,10 +226,13 @@ async function carregarData(data) {
     if (eventos.length) {
       subtitulo.textContent = `${eventos.length} ${eventos.length === 1 ? "baile" : "bailes"}`;
       const cards = eventos.map((evento) => {
-        const atracoes = [...new Set([
-          ...(evento.lineup?.bandas ?? []),
-          ...(evento.lineup?.djs ?? []),
-        ].map((nome) => String(nome).trim()).filter(Boolean))];
+        const atracoes = [
+          ...new Set(
+            [...(evento.lineup?.bandas ?? []), ...(evento.lineup?.djs ?? [])]
+              .map((nome) => String(nome).trim())
+              .filter(Boolean),
+          ),
+        ];
         return `
       <article class="evento">
         <div class="hora">${escaparHtml(evento.horario ? horarioEvento({ horario: evento.horario }) : "Hoje")}</div>
@@ -310,10 +327,13 @@ async function carregarPeriodo(inicio, fim) {
 }
 
 function criarCard(evento) {
-  const atracoes = [...new Set([
-    ...(evento.lineup?.bandas ?? []),
-    ...(evento.lineup?.djs ?? []),
-  ].map((nome) => String(nome).trim()).filter(Boolean))];
+  const atracoes = [
+    ...new Set(
+      [...(evento.lineup?.bandas ?? []), ...(evento.lineup?.djs ?? [])]
+        .map((nome) => String(nome).trim())
+        .filter(Boolean),
+    ),
+  ];
   return `<article class="evento">
     <div class="info-evento"><h2 class="nome">${evento.horario ? `<span class="hora-periodo">${escaparHtml(horarioEvento({ horario: evento.horario }))}</span> - ` : ""}${escaparHtml(evento.marca?.nome ?? evento.titulo)}</h2>${mostrarArtistas.checked && atracoes.length ? `<p class="atracoes-periodo">${escaparHtml(atracoes.join(" · "))}</p>` : ""}${situacaoEvento(evento) ? `<div class="selo">${escaparHtml(situacaoEvento(evento))}</div>` : ""}</div>
     <p class="detalhe">${escaparHtml(evento.local?.cidade ?? evento.marca?.cidadeBase ?? "Cidade a confirmar")}${evento.local?.nome ? ` &middot; ${escaparHtml(evento.local.nome)}` : ""}</p>
@@ -403,8 +423,7 @@ function dividirEmPaginas(htmlCards) {
     novaPagina.style.top = "";
     novaPagina.querySelector("h1").textContent =
       paginaAtual.querySelector("h1").textContent;
-    novaPagina.querySelector(".subtitulo").textContent =
-      subtitulo.textContent;
+    novaPagina.querySelector(".subtitulo").textContent = subtitulo.textContent;
     paginas.append(novaPagina);
     todasPaginas.push(novaPagina);
     paginaAtual = novaPagina;
@@ -415,7 +434,7 @@ function dividirEmPaginas(htmlCards) {
   const ehStory = poster.classList.contains("poster--story");
   const gruposDia = [];
 
-  for (let indice = 0; indice < htmlCards.length;) {
+  for (let indice = 0; indice < htmlCards.length; ) {
     const bloco = document.createElement("div");
     bloco.innerHTML = htmlCards[indice];
     const primeiro = bloco.firstElementChild;
@@ -438,7 +457,8 @@ function dividirEmPaginas(htmlCards) {
     }
   }
 
-  const limitePagina = () => paginaAtual.querySelector(".rodape").getBoundingClientRect().top;
+  const limitePagina = () =>
+    paginaAtual.querySelector(".rodape").getBoundingClientRect().top;
 
   if (!ehPeriodo) {
     for (const grupo of gruposDia) {
