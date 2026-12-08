@@ -11,13 +11,16 @@ import {criarAtalhoGestao} from './atalhoGestao.js';
 export function inicializarPainelUsuario() {
   const nomeEl = document.getElementById('painel-usuario-nome');
   const acaoEl = document.getElementById('painel-usuario-acao');
+  const conviteEl = document.getElementById('menu-convite-login');
+  const conviteBotaoEl = document.getElementById('menu-convite-entrar');
+  const menuEl = document.getElementById('menu-lateral');
   // Item do menu que só faz sentido pra quem está logado (pode não existir na página).
   const carteiraEl = document.getElementById('menu-carteira');
   const carregarContexto=async()=>{
     const {administracao}=await import('../services/administracaoService.js');
     return administracao.carregarContexto();
   };
-  const atalhosGestao=['menu-gestao-publico','topo-gestao'].map(id=>
+  const atalhosGestao=['menu-gestao-publico'].map(id=>
     criarAtalhoGestao({elemento:document.getElementById(id),carregarContexto}));
   const atualizarGestao=usuario=>Promise.all(atalhosGestao.map(atualizar=>atualizar(usuario)));
   let geracao=0;
@@ -38,7 +41,12 @@ export function inicializarPainelUsuario() {
   // Páginas que ainda não tiverem esses elementos simplesmente não fazem nada.
   if (!nomeEl || !acaoEl) return;
 
+  const abrirLoginDoMenu = () => {
+    menuEl?.querySelector('.menu-lateral-fechar')?.click();
+    abrirModalLogin();
+  };
   entrarTopoEl?.addEventListener('click', () => abrirModalLogin());
+  conviteBotaoEl?.addEventListener('click', abrirLoginDoMenu);
   avatarTopoEl?.addEventListener('error', () => {
     if (avatarTopoEl.dataset.fallbackApplied === 'true') return;
     avatarTopoEl.dataset.fallbackApplied = 'true';
@@ -69,6 +77,8 @@ export function inicializarPainelUsuario() {
     // Nome do Google como fallback imediato, enquanto o apelido real do
     // perfil (que pode já ter sido customizado) ainda está carregando.
     nomeEl.textContent = usuario.user_metadata?.full_name || usuario.email || 'Forrozeiro';
+    if (conviteEl) conviteEl.hidden = true;
+    menuEl?.classList.remove('menu-lateral-deslogado');
     if (carteiraEl) carteiraEl.hidden = false;
     nomeEl.style.cursor = 'pointer';
     nomeEl.onclick = () => { window.location.href = 'perfil.html'; };
@@ -94,6 +104,8 @@ export function inicializarPainelUsuario() {
     usuarioMenu=null;
     atualizarGestao(null);
     nomeEl.textContent = 'Forrozeiro';
+    if (conviteEl) conviteEl.hidden = false;
+    menuEl?.classList.add('menu-lateral-deslogado');
     if (carteiraEl) carteiraEl.hidden = true;
     nomeEl.style.cursor = '';
     nomeEl.onclick = null;
@@ -103,6 +115,6 @@ export function inicializarPainelUsuario() {
     definirAvatar(AVATAR_PADRAO);
 
     acaoEl.textContent = 'Entrar';
-    acaoEl.onclick = () => abrirModalLogin();
+    acaoEl.onclick = abrirLoginDoMenu;
   }
 }

@@ -11,7 +11,7 @@ import {criarLeitorCatalogo} from '../../js/repositories/catalogoRepository.js';
 const $=id=>document.getElementById(id);
 const seletorMarca=criarSeletorMarca({raiz:$('seletor-marca'),select:$('marca'),botao:$('marca-abrir'),busca:$('marca-busca'),painel:$('marca-painel'),lista:$('marcas-opcoes'),vazio:$('marca-vazia'),status:$('marca-resultados')});
 const seletorLocal=melhorarSelect($('local-novo'),{singular:'local',plural:'locais',buscar:'Buscar local',vazio:'Nenhum local encontrado.',marcarAlteracao:true});
-function atualizarTipoEntrada(){const outro=$('tipo-entrada').value==='__outro__';$('entrada-personalizada').hidden=!outro;$('tipo-entrada-outro').disabled=!outro;$('tipo-entrada-outro').required=outro;}
+function atualizarTipoEntrada(){const outro=$('tipo-entrada').value==='__outro__',gratuito=$('tipo-entrada').value==='Gratuito';$('entrada-personalizada').hidden=!outro;$('tipo-entrada-outro').disabled=!outro;$('tipo-entrada-outro').required=outro;if(gratuito)$('preco').value='0';$('preco').disabled=gratuito;}
 $('tipo-entrada').addEventListener('input',atualizarTipoEntrada);
 $('tipo-entrada').addEventListener('change',atualizarTipoEntrada);
 

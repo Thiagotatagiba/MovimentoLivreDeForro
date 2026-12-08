@@ -27,7 +27,9 @@ export async function ligarBotaoInteracao(botao, entidadeTipo, entidadeId, texto
   botao.addEventListener('click', async () => {
     const usuarioAtual = await obterUsuarioAtual();
     if (!usuarioAtual) {
-      abrirModalLogin();
+      abrirModalLogin({ subtitulo: entidadeTipo === 'evento'
+        ? 'Entre para guardar este evento nos seus favoritos.'
+        : 'Entre para acompanhar esta marca nos seus favoritos.' });
       return;
     }
 
