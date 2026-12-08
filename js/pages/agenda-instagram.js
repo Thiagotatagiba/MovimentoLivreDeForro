@@ -28,9 +28,80 @@ const rotuloDataFinal = document.getElementById("rotulo-data-final");
 const modalPreview = document.getElementById("modal-preview");
 const imagemPreview = document.getElementById("imagem-preview");
 const contadorPreview = document.getElementById("contador-preview");
+const legendaInstagram = document.getElementById("legenda-instagram");
+const legendaStatus = document.getElementById("legenda-status");
+const botaoCopiarLegenda = document.getElementById("copiar-legenda");
+const mostrarArtistas = document.getElementById("mostrar-artistas");
 let imagensPreview = [];
 let indicePreview = 0;
 let dataSelecionada = paraISOLocal(inicioDoDia());
+
+function handleInstagram(valor) {
+  const texto = String(valor ?? "").trim();
+  if (!texto) return "";
+  if (texto.startsWith("@")) return texto;
+  try {
+    const url = new URL(texto);
+    const handle = url.pathname.split("/").filter(Boolean)[0];
+    return handle ? `@${handle}` : "";
+  } catch {
+    const handle = texto.replace(/^https?:\/\//, "").split("/").filter(Boolean)[0];
+    return handle ? `@${handle.replace(/^@/, "")}` : "";
+  }
+}
+
+function formatarDataLegenda(iso) {
+  const dataCompleta = formatarDataCompleta(iso).replace(/^[^,]+,\s*/, "");
+  const partes = dataCompleta.split(" de ");
+  if (partes.length < 2) return capitalizar(dataCompleta);
+  partes[1] = capitalizar(partes[1]);
+  return partes.join(" de ");
+}
+
+function atualizarLegenda(eventos) {
+  const grupos = new Map();
+  eventos.forEach((evento) => {
+    if (!grupos.has(evento.data)) grupos.set(evento.data, []);
+    grupos.get(evento.data).push(evento);
+  });
+
+  const linhas = [];
+  [...grupos.entries()].sort(([dataA], [dataB]) => dataA.localeCompare(dataB)).forEach(([data, eventosDia]) => {
+    const dataCompleta = formatarDataLegenda(data);
+    const diaSemana = new Intl.DateTimeFormat("pt-BR", { weekday: "long", timeZone: "UTC" })
+      .format(new Date(`${data}T12:00:00Z`))
+      .toLocaleUpperCase("pt-BR");
+
+    if (linhas.length) linhas.push("");
+    linhas.push(dataCompleta);
+    linhas.push(diaSemana);
+    linhas.push("");
+
+    [...eventosDia].sort((a, b) => String(a.horario ?? "").localeCompare(String(b.horario ?? ""))).forEach((evento) => {
+      const hora = evento.horario ? horarioEvento({ horario: evento.horario }) : "Horário a confirmar";
+      const marca = evento.marca?.nome ?? evento.titulo;
+      const perfil = handleInstagram(evento.marca?.instagram);
+      linhas.push(`🪗 ${hora} - ${marca}${perfil ? ` ${perfil}` : ""}`);
+    });
+  });
+
+  legendaInstagram.value = linhas.join("\n");
+  legendaStatus.textContent = eventos.length
+    ? `${eventos.length} ${eventos.length === 1 ? "baile" : "bailes"} na legenda.`
+    : "Nenhum baile na legenda.";
+}
+
+botaoCopiarLegenda.addEventListener("click", async () => {
+  if (!legendaInstagram.value.trim()) return;
+  try {
+    await navigator.clipboard.writeText(legendaInstagram.value);
+    legendaStatus.textContent = "Legenda copiada!";
+  } catch {
+    legendaInstagram.focus();
+    legendaInstagram.select();
+    legendaStatus.textContent = "Legenda selecionada. Use Ctrl+C para copiar.";
+  }
+});
 
 function ajustarEscalaPoster() {
   const alturaPoster = formatoArte.checked ? 1920 : 1350;
@@ -43,8 +114,22 @@ function ajustarEscalaPoster() {
   });
 }
 
-formatoArte.addEventListener("change", ajustarEscalaPoster);
+formatoArte.addEventListener("change", () => {
+  ajustarEscalaPoster();
+  if (modoSelecionado === "periodo") {
+    carregarPeriodo(seletorData.value, seletorDataFinal.value);
+  } else if (seletorData.value) {
+    carregarData(seletorData.value);
+  }
+});
 window.addEventListener("resize", ajustarEscalaPoster);
+mostrarArtistas.addEventListener("change", () => {
+  if (modoSelecionado === "periodo") {
+    carregarPeriodo(seletorData.value, seletorDataFinal.value);
+  } else if (seletorData.value) {
+    carregarData(seletorData.value);
+  }
+});
 ajustarEscalaPoster();
 
 seletorData.value = dataSelecionada;
@@ -60,6 +145,8 @@ function selecionarModoVisual(modo) {
 function selecionarModo(modo) {
   modoSelecionado = modo;
   const periodo = modo === "periodo";
+  mostrarArtistas.disabled = false;
+  mostrarArtistas.title = "Mostra os artistas nos cards da arte";
   botaoModoDia.setAttribute("aria-pressed", String(!periodo));
   botaoModoDia.classList.toggle("ativo", !periodo);
   botaoModoPeriodo.setAttribute("aria-pressed", String(periodo));
@@ -79,6 +166,7 @@ function selecionarModo(modo) {
 botaoModoDia.addEventListener("click", () => selecionarModo("dia"));
 botaoModoPeriodo.addEventListener("click", () => selecionarModo("periodo"));
 selecionarModoVisual("dia");
+mostrarArtistas.disabled = false;
 seletorData.addEventListener("change", () => {
   if (!seletorData.value) return;
   if (modoSelecionado === "periodo") {
@@ -120,19 +208,25 @@ async function carregarData(data) {
   status.textContent = "Carregando agenda…";
   try {
     const eventos = await listarEventosPorData(data);
+    atualizarLegenda(eventos);
     if (eventos.length) {
       subtitulo.textContent = `${eventos.length} ${eventos.length === 1 ? "baile" : "bailes"}`;
-      const cards = eventos.map(
-        (evento) => `
+      const cards = eventos.map((evento) => {
+        const atracoes = [...new Set([
+          ...(evento.lineup?.bandas ?? []),
+          ...(evento.lineup?.djs ?? []),
+        ].map((nome) => String(nome).trim()).filter(Boolean))];
+        return `
       <article class="evento">
         <div class="hora">${escaparHtml(evento.horario ? horarioEvento({ horario: evento.horario }) : "Hoje")}</div>
         <div class="info-evento"><h2 class="nome">${escaparHtml(evento.marca?.nome ?? evento.titulo)}</h2>
+          ${mostrarArtistas.checked && atracoes.length ? `<p class="atracoes">${escaparHtml(atracoes.join(" · "))}</p>` : ""}
           ${situacaoEvento(evento) ? `<div class="selo">${escaparHtml(situacaoEvento(evento))}</div>` : ""}
         </div>
         <p class="detalhe">${escaparHtml(evento.local?.cidade ?? evento.marca?.cidadeBase ?? "Cidade a confirmar")}${evento.local?.nome ? ` &middot; ${escaparHtml(evento.local.nome)}` : ""}</p>
         ${evento.ingresso?.tipoEntrada ? `<span class="tag-entrada">${escaparHtml(rotuloTipoEntrada(evento.ingresso.tipoEntrada))}</span>` : ""}
-      </article>`,
-      );
+      </article>`;
+      });
       lista.innerHTML = cards.join("");
       dividirEmPaginas(cards);
     } else {
@@ -175,11 +269,13 @@ async function carregarPeriodo(inicio, fim) {
           String(a.horario ?? "").localeCompare(String(b.horario ?? "")),
       );
     lista.replaceChildren();
+    atualizarLegenda(eventos);
     poster.querySelector("#data").textContent = "";
     poster.querySelector("h1").textContent = "Agenda do Forró";
     poster.querySelector(".subtitulo").textContent = "";
     poster.setAttribute("data-data-arte", inicio);
     if (!eventos.length) {
+      atualizarLegenda(eventos);
       lista.innerHTML =
         '<div class="vazio">Nenhum baile cadastrado nesse período.</div>';
       status.textContent = "Nenhum evento encontrado nesse período.";
@@ -214,8 +310,12 @@ async function carregarPeriodo(inicio, fim) {
 }
 
 function criarCard(evento) {
+  const atracoes = [...new Set([
+    ...(evento.lineup?.bandas ?? []),
+    ...(evento.lineup?.djs ?? []),
+  ].map((nome) => String(nome).trim()).filter(Boolean))];
   return `<article class="evento">
-    <div class="info-evento"><h2 class="nome">${evento.horario ? `<span class="hora-periodo">${escaparHtml(horarioEvento({ horario: evento.horario }))}</span> - ` : ""}${escaparHtml(evento.marca?.nome ?? evento.titulo)}</h2>${situacaoEvento(evento) ? `<div class="selo">${escaparHtml(situacaoEvento(evento))}</div>` : ""}</div>
+    <div class="info-evento"><h2 class="nome">${evento.horario ? `<span class="hora-periodo">${escaparHtml(horarioEvento({ horario: evento.horario }))}</span> - ` : ""}${escaparHtml(evento.marca?.nome ?? evento.titulo)}</h2>${mostrarArtistas.checked && atracoes.length ? `<p class="atracoes-periodo">${escaparHtml(atracoes.join(" · "))}</p>` : ""}${situacaoEvento(evento) ? `<div class="selo">${escaparHtml(situacaoEvento(evento))}</div>` : ""}</div>
     <p class="detalhe">${escaparHtml(evento.local?.cidade ?? evento.marca?.cidadeBase ?? "Cidade a confirmar")}${evento.local?.nome ? ` &middot; ${escaparHtml(evento.local.nome)}` : ""}</p>
     ${evento.ingresso?.tipoEntrada ? `<span class="tag-entrada">${escaparHtml(rotuloTipoEntrada(evento.ingresso.tipoEntrada))}</span>` : ""}
   </article>`;
@@ -296,44 +396,99 @@ function dividirEmPaginas(htmlCards) {
   let paginaAtual = poster;
   let listaAtual = listaInicial;
 
-  for (let indice = 0; indice < htmlCards.length; indice += 1) {
+  const criarPagina = () => {
+    const novaPagina = modelo.cloneNode(true);
+    novaPagina.style.position = "relative";
+    novaPagina.style.left = "";
+    novaPagina.style.top = "";
+    novaPagina.querySelector("h1").textContent =
+      paginaAtual.querySelector("h1").textContent;
+    novaPagina.querySelector(".subtitulo").textContent =
+      subtitulo.textContent;
+    paginas.append(novaPagina);
+    todasPaginas.push(novaPagina);
+    paginaAtual = novaPagina;
+    listaAtual = novaPagina.querySelector("#lista");
+  };
+
+  const ehPeriodo = poster.classList.contains("poster--periodo");
+  const ehStory = poster.classList.contains("poster--story");
+  const gruposDia = [];
+
+  for (let indice = 0; indice < htmlCards.length;) {
     const bloco = document.createElement("div");
     bloco.innerHTML = htmlCards[indice];
     const primeiro = bloco.firstElementChild;
-    const itensBloco = [primeiro];
-    if (
-      poster.classList.contains("poster--periodo") &&
-      primeiro.matches(".separador-dia") &&
-      htmlCards[indice + 1]
-    ) {
-      const proximo = document.createElement("div");
-      proximo.innerHTML = htmlCards[indice + 1];
-      itensBloco.push(proximo.firstElementChild);
+
+    if (primeiro?.matches?.(".separador-dia")) {
+      const grupo = { cabecalho: primeiro, eventos: [] };
+      indice += 1;
+      while (indice < htmlCards.length) {
+        const blocoEvento = document.createElement("div");
+        blocoEvento.innerHTML = htmlCards[indice];
+        const elemento = blocoEvento.firstElementChild;
+        if (elemento?.matches?.(".separador-dia")) break;
+        grupo.eventos.push(elemento);
+        indice += 1;
+      }
+      gruposDia.push(grupo);
+    } else {
+      gruposDia.push({ cabecalho: null, eventos: [primeiro] });
       indice += 1;
     }
+  }
 
-    itensBloco.forEach((item) => listaAtual.append(item));
-    const limite = paginaAtual
-      .querySelector(".rodape")
-      .getBoundingClientRect().top;
-    const fimBloco = itensBloco.at(-1).getBoundingClientRect().bottom;
-    if (fimBloco > limite - 24) {
-      itensBloco.forEach((item) => item.remove());
-      const novaPagina = modelo.cloneNode(true);
-      novaPagina.style.position = "relative";
-      novaPagina.style.left = "";
-      novaPagina.style.top = "";
-      novaPagina.querySelector("h1").textContent =
-        paginaAtual.querySelector("h1").textContent;
-      novaPagina.querySelector(".subtitulo").textContent =
-        subtitulo.textContent;
-      itensBloco.forEach((item) =>
-        novaPagina.querySelector("#lista").append(item),
-      );
-      paginas.append(novaPagina);
-      todasPaginas.push(novaPagina);
-      paginaAtual = novaPagina;
-      listaAtual = novaPagina.querySelector("#lista");
+  const limitePagina = () => paginaAtual.querySelector(".rodape").getBoundingClientRect().top;
+
+  if (!ehPeriodo) {
+    for (const grupo of gruposDia) {
+      for (const item of grupo.eventos) {
+        listaAtual.append(item);
+        if (item.getBoundingClientRect().bottom > limitePagina() - 24) {
+          item.remove();
+          criarPagina();
+          listaAtual.append(item);
+        }
+      }
+    }
+  } else if (!ehStory) {
+    for (const grupo of gruposDia) {
+      const itens = [grupo.cabecalho, ...grupo.eventos].filter(Boolean);
+      itens.forEach((item) => listaAtual.append(item));
+      const fimGrupo = itens.at(-1).getBoundingClientRect().bottom;
+      if (fimGrupo > limitePagina() - 24) {
+        itens.forEach((item) => item.remove());
+        criarPagina();
+        itens.forEach((item) => listaAtual.append(item));
+      }
+    }
+  } else {
+    for (const grupo of gruposDia) {
+      if (grupo.eventos.length === 0) continue;
+
+      if (grupo.cabecalho) {
+        const cabecalho = grupo.cabecalho.cloneNode(true);
+        listaAtual.append(cabecalho);
+        if (cabecalho.getBoundingClientRect().bottom > limitePagina() - 24) {
+          cabecalho.remove();
+          criarPagina();
+          listaAtual.append(grupo.cabecalho.cloneNode(true));
+        }
+      }
+
+      for (const eventoOriginal of grupo.eventos) {
+        const evento = eventoOriginal.cloneNode(true);
+        listaAtual.append(evento);
+
+        if (evento.getBoundingClientRect().bottom > limitePagina() - 24) {
+          evento.remove();
+          criarPagina();
+          if (grupo.cabecalho) {
+            listaAtual.append(grupo.cabecalho.cloneNode(true));
+          }
+          listaAtual.append(evento);
+        }
+      }
     }
   }
 
