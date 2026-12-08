@@ -84,6 +84,8 @@ export function abrirFormulario(id = null) {
   document.getElementById('mr-descricao').value = marca?.descricao ?? '';
   document.getElementById('mr-frequencia').value = marca?.frequencia ?? '';
   document.getElementById('mr-cidade').value = marca?.cidadeBase ?? '';
+  document.getElementById('mr-horario-inicio').value = marca?.horarioInicioPadrao ?? '';
+  document.getElementById('mr-horario-termino').value = marca?.horarioTerminoPadrao ?? '';
   marcarDiasSemana(marca?.diasSemana ?? []);
   document.getElementById('mr-categorias').value = listaParaTexto(marca?.categorias);
   document.getElementById('mr-instagram').value = marca?.instagram ?? '';
@@ -127,6 +129,8 @@ async function salvar(evento) {
     categorias: textoParaLista(document.getElementById('mr-categorias').value),
     cidadeBase: textoOuNulo(document.getElementById('mr-cidade').value),
     localPadraoId: textoOuNulo(document.getElementById('mr-local-padrao').value),
+    horarioInicioPadrao: textoOuNulo(document.getElementById('mr-horario-inicio').value),
+    horarioTerminoPadrao: textoOuNulo(document.getElementById('mr-horario-termino').value),
     instagram: textoOuNulo(document.getElementById('mr-instagram').value),
     whatsapp: textoOuNulo(document.getElementById('mr-whatsapp').value),
     site: textoOuNulo(document.getElementById('mr-site').value),

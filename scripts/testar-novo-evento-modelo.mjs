@@ -5,11 +5,15 @@ const serverResult=c=>({evento_id:'server-uuid',id_legado:'evt-generated',slug:'
 
 test('event code parser accepts only confirmed JSON fields and trims text without selecting identities',()=>{
  const content=interpretarCodigoEvento(JSON.stringify({titulo:' Baile ',data:'2026-12-20',horario:'22:00',dataTermino:'2026-12-21',horarioTermino:'02:00',terminoEstimado:false,descricao:' Noite de forró ',lineup:{bandas:[' Trio A '],djs:['DJ B']},ingresso:{tipoEntrada:'Ingresso online',precoAPartirDe:null,link:'https://tickets.test/evento'},imagemUrl:'https://images.test/arte.jpg',condicoesEspeciais:[{tipo:'outros',descricao:' Documento obrigatório '}]}));
- assert.equal(content.titulo,'Baile');assert.equal(content.terminoEstimado,false);assert.deepEqual(content.lineup,{bandas:['Trio A'],djs:['DJ B']});assert.equal(content.ingresso.precoAPartirDe,null);assert.deepEqual(content.condicoesEspeciais,[{tipo:'outros',descricao:'Documento obrigatório'}]);
+ assert.equal(content.titulo,'Baile');assert.equal(content.terminoEstimado,false);assert.deepEqual(content.lineup,{bandas:['Trio A'],djs:['DJ B'],professores:[]});assert.equal(content.ingresso.precoAPartirDe,null);assert.deepEqual(content.condicoesEspeciais,[{tipo:'outros',descricao:'Documento obrigatório'}]);
+ assert.deepEqual(interpretarCodigoEvento(JSON.stringify({...content,lineup:{bandas:[],djs:[],professores:[' Maria ','João']}})).lineup.professores,['Maria','João']);
+ assert.throws(()=>interpretarCodigoEvento(JSON.stringify({...content,lineup:{bandas:[],djs:[],professores:[42]}})));
  assert.equal('id' in content,false);assert.equal('slug' in content,false);assert.equal('marcaId' in content,false);assert.equal('localId' in content,false);assert.deepEqual(errosNovoEvento(content,'local-escolhido'),[]);
 });
-test('event code parser rejects malformed roots, extra keys, wrong types and unconfirmed endings',()=>{
- for(const codigo of ['', '{', '[]', 'null', JSON.stringify({...content(),id:'forged'}), JSON.stringify({...content(),lineup:{bandas:['Trio'],origem:'unsafe'}}), JSON.stringify({...content(),ingresso:{precoAPartirDe:-1}}), JSON.stringify({...content(),ativo:'true'}), JSON.stringify({...content(),terminoEstimado:true})]) assert.throws(()=>interpretarCodigoEvento(codigo));
+test('event code parser rejects malformed roots, extra keys and wrong types, but accepts estimated endings',()=>{
+ for(const codigo of ['', '{', '[]', 'null', JSON.stringify({...content(),id:'forged'}), JSON.stringify({...content(),lineup:{bandas:['Trio'],origem:'unsafe'}}), JSON.stringify({...content(),ingresso:{precoAPartirDe:-1}}), JSON.stringify({...content(),ativo:'true'}), JSON.stringify({...content(),terminoEstimado:'sim'})]) assert.throws(()=>interpretarCodigoEvento(codigo));
+ const estimated=interpretarCodigoEvento(JSON.stringify({...content(),terminoEstimado:true}));
+ assert.equal(estimated.terminoEstimado,true);assert.deepEqual(errosNovoEvento(estimated,'local-escolhido'),[]);
 });
 test('event code parser leaves missing required fields to the existing form validation and rejects unsafe image URLs',()=>{
  const content=interpretarCodigoEvento(JSON.stringify({terminoEstimado:false}));
@@ -19,7 +23,7 @@ test('event code parser leaves missing required fields to the existing form vali
 
 test('new-event feedback identifies missing fields without filling or changing the form',()=>{
  const c=conteudoNovoEvento(),before=structuredClone(c),errors=errosNovoEvento(c,'');
- assert.deepEqual(errors.map(e=>e.campo),['local-novo','titulo','data','horario','dataTermino','horarioTermino','horarios-confirmados']);assert.deepEqual(c,before);
+ assert.deepEqual(errors.map(e=>e.campo),['local-novo','titulo','data','horario','dataTermino','horarioTermino']);assert.deepEqual(c,before);
  assert.deepEqual(errosNovoEvento(content(),'venue'),[]);
 });
 test('feedback catches impossible dates, same-day midnight ending, prices and unsafe image addresses',()=>{
@@ -34,7 +38,7 @@ test('review displays the exact edition, midnight duration and optional informat
  assert.equal(rows.Marca,'Marca escolhida');assert.equal(rows.Local,'Local escolhido');assert.equal(rows.Início,'20/12/2026 às 22:00');assert.equal(rows.Término,'21/12/2026 às 02:00');assert.equal(rows.Duração,'4h');assert.match(rows.Ingresso,/0,00/);assert.match(rows['Condições especiais'],/Documento/);assert.equal(rows['Após publicar'],'Oculto do catálogo');
  const initial=Object.fromEntries(resumoNovoEvento({conteudo:conteudoNovoEvento()}));assert.equal(initial.Duração,'Informe início e término');assert.equal(initial.Local,'Não selecionado');assert.equal(initial.Imagem,'Não informada');
 });
-test('new form never guesses an end time and rejects missing venue/end confirmation before any RPC',async()=>{
+test('new form waits for a selected ending time and accepts estimates only as drafts',async()=>{
  const initial=conteudoNovoEvento();assert.equal(initial.horarioTermino,'');assert.equal(initial.terminoEstimado,true);
  const model=criarNovoEvento({servico:{criarEvento:()=>assert.fail()}});
  await assert.rejects(model.salvar({marcaId:'brand',localId:'',conteudo:content()}),/marca e o local/);

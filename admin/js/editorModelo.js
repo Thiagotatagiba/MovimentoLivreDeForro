@@ -7,7 +7,7 @@ export function normalizarConteudoEditor(c) {
  return {...c,titulo:c.titulo??'',data:c.data??'',horario:c.horario??'',
   dataTermino:c.dataTermino??'',horarioTermino:c.horarioTermino??'',descricao:c.descricao??'',
   terminoEstimado:!!c.terminoEstimado,condicoesEspeciais:c.condicoesEspeciais??[],
-  lineup:{bandas:c.lineup?.bandas??[],djs:c.lineup?.djs??[]},
+  lineup:{bandas:c.lineup?.bandas??[],djs:c.lineup?.djs??[],professores:c.lineup?.professores??[]},
   ingresso:{...c.ingresso,tipoEntrada:c.ingresso?.tipoEntrada??'',
    precoAPartirDe:c.ingresso?.precoAPartirDe??null,link:c.ingresso?.link||'em breve'},ativo:!!c.ativo};
 }
@@ -19,6 +19,7 @@ export const CAMPOS_EDITAVEIS=[
  ['condicoesEspeciais','Condi\u00e7\u00f5es especiais'],['lineup','Atrações'],['imagemUrl','Imagem'],['ativo','Visibilidade'],
 ];
 export function compararEdicoes(base,local,remoto) {
+ base=normalizarConteudoEditor(base);local=normalizarConteudoEditor(local);remoto=normalizarConteudoEditor(remoto);
  return CAMPOS_EDITAVEIS.filter(([campo])=>!equal(local[campo],remoto[campo])).map(([campo,rotulo])=>({
   campo,rotulo,base:clone(base[campo]),local:clone(local[campo]),remoto:clone(remoto[campo]),
   conflito:!equal(base[campo],local[campo]) && !equal(base[campo],remoto[campo]),
@@ -38,7 +39,7 @@ export function criarEditor({servico,novaChave=()=>crypto.randomUUID()}) {
    alterado:snapshot? !equal(conteudo,snapshot.conteudo):false,
    publicacaoPendente:!!snapshot?.rascunho && !equal(normalizarConteudoEditor(snapshot.evento.versao?.conteudo??{}),snapshot.conteudo)});
  function carregar(value) {snapshot=clone(value);snapshot.conteudo=normalizarConteudoEditor(snapshot.conteudo);conteudo=clone(snapshot.conteudo);conflito=null;pendente=null;}
- function editar(value) {if(busy)throw Error('Aguarde a operação atual.');conteudo=clone(value);}
+ function editar(value) {if(busy)throw Error('Aguarde a operação atual.');conteudo=normalizarConteudoEditor(clone(value));}
  async function executar(tipo,args) {
   if(busy) throw Error('Aguarde a operação atual.');
   if(!snapshot) throw Error('Selecione um evento.');
