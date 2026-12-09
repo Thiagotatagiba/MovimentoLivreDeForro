@@ -33,6 +33,7 @@ test('24 events: legacy identities, object lineup, references and full JSON pari
   for (const e of c.eventos) {
     assert.match(e.id, /^evt-/); assert.match(e.marcaId, /^mrc-/); assert.match(e.localId, /^loc-/);
     assert.ok(Array.isArray(e.lineup.bandas)); assert.ok(Array.isArray(e.lineup.djs));
+    assert.ok(Array.isArray(e.lineup.professores ?? []));
   }
 });
 test('inactive brand, venue and event are hidden; unpublished events are hidden', () => {
@@ -89,6 +90,7 @@ test('comparison detects additions, removals, nested edits and slug changes', ()
   for (const mutate of [
     c => c.eventos.pop(), c => c.eventos.push({...c.eventos[0],id:'evt-new'}),
     c => c.eventos[0].slug = 'changed', c => c.eventos[0].lineup.djs.push('changed'),
+    c => c.eventos[0].lineup.professores = ['Professor alterado'],
     c => c.eventos[0].horario = '01:00',
   ]) {
     const c = adaptarCatalogo(fixture()); mutate(c);

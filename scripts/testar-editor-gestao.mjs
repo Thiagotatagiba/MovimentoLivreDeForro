@@ -29,8 +29,8 @@ function criar(servico={}) {
  return criarEditor({servico,novaChave:()=>String(++keys)});
 }
 test('JSONB key order and displayed empty defaults do not create false conflicts',()=>{
- const a={...conteudo,lineup:{bandas:['Trio'],djs:[]},ingresso:{link:'em breve',precoAPartirDe:0,tipoEntrada:''}};
- const b={...conteudo,lineup:{djs:[],bandas:['Trio']},ingresso:{tipoEntrada:'',precoAPartirDe:0,link:'em breve'}};
+ const a={...conteudo,lineup:{bandas:['Trio'],djs:[],professores:['Maria']},ingresso:{link:'em breve',precoAPartirDe:0,tipoEntrada:''}};
+ const b={...conteudo,lineup:{djs:[],bandas:['Trio'],professores:['Maria']},ingresso:{tipoEntrada:'',precoAPartirDe:0,link:'em breve'}};
  assert.deepEqual(compararEdicoes(conteudo,a,b),[]);
  const editor=criar();editor.carregar(snapshot(a));editor.editar(b);assert.equal(editor.estado().alterado,false);
  const original={...conteudoInicial};const normalized=normalizarConteudoEditor(original);
