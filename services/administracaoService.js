@@ -71,6 +71,7 @@ export function criarServicoAdministrativo({
     publicarEvento:({eventoId,revisao,chave})=>rpc('publicar_evento',{
       p_evento:eventoId,p_revisao:revisao,p_chave:chave,
     }),
+    excluirEvento:({eventoId,chave})=>rpc('excluir_evento_admin',{p_evento:eventoId,p_chave:chave}),
     alterarSituacao:({eventoId,situacao,versaoId,chave})=>rpc('alterar_situacao_evento',{
       p_evento:eventoId,p_situacao:situacao,p_versao:versaoId,p_chave:chave,
     }),

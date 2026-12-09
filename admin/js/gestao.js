@@ -159,6 +159,9 @@ function atualizar(){
  seletorLocal.sincronizar();
  $('salvar').disabled=travado||!pode('gerenciar_eventos');
  $('publicar').disabled=travado||!pode('publicar_eventos')||state.alterado||!state.publicacaoPendente;
+ const podeExcluir=!!(marca?.administrador||marca?.administradorSistema);
+ $('excluir-evento').hidden=novo||!podeExcluir;
+ $('excluir-evento').disabled=busy||!podeExcluir;
  $('recarregar').disabled=busy;
  $('situacao').disabled=travado||!pode('publicar_eventos')||!s.evento.versao_publicada_id||state.alterado;
  $('alterar-situacao').disabled=$('situacao').disabled;
@@ -434,6 +437,18 @@ function revisar(tipo){
  }catch(e){mensagem(e.message,true);}
 }
 $('publicar').addEventListener('click',()=>revisar('publicar'));
+$('excluir-evento').addEventListener('click',()=>{
+ if(busy||novo||!(marca?.administrador||marca?.administradorSistema))return;
+ const atual=editor?.estado(),e=atual?.snapshot?.evento;if(!e?.id)return;
+ if(atual.alterado){mensagem('Salve ou descarte as alterações antes de excluir o evento.',true);return;}
+ if(!window.confirm(`Excluir definitivamente “${atual.conteudo.titulo||e.slug}”? Esta ação remove o evento, versões, listas e inscrições VIP vinculadas. Não pode ser desfeita.`))return;
+ rodar(async()=>{
+  await deps.servico.excluirEvento({eventoId:e.id,chave:crypto.randomUUID()});
+  const botao=$('eventos').querySelector(`[data-id="${CSS.escape(e.id)}"]`);botao?.remove();
+  sairModoNovo();editor=null;$('editor').hidden=true;$('conflito').hidden=true;
+  mensagem('Evento excluído definitivamente.');atualizar();
+ },'Evento excluído definitivamente.');
+});
 $('alterar-situacao').addEventListener('click',()=>revisar('situacao'));
 $('cancelar-confirmacao').addEventListener('click',()=>{confirmarAcao=null;$('confirmacao').close();});
 $('confirmacao').addEventListener('cancel',()=>{confirmarAcao=null;});
