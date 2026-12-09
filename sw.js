@@ -13,125 +13,134 @@
 // - instalação: pré-cacheia a casca (incluindo os módulos JS), então o app
 //   instalado abre offline em vez de mostrar página vazia.
 
-const CACHE_NOME = 'vai-ter-forro-v14';
+const CACHE_NOME = "vai-ter-forro-v20";
 
-const EH_LOCALHOST = self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1';
+const EH_LOCALHOST =
+  self.location.hostname === "localhost" ||
+  self.location.hostname === "127.0.0.1";
 
 const ARQUIVOS_ESTATICOS = [
-  'index.html',
-  'agenda.html',
-  'sobre.html',
-  'favoritos.html',
-  'configuracoes.html',
-  'privacidade.html',
-  'evento.html',
-  'marca.html',
-  'musico.html',
-  'dj.html',
-  'professor-danca.html',
-  'banda.html',
-  'comitiva.html',
-  'escolas-projetos.html',
-  'local.html',
-  'perfil.html',
-  'perfil-editar.html',
-  'carteira.html',
-  'gestao.html',
-  'agenda-instagram.html',
-  'whatsapp-agenda.html',
-  'revisar-agenda.html',
-  'sorteios.html',
-  'css/tokens.css',
-  'css/base.css',
-  'css/components.css',
-  'css/musico.css',
-  'css/artista.css',
-  'css/perfil.css',
-  'css/perfil-visualizar.css',
-  'css/carteira.css',
-  'components/modal-login.css',
-  'components/loginModal.js',
-  'components/painelUsuario.js',
-  'components/atalhoGestao.js',
-  'admin/js/navegacaoModelo.js?v=lista-evento-1',
-  'components/botaoInteracao.js',
-  'components/compartilhar.js',
-  'components/modalIngresso.js',
-  'components/detalheIngresso.js',
-  'js/barraTopo.js',
-  'js/pwa.js',
-  'js/pages/home.js',
-  'js/pages/agenda.js',
-  'js/pages/evento.js',
-  'js/pages/marca.js',
-  'js/pages/local.js',
-  'js/pages/favoritos.js',
-  'js/pages/perfil.js',
-  'js/pages/perfil-editar.js',
-  'js/pages/configuracoes.js',
-  'js/pages/carteira.js',
-  'js/pages/agenda-instagram.js',
-  'js/pages/whatsapp-agenda.js',
-  'js/pages/revisar-agenda.js',
-  'js/pages/sorteios.js',
-  'js/repositories/catalogoConfig.js',
-  'js/repositories/catalogoAdapter.js',
-  'js/repositories/catalogoSupabase.js',
-  'js/repositories/catalogoRepository.js',
-  'js/utils/eventoPublico.js',
-  'js/repositories/eventoRepository.js',
-  'js/repositories/marcaRepository.js',
-  'js/repositories/localRepository.js',
-  'js/services/eventoService.js',
-  'js/services/marcaService.js',
-  'js/services/localService.js',
-  'js/services/buscaService.js',
-  'js/services/eventValidator.js',
-  'js/utils/format.js',
-  'js/utils/midiasLocais.js',
-  'js/utils/cardEvento.js',
-  'js/utils/ui.js',
-  'js/utils/meta.js',
-  'js/utils/ingressos.js',
-  'js/utils/dom.js',
-  'services/authService.js',
-  'services/perfilService.js',
-  'services/interacaoService.js',
-  'services/ingressoService.js',
-  'manifest.json',
-  'assets/icons/favicon-32.png',
-  'assets/icons/logo-64.png',
-  'assets/icons/avatar-padrao.svg',
+  "index.html",
+  "agenda.html",
+  "sobre.html",
+  "favoritos.html",
+  "configuracoes.html",
+  "privacidade.html",
+  "evento.html",
+  "marca.html",
+  "musico.html",
+  "dj.html",
+  "professor-danca.html",
+  "banda.html",
+  "comitiva.html",
+  "escolas-projetos.html",
+  "local.html",
+  "perfil.html",
+  "perfil-editar.html",
+  "carteira.html",
+  "gestao.html",
+  "agenda-instagram.html",
+  "whatsapp-agenda.html",
+  "revisar-agenda.html",
+  "sorteios.html",
+  "css/tokens.css",
+  "css/base.css",
+  "css/components.css",
+  "css/musico.css",
+  "css/artista.css",
+  "css/perfil.css",
+  "css/perfil-visualizar.css",
+  "css/carteira.css",
+  "components/modal-login.css",
+  "components/loginModal.js",
+  "components/painelUsuario.js",
+  "components/atalhoGestao.js",
+  "admin/js/navegacaoModelo.js?v=lista-evento-1",
+  "components/botaoInteracao.js",
+  "components/compartilhar.js",
+  "components/modalIngresso.js",
+  "components/detalheIngresso.js",
+  "js/barraTopo.js",
+  "js/pwa.js",
+  "js/pages/home.js",
+  "js/pages/agenda.js",
+  "js/pages/evento.js",
+  "js/pages/marca.js",
+  "js/pages/local.js",
+  "js/pages/favoritos.js",
+  "js/pages/perfil.js",
+  "js/pages/perfil-editar.js",
+  "js/pages/configuracoes.js",
+  "js/pages/carteira.js",
+  "js/pages/agenda-instagram.js",
+  "js/pages/whatsapp-agenda.js",
+  "js/pages/revisar-agenda.js",
+  "js/pages/sorteios.js",
+  "js/repositories/catalogoConfig.js",
+  "js/repositories/catalogoAdapter.js",
+  "js/repositories/catalogoSupabase.js",
+  "js/repositories/catalogoRepository.js",
+  "js/utils/eventoPublico.js",
+  "js/repositories/eventoRepository.js",
+  "js/repositories/marcaRepository.js",
+  "js/repositories/localRepository.js",
+  "js/services/eventoService.js",
+  "js/services/marcaService.js",
+  "js/services/localService.js",
+  "js/services/buscaService.js",
+  "js/services/eventValidator.js",
+  "js/utils/format.js",
+  "js/utils/midiasLocais.js",
+  "js/utils/cardEvento.js",
+  "js/utils/ui.js",
+  "js/utils/meta.js",
+  "js/utils/ingressos.js",
+  "js/utils/dom.js",
+  "services/authService.js",
+  "services/perfilService.js",
+  "services/interacaoService.js",
+  "services/ingressoService.js",
+  "manifest.json",
+  "assets/icons/favicon-32.png",
+  "assets/icons/logo-64.png",
+  "assets/icons/avatar-padrao.svg",
+  "assets/icons/pegadas.svg",
 ];
 
-self.addEventListener('install', (evento) => {
+self.addEventListener("install", (evento) => {
   if (EH_LOCALHOST) {
     evento.waitUntil(self.skipWaiting());
     return;
   }
 
   evento.waitUntil(
-    caches.open(CACHE_NOME)
+    caches
+      .open(CACHE_NOME)
       .then((cache) => cache.addAll(ARQUIVOS_ESTATICOS))
-      .catch((erro) => console.warn('Pré-cache incompleto:', erro))
-      .then(() => self.skipWaiting())
+      .catch((erro) => console.warn("Pré-cache incompleto:", erro))
+      .then(() => self.skipWaiting()),
   );
 });
 
-self.addEventListener('activate', (evento) => {
+self.addEventListener("activate", (evento) => {
   evento.waitUntil(
-    caches.keys()
-      .then((chaves) => Promise.all(
-        chaves.filter((chave) => chave !== CACHE_NOME).map((chave) => caches.delete(chave))
-      ))
-      .then(() => self.clients.claim())
+    caches
+      .keys()
+      .then((chaves) =>
+        Promise.all(
+          chaves
+            .filter((chave) => chave !== CACHE_NOME)
+            .map((chave) => caches.delete(chave)),
+        ),
+      )
+      .then(() => self.clients.claim()),
   );
 });
 
-self.addEventListener('fetch', (evento) => {
+self.addEventListener("fetch", (evento) => {
   const { request } = evento;
 
-  if (request.method !== 'GET') return;
+  if (request.method !== "GET") return;
 
   const url = new URL(request.url);
 
@@ -145,20 +154,24 @@ self.addEventListener('fetch', (evento) => {
   }
 
   // Dados: sempre rede.
-  if (url.pathname.includes('/data/')) {
+  if (url.pathname.includes("/data/")) {
     evento.respondWith(fetch(request));
     return;
   }
 
   // Administrative screens and demo APIs are online-only, including their shell.
-  if (url.pathname.includes('/admin/') || url.pathname.includes('/__admin_demo/') ||
-      url.pathname.endsWith('/services/administracaoService.js') ||
-      url.pathname.includes('lista-vip') || url.pathname.endsWith('/services/listasVipService.js')) {
+  if (
+    url.pathname.includes("/admin/") ||
+    url.pathname.includes("/__admin_demo/") ||
+    url.pathname.endsWith("/services/administracaoService.js") ||
+    url.pathname.includes("lista-vip") ||
+    url.pathname.endsWith("/services/listasVipService.js")
+  ) {
     evento.respondWith(fetch(request));
     return;
   }
 
-  if (request.mode === 'navigate' || /\.(?:html|css|js)$/.test(url.pathname)) {
+  if (request.mode === "navigate" || /\.(?:html|css|js)$/.test(url.pathname)) {
     evento.respondWith(responderRedePrimeiro(request));
     return;
   }
@@ -175,8 +188,8 @@ async function responderRedePrimeiro(request) {
   } catch {
     const anterior = await cache.match(request, { ignoreSearch: true });
     if (anterior) return anterior;
-    if (request.mode === 'navigate') {
-      const home = await cache.match('index.html');
+    if (request.mode === "navigate") {
+      const home = await cache.match("index.html");
       if (home) return home;
     }
     return Response.error();
@@ -204,13 +217,13 @@ async function responderComCache(evento) {
   if (respostaRede) return respostaRede;
 
   // Navegação offline: devolve a Home cacheada.
-  if (request.mode === 'navigate') {
-    const home = await cache.match('index.html');
+  if (request.mode === "navigate") {
+    const home = await cache.match("index.html");
     if (home) return home;
   }
 
-  return new Response('Sem conexão e sem cópia em cache.', {
+  return new Response("Sem conexão e sem cópia em cache.", {
     status: 503,
-    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 }

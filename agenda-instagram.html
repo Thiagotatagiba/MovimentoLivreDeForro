@@ -367,6 +367,8 @@
         grid-column: 2;
         grid-row: 1;
         min-width: 0;
+        max-width: 100%;
+        overflow: hidden;
       }
       .nome {
         font:
@@ -455,6 +457,7 @@
       .poster--periodo .info-evento {
         grid-column: 1;
         grid-row: 1;
+        max-width: 100%;
       }
       .poster--periodo .nome {
         font-size: 34px;
@@ -498,8 +501,23 @@
         text-align: center;
         line-height: 1.2;
       }
-      .evento:has(.tag-entrada) .detalhe {
-        max-width: calc(100% - 250px);
+      .poster:not(.poster--periodo) .evento:has(.tag-entrada) {
+        grid-template-columns: 112px minmax(0, 1fr);
+      }
+
+      .poster:not(.poster--periodo) .evento:has(.tag-entrada) .detalhe {
+        grid-column: 2;
+        grid-row: 2;
+        max-width: calc(100% - 180px);
+        justify-self: start;
+      }
+
+      .poster:not(.poster--periodo) .evento:has(.tag-entrada) .tag-entrada {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: end;
+        align-self: center;
+        margin-left: 12px;
       }
       .vazio {
         padding: 42px;
@@ -720,8 +738,11 @@
         .detalhe {
           font-size: 20px;
         }
-        .evento:has(.tag-entrada) .detalhe {
-          max-width: calc(100% - 200px);
+        .poster:not(.poster--periodo) .evento:has(.tag-entrada) {
+          grid-template-columns: 112px minmax(0, 1fr);
+        }
+        .poster:not(.poster--periodo) .evento:has(.tag-entrada) .detalhe {
+          max-width: calc(100% - 150px);
         }
         .tag-entrada {
           grid-column: 2;
@@ -1077,12 +1098,58 @@
           width: 140px;
         }
       }
+      .atracoes,
+      .atracoes-periodo {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 0;
+        max-width: 100%;
+        overflow: hidden;
+      }
+
       .atracoes {
+        width: 100%;
+        max-width: 100%;
         margin: 8px 0 0;
         font-size: 18px;
         line-height: 1.2;
         color: #66766a;
         font-weight: 500;
+        gap: 8px;
+      }
+
+      .grupo-lineup {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        line-height: 1.2;
+      }
+
+      .grupo-lineup > span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .icone-lineup {
+        width: 16px;
+        height: 16px;
+        flex: 0 0 16px;
+        color: #7a3a20;
+      }
+
+      .icone-lineup--pegadas {
+        width: 20px;
+        height: 20px;
+        flex-basis: 20px;
+      }
+
+      .separador-lineup {
+        flex: 0 0 auto;
+        color: #66766a;
       }
       .poster--periodo .atracoes {
         display: none;
@@ -1093,9 +1160,7 @@
         line-height: 1.2;
         color: #66766a;
         font-weight: 500;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        gap: 8px;
       }
       .poster--periodo.poster--story .atracoes-periodo {
         font-size: 20px;
@@ -1190,11 +1255,8 @@
         line-height: 1.18;
         white-space: normal;
         overflow-wrap: anywhere;
-        display: -webkit-box;
-        -webkit-box-orient: vertical;
-        line-clamp: 2;
-        -webkit-line-clamp: 2;
-        overflow: hidden;
+        gap: 4px;
+        overflow: visible;
       }
       .poster:not(.poster--periodo):not(.poster--story) .detalhe {
         font-size: 18px;

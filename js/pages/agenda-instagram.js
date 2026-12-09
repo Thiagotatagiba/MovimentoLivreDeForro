@@ -23,6 +23,48 @@ const botaoModoDia = document.getElementById("modo-dia");
 const botaoModoPeriodo = document.getElementById("modo-periodo");
 const formatoArte = document.getElementById("formato-arte");
 const seletorDataFinal = document.getElementById("data-final");
+
+const iconesLineup = {
+  banda:
+    '<svg class="icone-lineup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>',
+  dj: '<svg class="icone-lineup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/></svg>',
+  professor:
+    '<img class="icone-lineup icone-lineup--pegadas" src="assets/icons/pegadas.svg?v=19" alt="" width="20" height="20">',
+};
+
+function formatarLineupInstagram(lineup) {
+  const bandas = [
+    ...new Set(
+      (lineup?.bandas ?? []).map((nome) => String(nome).trim()).filter(Boolean),
+    ),
+  ];
+  const djs = [
+    ...new Set(
+      (lineup?.djs ?? []).map((nome) => String(nome).trim()).filter(Boolean),
+    ),
+  ];
+  const professores = [
+    ...new Set(
+      (lineup?.professores ?? [])
+        .map((nome) => String(nome).trim())
+        .filter(Boolean),
+    ),
+  ];
+  const grupos = [];
+  if (bandas.length)
+    grupos.push(
+      `<span class="grupo-lineup">${iconesLineup.banda}<span>${bandas.map(escaparHtml).join(" · ")}</span></span>`,
+    );
+  if (djs.length)
+    grupos.push(
+      `<span class="grupo-lineup">${iconesLineup.dj}<span>${djs.map(escaparHtml).join(" · ")}</span></span>`,
+    );
+  if (professores.length)
+    grupos.push(
+      `<span class="grupo-lineup">${iconesLineup.professor}<span>${professores.map(escaparHtml).join(" · ")}</span></span>`,
+    );
+  return grupos.join("");
+}
 const rotuloDataInicio = document.getElementById("rotulo-data-inicio");
 const rotuloDataFinal = document.getElementById("rotulo-data-final");
 const modalPreview = document.getElementById("modal-preview");
@@ -226,18 +268,12 @@ async function carregarData(data) {
     if (eventos.length) {
       subtitulo.textContent = `${eventos.length} ${eventos.length === 1 ? "baile" : "bailes"}`;
       const cards = eventos.map((evento) => {
-        const atracoes = [
-          ...new Set(
-            [...(evento.lineup?.bandas ?? []), ...(evento.lineup?.djs ?? [])]
-              .map((nome) => String(nome).trim())
-              .filter(Boolean),
-          ),
-        ];
+        const atracoes = formatarLineupInstagram(evento.lineup);
         return `
       <article class="evento">
         <div class="hora">${escaparHtml(evento.horario ? horarioEvento({ horario: evento.horario }) : "Hoje")}</div>
         <div class="info-evento"><h2 class="nome">${escaparHtml(evento.marca?.nome ?? evento.titulo)}</h2>
-          ${mostrarArtistas.checked && atracoes.length ? `<p class="atracoes">${escaparHtml(atracoes.join(" · "))}</p>` : ""}
+          ${mostrarArtistas.checked && atracoes ? `<p class="atracoes">${atracoes}</p>` : ""}
           ${situacaoEvento(evento) ? `<div class="selo">${escaparHtml(situacaoEvento(evento))}</div>` : ""}
         </div>
         <p class="detalhe">${escaparHtml(evento.local?.cidade ?? evento.marca?.cidadeBase ?? "Cidade a confirmar")}${evento.local?.nome ? ` &middot; ${escaparHtml(evento.local.nome)}` : ""}</p>
@@ -327,15 +363,9 @@ async function carregarPeriodo(inicio, fim) {
 }
 
 function criarCard(evento) {
-  const atracoes = [
-    ...new Set(
-      [...(evento.lineup?.bandas ?? []), ...(evento.lineup?.djs ?? [])]
-        .map((nome) => String(nome).trim())
-        .filter(Boolean),
-    ),
-  ];
+  const atracoes = formatarLineupInstagram(evento.lineup);
   return `<article class="evento">
-    <div class="info-evento"><h2 class="nome">${evento.horario ? `<span class="hora-periodo">${escaparHtml(horarioEvento({ horario: evento.horario }))}</span> - ` : ""}${escaparHtml(evento.marca?.nome ?? evento.titulo)}</h2>${mostrarArtistas.checked && atracoes.length ? `<p class="atracoes-periodo">${escaparHtml(atracoes.join(" · "))}</p>` : ""}${situacaoEvento(evento) ? `<div class="selo">${escaparHtml(situacaoEvento(evento))}</div>` : ""}</div>
+    <div class="info-evento"><h2 class="nome">${evento.horario ? `<span class="hora-periodo">${escaparHtml(horarioEvento({ horario: evento.horario }))}</span> - ` : ""}${escaparHtml(evento.marca?.nome ?? evento.titulo)}</h2>${mostrarArtistas.checked && atracoes ? `<p class="atracoes-periodo">${atracoes}</p>` : ""}${situacaoEvento(evento) ? `<div class="selo">${escaparHtml(situacaoEvento(evento))}</div>` : ""}</div>
     <p class="detalhe">${escaparHtml(evento.local?.cidade ?? evento.marca?.cidadeBase ?? "Cidade a confirmar")}${evento.local?.nome ? ` &middot; ${escaparHtml(evento.local.nome)}` : ""}</p>
     ${evento.ingresso?.tipoEntrada ? `<span class="tag-entrada">${escaparHtml(rotuloTipoEntrada(evento.ingresso.tipoEntrada))}</span>` : ""}
   </article>`;

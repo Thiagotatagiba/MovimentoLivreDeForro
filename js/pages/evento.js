@@ -175,10 +175,6 @@ async function iniciar() {
 function montarHtml(evento) {
   const marca = evento.marca;
   const local = evento.local;
-  const lineup = [
-    ...(evento.lineup?.bandas ?? []),
-    ...(evento.lineup?.djs ?? []),
-  ];
   const professores = evento.lineup?.professores ?? [];
   const linkIngresso =
     evento.ingresso?.link && evento.ingresso.link !== "em breve"
@@ -288,22 +284,44 @@ function montarHtml(evento) {
           }
 
           ${
-            lineup.length
-              ? `
-            <section class="secao">
-              <h2>Line-up</h2>
-              <p class="texto-suave">${lineup.map(escaparHtml).join(" · ")}</p>
-            </section>
-          `
-              : ""
-          }
-
-          ${
+            evento.lineup?.bandas?.length ||
+            evento.lineup?.djs?.length ||
             professores.length
               ? `
             <section class="secao">
-              <h2>Professores do aulão de forró</h2>
-              <p class="texto-suave">${professores.map(escaparHtml).join(" · ")}</p>
+              <h2>Line-up</h2>
+              <ul class="evento-lineup" aria-label="Atrações e professores do evento">
+                ${
+                  (evento.lineup?.bandas ?? []).length
+                    ? `
+                  <li>
+                    <svg class="evento-lineup-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>
+                    <span>${(evento.lineup?.bandas ?? []).map(escaparHtml).join(" · ")}</span>
+                  </li>
+                `
+                    : ""
+                }
+                ${
+                  (evento.lineup?.djs ?? []).length
+                    ? `
+                  <li>
+                    <svg class="evento-lineup-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/></svg>
+                    <span>${(evento.lineup?.djs ?? []).map(escaparHtml).join(" · ")}</span>
+                  </li>
+                `
+                    : ""
+                }
+                ${
+                  professores.length
+                    ? `
+                  <li>
+                    <img class="evento-lineup-icone evento-lineup-icone--pegadas" src="assets/icons/pegadas.svg?v=19" alt="" width="20" height="20">
+                    <span>${professores.map(escaparHtml).join(" · ")}</span>
+                  </li>
+                `
+                    : ""
+                }
+              </ul>
             </section>
           `
               : ""
