@@ -441,7 +441,7 @@ $('excluir-evento').addEventListener('click',()=>{
  if(busy||novo||!(marca?.administrador||marca?.administradorSistema))return;
  const atual=editor?.estado(),e=atual?.snapshot?.evento;if(!e?.id)return;
  if(atual.alterado){mensagem('Salve ou descarte as alterações antes de excluir o evento.',true);return;}
- if(!window.confirm(`Excluir definitivamente “${atual.conteudo.titulo||e.slug}”? Esta ação remove o evento, suas versões e listas vinculadas. Não pode ser desfeita.`))return;
+ if(!window.confirm(`Excluir definitivamente “${atual.conteudo.titulo||e.slug}”? Esta ação remove o evento, versões, listas e inscrições VIP vinculadas. Não pode ser desfeita.`))return;
  rodar(async()=>{
   await deps.servico.excluirEvento({eventoId:e.id,chave:crypto.randomUUID()});
   const botao=$('eventos').querySelector(`[data-id="${CSS.escape(e.id)}"]`);botao?.remove();

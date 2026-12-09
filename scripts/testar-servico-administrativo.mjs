@@ -16,6 +16,8 @@ test('administrative commands preserve revision, request key and permission boun
  assert.ok(!Object.hasOwn(calls[2].args,'p_conteudo'));
  await service.alterarSituacao({eventoId:request.eventoId,situacao:'cancelado',versaoId:'current',chave:'request-3'});
  assert.equal(calls[3].args.p_versao,'current');
+ await service.excluirEvento({eventoId:request.eventoId,chave:'request-4'});
+ assert.deepEqual(calls[4],{name:'excluir_evento_admin',args:{p_evento:request.eventoId,p_chave:'request-4'}});
 });
 test('missing idempotency key fails before any request',async()=>{
  let requests=0;
