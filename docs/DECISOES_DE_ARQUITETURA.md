@@ -1317,3 +1317,7 @@ Somente global cadastra novas marcas e locais canônicos; cadastro não concede 
 ## 2026-11-15 — Edição e preservação de endereço publicado
 
 Edição global de marcas/locais usa revisão otimista, idempotência e patches. Endereço/posição já referenciados por publicação não são atualizados: cria-se novo local, preservando referências, ID/slug e ativo anteriores. Padrões de marcas são escolhidos explicitamente, sem transferência automática. Isso protege inclusive o leitor público antigo. Publicação segura lock compartilhado da linha do local e edição usa lock exclusivo, eliminando corrida da primeira publicação. Metadados/contatos e locais sem publicação podem ser corrigidos no registro. Desativação mantém a regra pública existente de ocultar referências e exige revisão explícita.
+
+## 2026-12-08 — Exclusão definitiva de evento
+
+Hard-delete fica restrito a administradores da marca ou do sistema, com confirmação explícita, chave idempotente e auditoria administrativa do evento, versão publicada e configuração das listas vinculadas. A transação remove outbox, inscrições VIP, auditoria específica das listas, listas e rascunhos; limpa a referência à versão publicada antes de excluir versões e evento. Dados independentes de usuário não são alterados. Aplicar a migração individualmente após conferir o histórico de produção; não usar `db push/reset` neste projeto.

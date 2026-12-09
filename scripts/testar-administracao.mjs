@@ -186,3 +186,34 @@ test('invalid member permissions roll back; valid changes audit both previous an
  await as(2);
  await denied('select public.salvar_rascunho_evento($1,$2,0,$3)',[event,draft,key(3)],/sem_permissao/);
 });
+test('event deletion is admin-only, removes dependent data and replays idempotently',async()=>{
+ await save(2,0,50);
+ await db.exec('reset role');
+ await db.query(`insert into public.listas_vip
+  (id,evento_id,titulo,termos,prazo_inscricao,beneficio_inicio,beneficio_fim,max_acompanhantes,versao_data_confirmada_id)
+  values($1,$2,'Lista teste','Termos',$3,$4,$5,0,$6)`,
+  [id(601),event,'2026-11-14T01:00:00Z','2026-11-14T00:00:00Z','2026-11-14T05:00:00Z',version]);
+ await db.query(`insert into public.inscricoes_vip(id,lista_id,usuario_id,nome,acompanhantes)
+  values($1,$2,$3,'Pessoa teste',array[]::text[])`,[id(701),id(601),id(4)]);
+ await db.query(`insert into app_private.auditoria_listas_vip(lista_id,autor_id,origem,acao,depois)
+  values($1,$2,'usuario','salvar_inscricao','{"nome":"Pessoa teste"}'::jsonb)`,[id(601),id(4)]);
+ await db.query('insert into app_private.outbox_publicacoes(evento_id,versao_id) values($1,$2)',[event,version]);
+ await as(2);
+ await denied('select public.excluir_evento_admin($1,$2)',[event,key(51)],/sem_permissao/);
+ await db.exec('reset role');
+ assert.equal((await db.query('select count(*)::int n from public.eventos where id=$1',[event])).rows[0].n,1);
+ await as(1);
+ const args=[event,key(52)];
+ const result=(await db.query('select public.excluir_evento_admin($1,$2) result',args)).rows[0].result;
+ assert.deepEqual(result,{evento_id:event,excluido:true});
+ assert.deepEqual((await db.query('select public.excluir_evento_admin($1,$2) result',args)).rows[0].result,result);
+ await db.exec('reset role');
+ for(const table of ['eventos','versoes_evento','rascunhos_evento','listas_vip','inscricoes_vip']) {
+  assert.equal((await db.query(`select count(*)::int n from public.${table} where ${table==='eventos'?'id':table==='versoes_evento'?'evento_id':table==='rascunhos_evento'?'evento_id':table==='listas_vip'?'evento_id':'lista_id'}=$1`,
+   [table==='inscricoes_vip'?id(601):event])).rows[0].n,0,table);
+ }
+ assert.equal((await db.query('select count(*)::int n from app_private.auditoria_listas_vip where lista_id=$1',[id(601)])).rows[0].n,0);
+ assert.equal((await db.query('select count(*)::int n from app_private.outbox_publicacoes where evento_id=$1',[event])).rows[0].n,0);
+ const audit=(await db.query("select antes,depois from public.auditoria_administrativa where entidade_id=$1 and acao='excluir_evento'",[event])).rows[0];
+ assert.equal(audit.antes.listas_vip.length,1);assert.equal(audit.depois,null);
+});
