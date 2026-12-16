@@ -20,6 +20,13 @@ test('address search is limited, cached, HTTPS-only and ignores malformed points
  await assert.rejects(search('outro'),/Aguarde/);clock=1200;await search('outro');assert.equal(calls,2);
 });
 
+test('simultaneous address searches for the same query share one request',async()=>{
+ let calls=0,resolveFetch;const search=criarBuscaEnderecos({url:'https://photon.komoot.io/api/',fetchImpl:()=>{calls++;return new Promise(resolve=>{resolveFetch=resolve;});}});
+ const first=search('Praça Costa Pereira'),second=search('Praça Costa Pereira');
+ assert.equal(calls,1);resolveFetch({ok:true,json:async()=>({features:[{geometry:{type:'Point',coordinates:[-40,-20]},properties:{name:'Praça',city:'Vitoria'}}]})});
+ assert.deepEqual(await first,await second);assert.equal(calls,1);
+});
+
 test('editing sends only changed fields, preserves legacy asset paths and uses revision/id in requests',async()=>{
  const row={id:'brand',nome:'Antiga',ativo:true,revisao:3,local_padrao_id:null,dados:{logo:'assets/marcas/old.webp',site:'http://legacy.example'}};const base=conteudoCadastro('marca',row);const calls=[];
  const model=criarSolicitadorCadastro({novaChave:()=> 'key',servico:{editarMarca:async args=>{calls.push(args);return {id:'brand',registro:{...row,revisao:4}};}}});

@@ -2,7 +2,7 @@ import {administracao as servico} from '../../services/administracaoService.js?v
 import {obterUsuarioAtual,aoMudarAutenticacao} from '../../services/authService.js';
 import {abrirModalLogin} from '../../components/loginModal.js';
 import {criarSolicitadorCadastro,validarCadastro,conteudoCadastro,mudouEndereco} from './cadastroModelo.js?v=edicao-1';
-import {criarMapaCadastro} from './mapaCadastro.js';
+import {criarMapaCadastro} from './mapaCadastro.js?v=busca-2';
 import {melhorarSelect} from './seletorMarca.js?v=2';
 const $=id=>document.getElementById(id),solic=criarSolicitadorCadastro({servico});
 const seletores=[['editar-local','local','locais'],['editar-marca','marca','marcas'],['local-padrao','local','locais']].map(([id,singular,plural])=>melhorarSelect($(id),{singular,plural,buscar:'Buscar '+singular,vazio:'Nenhum resultado encontrado.',marcarAlteracao:id==='local-padrao'}));
@@ -115,11 +115,13 @@ for(const tipo of ['local','marca']){
  $('form-'+tipo).addEventListener('input',e=>{if(['editar-'+tipo,'locais-existentes','busca-endereco'].includes(e.target.id))return;alterados.add(tipo);if(tipo==='local'&&e.target.name?.startsWith('endereco_')){ponto=null;mapa?.limpar();$('ponto-confirmado').checked=false;$('ponto-confirmado').required=true;$('mapa-status').textContent='Endereço alterado. Marque o ponto novamente no mapa.';}});
 }
 async function buscarEndereco(){
- clearTimeout(timerBusca);if(!autorizado||busy||!mapa)return;const atual=epoch,busca=++buscaEpoch;$('resultados-endereco').replaceChildren();
- try{const rows=await mapa.buscar($('busca-endereco').value);if(atual!==epoch||busca!==buscaEpoch)return;
+ clearTimeout(timerBusca);if(!autorizado||busy||!mapa)return;const texto=$('busca-endereco').value.trim();$('resultados-endereco').replaceChildren();
+ if(texto.length<4){$('mapa-status').textContent='Digite pelo menos 4 caracteres para buscar.';return;}
+ const atual=epoch,busca=++buscaEpoch;$('mapa-status').textContent='Buscando endereço…';
+ try{const rows=await mapa.buscar(texto);if(atual!==epoch||busca!==buscaEpoch)return;
   for(const row of rows){const b=document.createElement('button');b.type='button';b.className='secundario';b.textContent=row.nome;b.addEventListener('click',()=>{if(busy||atual!==epoch)return;for(const key of ['logradouro','numero','bairro','cidade','cep'])if(row[key])$(key).value=row[key];mapa.selecionar(row);$('resultados-endereco').replaceChildren();});$('resultados-endereco').append(b);}
   if(!rows.length)$('mapa-status').textContent='Nenhum resultado. Preencha o endereço e marque o ponto no mapa.';
- }catch(e){if(atual===epoch&&busca===buscaEpoch)$('mapa-status').textContent=e.message;}
+ }catch(e){if(atual===epoch&&busca===buscaEpoch)$('mapa-status').textContent=e.name==='TimeoutError'||e.name==='AbortError'?'A busca demorou mais que o esperado. Tente novamente ou marque o ponto no mapa.':e.message;}
 }
 $('buscar-endereco').addEventListener('click',buscarEndereco);$('busca-endereco').addEventListener('input',()=>{++buscaEpoch;clearTimeout(timerBusca);$('resultados-endereco').replaceChildren();if($('busca-endereco').value.trim().length>=4)timerBusca=setTimeout(buscarEndereco,1300);});
 $('confirmar').addEventListener('click',async()=>{
