@@ -1321,3 +1321,12 @@ Edição global de marcas/locais usa revisão otimista, idempotência e patches.
 ## 2026-12-08 — Exclusão definitiva de evento
 
 Hard-delete fica restrito a administradores da marca ou do sistema, com confirmação explícita, chave idempotente e auditoria administrativa do evento, versão publicada e configuração das listas vinculadas. A transação remove outbox, inscrições VIP, auditoria específica das listas, listas e rascunhos; limpa a referência à versão publicada antes de excluir versões e evento. Dados independentes de usuário não são alterados. Aplicar a migração individualmente após conferir o histórico de produção; não usar `db push/reset` neste projeto.
+
+## 2026-12-22 — Página de instalação do aplicativo (app.html)
+
+Instalação do PWA ganhou página própria e completa em `app.html`: botão
+"Instalar aplicativo" (prompt nativo quando o navegador oferece), botão de
+copiar o link, passo a passo por contexto (navegador do Instagram, Android,
+iOS/Safari, computador), navegadores compatíveis, problemas comuns e dúvidas.
+A página detecta o contexto pelo user-agent e destaca o passo da pessoa;
+links de divulgação devem apontar pra `vaiterforro.com.br/app.html`.

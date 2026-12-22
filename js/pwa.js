@@ -96,6 +96,7 @@ function gerarMenuLateral() {
     <a href="carteira.html" id="menu-carteira" hidden>Carteira de ingressos</a>
     <a id="menu-gestao-publico" hidden>Gestão</a>
     <a href="sobre.html">Sobre</a>
+    <a href="app.html">Instalar aplicativo</a>
     <a href="configuracoes.html">Configurações</a>
     <a href="privacidade.html">Privacidade</a>
   </nav>

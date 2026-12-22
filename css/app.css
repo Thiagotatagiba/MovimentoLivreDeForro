@@ -1,0 +1,226 @@
+/* app.css — página de instalação do aplicativo (app.html).
+   Usa os tokens do site; nada de cor nova aqui. */
+
+.app-hero {
+  text-align: center;
+  padding: var(--esp-xl) 0 var(--esp-lg);
+}
+
+.app-hero-icone {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto var(--esp-md);
+  border-radius: 24px;
+  box-shadow: var(--sombra-card-hover);
+}
+
+.app-hero-subtitulo {
+  max-width: 34rem;
+  margin: var(--esp-md) auto 0;
+  color: var(--cor-texto-suave);
+}
+
+.app-instalar {
+  background: var(--bg-card);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-card);
+  box-shadow: var(--sombra-card);
+  padding: var(--esp-lg);
+}
+
+.app-status {
+  color: var(--cor-texto-suave);
+  margin-bottom: var(--esp-md);
+  text-align: center;
+}
+
+.app-status-abaixo {
+  color: var(--cor-texto-suave);
+  margin-top: var(--esp-md);
+  text-align: center;
+}
+
+.app-status strong {
+  color: var(--cor-texto);
+}
+
+.app-botao-instalar {
+  font-size: 1.125rem;
+  padding: 16px 24px;
+}
+
+.app-acoes-secundarias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-sm);
+  margin-top: var(--esp-sm);
+}
+
+.app-acoes-secundarias .botao {
+  flex: 1 1 200px;
+  width: auto;
+}
+
+.app-link-texto {
+  margin-top: var(--esp-md);
+  text-align: center;
+  font-size: var(--tam-caption);
+  color: var(--cor-texto-suave);
+  overflow-wrap: anywhere;
+}
+
+.app-link-texto span {
+  font-weight: 600;
+  color: var(--cor-pine);
+  user-select: all;
+}
+
+.app-feedback {
+  min-height: 1.5em;
+  margin-top: var(--esp-xs);
+  text-align: center;
+  font-size: var(--tam-caption);
+  font-weight: 600;
+  color: var(--cor-pine);
+}
+
+.app-vantagens,
+.app-navegadores,
+.app-problemas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--esp-sm);
+}
+
+.app-vantagens li,
+.app-navegadores li {
+  background: var(--bg-card);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-card);
+  padding: var(--esp-md);
+}
+
+.app-vantagens strong,
+.app-navegadores strong {
+  display: block;
+  color: var(--cor-pine-escuro);
+  margin-bottom: 2px;
+}
+
+.app-vantagens span,
+.app-navegadores span {
+  color: var(--cor-texto-suave);
+  font-size: var(--tam-caption);
+}
+
+.app-passo {
+  background: var(--bg-card);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-card);
+  padding: var(--esp-lg);
+  margin-top: var(--esp-md);
+  scroll-margin-top: var(--esp-lg);
+}
+
+.app-passo h3 {
+  font-size: var(--tam-titulo-sm);
+  margin-bottom: var(--esp-sm);
+}
+
+.app-passo p {
+  color: var(--cor-texto-suave);
+}
+
+.app-passo ol {
+  margin: var(--esp-sm) 0 0;
+  padding-left: 1.4em;
+  display: grid;
+  gap: var(--esp-xs);
+}
+
+.app-passo-nota {
+  margin-top: var(--esp-md);
+  padding: var(--esp-sm) var(--esp-md);
+  background: var(--cor-gold-claro);
+  border-radius: var(--raio-campo);
+  font-size: var(--tam-caption);
+}
+
+/* Caso detectado no aparelho da pessoa: destaque pra ela achar o seu passo. */
+.app-passo--destaque {
+  border-color: var(--cor-clay);
+  box-shadow: 0 0 0 2px var(--cor-clay-claro);
+}
+
+.app-problemas li {
+  padding-left: 1.2em;
+  position: relative;
+  color: var(--cor-texto-suave);
+}
+
+.app-problemas li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--cor-clay-forte);
+  font-weight: 700;
+}
+
+.app-problemas strong {
+  color: var(--cor-texto);
+}
+
+.app-duvidas {
+  display: grid;
+  gap: var(--esp-sm);
+}
+
+.app-duvidas details {
+  background: var(--bg-card);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-card);
+  padding: var(--esp-md);
+}
+
+.app-duvidas summary {
+  font-weight: 600;
+  color: var(--cor-pine-escuro);
+  cursor: pointer;
+  min-height: var(--toque-min);
+  display: flex;
+  align-items: center;
+}
+
+.app-duvidas details p {
+  color: var(--cor-texto-suave);
+  margin-top: var(--esp-xs);
+}
+
+.app-final {
+  text-align: center;
+  padding: var(--esp-lg) 0 var(--esp-xl);
+}
+
+.app-final p {
+  font-family: var(--fonte-display);
+  font-size: var(--tam-titulo-md);
+  margin-bottom: var(--esp-md);
+}
+
+.app-final .botao {
+  width: auto;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+@media (min-width: 900px) {
+  .app-vantagens {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .app-navegadores {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

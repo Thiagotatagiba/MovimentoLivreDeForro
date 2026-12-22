@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instalar o aplicativo — Vai Ter Forró!</title>
+<meta name="description" content="Instale o Vai Ter Forró! na tela inicial do celular ou no computador e abra a agenda de forró da Grande Vitória como um aplicativo, sem loja de aplicativos.">
+<link rel="canonical" href="https://vaiterforro.com.br/app.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vai Ter Forró!">
+<meta property="og:title" content="Instalar o aplicativo — Vai Ter Forró!">
+<meta property="og:description" content="A agenda de forró da Grande Vitória direto na sua tela inicial.">
+<meta property="og:url" content="https://vaiterforro.com.br/app.html">
+<meta property="og:image" content="https://vaiterforro.com.br/assets/icons/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="components/modal-login.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#142F26">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-180.png">
+<link rel="icon" href="assets/icons/favicon-32.png" type="image/png">
+</head>
+<body>
+<script src="js/barraTopo.js"></script>
+
+<main class="container">
+  <header class="app-hero">
+    <img class="app-hero-icone" src="assets/icons/icon-192.png" alt="Ícone do Vai Ter Forró!" width="96" height="96">
+    <p class="rotulo-eyebrow">Aplicativo</p>
+    <h1>Instale o Vai Ter Forró!</h1>
+    <p class="app-hero-subtitulo">
+      A agenda de forró da Grande Vitória direto na tela inicial do seu celular,
+      abrindo como um aplicativo — sem precisar de loja de aplicativos.
+    </p>
+  </header>
+
+  <section class="app-instalar" aria-labelledby="titulo-instalar">
+    <h2 id="titulo-instalar" class="somente-leitor">Instalar agora</h2>
+
+    <p id="app-status" class="app-status" role="status">
+      Toque no botão abaixo para instalar.
+    </p>
+
+    <button type="button" class="botao botao-primario app-botao-instalar" id="botao-instalar-app">
+      Instalar aplicativo
+    </button>
+
+    <div class="app-acoes-secundarias">
+      <button type="button" class="botao botao-secundario" id="botao-copiar-link">
+        Copiar link do aplicativo
+      </button>
+      <button type="button" class="botao botao-secundario" id="botao-compartilhar" hidden>
+        Compartilhar
+      </button>
+    </div>
+
+    <p id="app-status-abaixo" class="app-status-abaixo">
+      Se o seu navegador não oferecer a instalação direta, a gente te mostra
+      o passo a passo logo em seguida.
+    </p>
+
+    <p class="app-link-texto">
+      Link direto: <span id="app-link">vaiterforro.com.br/app.html</span>
+    </p>
+    <p id="app-feedback" class="app-feedback" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-vantagens">
+    <h2 id="titulo-vantagens">Por que instalar?</h2>
+    <ul class="app-vantagens">
+      <li>
+        <strong>Direto da tela inicial</strong>
+        <span>Um toque no ícone e a agenda abre, sem procurar o link no Instagram.</span>
+      </li>
+      <li>
+        <strong>Leve e sem loja</strong>
+        <span>Não precisa baixar da Play Store nem da App Store, e ocupa pouquíssimo espaço.</span>
+      </li>
+      <li>
+        <strong>Sempre atualizado</strong>
+        <span>Os bailes novos aparecem sozinhos, sem você precisar atualizar o aplicativo.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-passo-a-passo">
+    <h2 id="titulo-passo-a-passo">Não conseguiu pelo botão?</h2>
+    <p class="texto-suave" style="margin-top: var(--esp-sm);">
+      Sem problema: dá pra instalar na mão em menos de um minuto. Ache o seu caso abaixo.
+    </p>
+
+    <article class="app-passo" id="passo-instagram" data-contexto="instagram">
+      <h3>1. Você abriu pelo Instagram</h3>
+      <p>
+        Dentro do navegador do Instagram a instalação não aparece — quem instala é o
+        navegador do celular. Primeiro saia dele:
+      </p>
+      <ol>
+        <li>Toque nos <strong>três pontinhos</strong> no canto superior da tela.</li>
+        <li>Escolha <strong>“Abrir no navegador”</strong> (no Android, pode aparecer “Abrir no Chrome”).</li>
+        <li>Já no navegador, volte pra esta página e toque em <strong>“Instalar aplicativo”</strong> — ou siga o passo do seu celular abaixo.</li>
+      </ol>
+      <p class="app-passo-nota">
+        Se não achar a opção, toque em <strong>“Copiar link do aplicativo”</strong> aqui em cima,
+        abra o Chrome (Android) ou o Safari (iPhone) e cole o link na barra de endereço.
+      </p>
+    </article>
+
+    <article class="app-passo" id="passo-android" data-contexto="android">
+      <h3>2. Android (Chrome, Edge ou Samsung Internet)</h3>
+      <ol>
+        <li>Abra <strong>vaiterforro.com.br/app.html</strong> no navegador.</li>
+        <li>Toque nos <strong>três pontinhos</strong> do navegador, no canto superior.</li>
+        <li>Toque em <strong>“Instalar app”</strong> — em alguns celulares aparece “Adicionar à tela inicial”.</li>
+        <li>Confirme em <strong>“Instalar”</strong> ou “Adicionar”. O ícone aparece na sua tela inicial.</li>
+      </ol>
+    </article>
+
+    <article class="app-passo" id="passo-ios" data-contexto="ios">
+      <h3>3. iPhone ou iPad (Safari)</h3>
+      <ol>
+        <li>Abra <strong>vaiterforro.com.br/app.html</strong> no <strong>Safari</strong>.</li>
+        <li>Toque no botão <strong>Compartilhar</strong> (o quadradinho com a seta pra cima).</li>
+        <li>Role a lista e toque em <strong>“Adicionar à Tela de Início”</strong>.</li>
+        <li>Toque em <strong>“Adicionar”</strong> no canto superior. O ícone aparece na sua tela inicial.</li>
+      </ol>
+    </article>
+
+    <article class="app-passo" id="passo-computador" data-contexto="computador">
+      <h3>4. Computador (Chrome ou Edge)</h3>
+      <ol>
+        <li>Abra <strong>vaiterforro.com.br/app.html</strong> no Chrome ou no Edge.</li>
+        <li>Clique no ícone de <strong>instalar</strong> no canto direito da barra de endereço — ou abra o menu do navegador e procure “Instalar Vai Ter Forró!”.</li>
+        <li>Clique em <strong>“Instalar”</strong>. O aplicativo abre em janela própria e ganha atalho na área de trabalho.</li>
+      </ol>
+    </article>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-navegadores">
+    <h2 id="titulo-navegadores">Navegadores compatíveis</h2>
+    <ul class="app-navegadores">
+      <li><strong>Chrome no Android</strong><span>Instalação direta pelo botão ou pelo menu.</span></li>
+      <li><strong>Edge e Samsung Internet no Android</strong><span>Instalação pelo menu do navegador.</span></li>
+      <li><strong>Safari no iPhone e iPad</strong><span>Compartilhar → “Adicionar à Tela de Início”.</span></li>
+      <li><strong>Chrome e Edge no computador</strong><span>Instalação pelo ícone na barra de endereço ou pelo menu.</span></li>
+      <li><strong>Firefox</strong><span>No Android, “Adicionar à tela inicial” pelo menu. No computador, salve nos favoritos.</span></li>
+      <li><strong>Navegador do Instagram e do Facebook</strong><span>Não instala por dentro: abra no navegador do celular primeiro (passo 1).</span></li>
+    </ul>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-problemas">
+    <h2 id="titulo-problemas">Ainda não foi?</h2>
+    <ul class="app-problemas">
+      <li><strong>Não aparece “Instalar app”:</strong> procure “Adicionar à tela inicial” no mesmo menu — faz o mesmo efeito.</li>
+      <li><strong>Você está numa aba anônima/privada:</strong> feche e abra o link numa aba normal.</li>
+      <li><strong>O navegador está desatualizado:</strong> atualize o Chrome, Edge ou Safari e tente de novo.</li>
+      <li><strong>No iPhone não achou a opção:</strong> confira se abriu no Safari, não dentro do Instagram.</li>
+      <li><strong>Já instalou antes:</strong> procure o ícone do Vai Ter Forró! na tela inicial ou na gaveta de aplicativos.</li>
+    </ul>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-duvidas">
+    <h2 id="titulo-duvidas">Dúvidas rápidas</h2>
+    <div class="app-duvidas">
+      <details>
+        <summary>É grátis?</summary>
+        <p>Sim. Instalar e usar o Vai Ter Forró! não custa nada.</p>
+      </details>
+      <details>
+        <summary>Preciso baixar da Play Store ou da App Store?</summary>
+        <p>Não. O aplicativo é instalado direto do site, pelo navegador, em poucos toques.</p>
+      </details>
+      <details>
+        <summary>Ocupa muito espaço no celular?</summary>
+        <p>Não, é bem leve — bem menos que um aplicativo comum de loja.</p>
+      </details>
+      <details>
+        <summary>Preciso atualizar o aplicativo?</summary>
+        <p>Não. Ele se atualiza sozinho: os bailes novos aparecem automaticamente.</p>
+      </details>
+      <details>
+        <summary>Funciona sem internet?</summary>
+        <p>O aplicativo abre rápido e guarda parte do conteúdo no celular, mas a agenda
+        completa e os bailes novos precisam de internet pra carregar.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="app-final" aria-label="Ver a agenda">
+    <p>Instalou? Então bora dançar.</p>
+    <a class="botao botao-primario" href="agenda.html">Ver agenda de forró</a>
+  </section>
+</main>
+
+<script src="js/pwa.js"></script>
+<script src="js/pages/app.js"></script>
+</body>
+</html>

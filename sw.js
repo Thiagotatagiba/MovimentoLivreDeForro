@@ -13,7 +13,7 @@
 // - instalação: pré-cacheia a casca (incluindo os módulos JS), então o app
 //   instalado abre offline em vez de mostrar página vazia.
 
-const CACHE_NOME = "vai-ter-forro-v20";
+const CACHE_NOME = "vai-ter-forro-v21";
 
 const EH_LOCALHOST =
   self.location.hostname === "localhost" ||
@@ -25,6 +25,7 @@ const ARQUIVOS_ESTATICOS = [
   "sobre.html",
   "favoritos.html",
   "configuracoes.html",
+  "app.html",
   "privacidade.html",
   "evento.html",
   "marca.html",
@@ -50,6 +51,7 @@ const ARQUIVOS_ESTATICOS = [
   "css/artista.css",
   "css/perfil.css",
   "css/perfil-visualizar.css",
+  "css/app.css",
   "css/carteira.css",
   "components/modal-login.css",
   "components/loginModal.js",
@@ -71,6 +73,7 @@ const ARQUIVOS_ESTATICOS = [
   "js/pages/perfil.js",
   "js/pages/perfil-editar.js",
   "js/pages/configuracoes.js",
+  "js/pages/app.js",
   "js/pages/carteira.js",
   "js/pages/agenda-instagram.js",
   "js/pages/whatsapp-agenda.js",
