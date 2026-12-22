@@ -135,9 +135,9 @@ function atualizarLegenda(eventos) {
           const hora = evento.horario
             ? horarioEvento({ horario: evento.horario })
             : "Horário a confirmar";
-          const marca = evento.marca?.nome ?? evento.titulo;
+          const titulo = tituloEvento(evento);
           const perfil = handleInstagram(evento.marca?.instagram);
-          linhas.push(`🪗 ${hora} - ${marca}${perfil ? ` ${perfil}` : ""}`);
+          linhas.push(`🪗 ${hora} - ${titulo}${perfil ? ` ${perfil}` : ""}`);
         });
     });
 
@@ -272,7 +272,7 @@ async function carregarData(data) {
         return `
       <article class="evento">
         <div class="hora">${escaparHtml(evento.horario ? horarioEvento({ horario: evento.horario }) : "Hoje")}</div>
-        <div class="info-evento"><h2 class="nome">${escaparHtml(evento.marca?.nome ?? evento.titulo)}</h2>
+        <div class="info-evento"><h2 class="${classeNome(evento)}">${escaparHtml(tituloEvento(evento))}</h2>
           ${mostrarArtistas.checked && atracoes ? `<p class="atracoes">${atracoes}</p>` : ""}
           ${situacaoEvento(evento) ? `<div class="selo">${escaparHtml(situacaoEvento(evento))}</div>` : ""}
         </div>
@@ -362,10 +362,16 @@ async function carregarPeriodo(inicio, fim) {
   }
 }
 
+function tituloEvento(evento) {
+  return String(evento.titulo ?? "").trim() || evento.marca?.nome || "";
+}
+function classeNome(evento) {
+  return tituloEvento(evento).length > 38 ? "nome nome--longo" : "nome";
+}
 function criarCard(evento) {
   const atracoes = formatarLineupInstagram(evento.lineup);
   return `<article class="evento">
-    <div class="info-evento"><h2 class="nome">${evento.horario ? `<span class="hora-periodo">${escaparHtml(horarioEvento({ horario: evento.horario }))}</span> - ` : ""}${escaparHtml(evento.marca?.nome ?? evento.titulo)}</h2>${mostrarArtistas.checked && atracoes ? `<p class="atracoes-periodo">${atracoes}</p>` : ""}${situacaoEvento(evento) ? `<div class="selo">${escaparHtml(situacaoEvento(evento))}</div>` : ""}</div>
+    <div class="info-evento"><h2 class="${classeNome(evento)}">${evento.horario ? `<span class="hora-periodo">${escaparHtml(horarioEvento({ horario: evento.horario }))}</span> - ` : ""}${escaparHtml(tituloEvento(evento))}</h2>${mostrarArtistas.checked && atracoes ? `<p class="atracoes-periodo">${atracoes}</p>` : ""}${situacaoEvento(evento) ? `<div class="selo">${escaparHtml(situacaoEvento(evento))}</div>` : ""}</div>
     <p class="detalhe">${escaparHtml(evento.local?.cidade ?? evento.marca?.cidadeBase ?? "Cidade a confirmar")}${evento.local?.nome ? ` &middot; ${escaparHtml(evento.local.nome)}` : ""}</p>
     ${evento.ingresso?.tipoEntrada ? `<span class="tag-entrada">${escaparHtml(rotuloTipoEntrada(evento.ingresso.tipoEntrada))}</span>` : ""}
   </article>`;
