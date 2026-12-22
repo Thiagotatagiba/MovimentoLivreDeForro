@@ -23,7 +23,7 @@ function contextoAtual() {
   return 'computador';
 }
 
-const contexto = contextoAtual();
+let contexto = contextoAtual();
 
 // Acima do botão vai só a frase curta; o restante da explicação fica
 // abaixo dos botões, como o Thiago pediu.
@@ -75,13 +75,51 @@ function irParaPasso() {
   passo?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+// Mesmo botão de configuracoes.html: chama o prompt que o js/pwa.js
+// capturou. A diferença é que lá o botão só aparece quando o navegador já
+// liberou a instalação; aqui ele fica sempre visível, então, se a pessoa
+// tocar antes de o navegador liberar, esperamos um instante pelo aviso
+// 'pwa-instalavel' antes de cair no passo a passo.
+function aguardarPrompt(tempoMs) {
+  if (window.deferredInstallPrompt) {
+    return Promise.resolve(window.deferredInstallPrompt);
+  }
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => resolve(null), tempoMs);
+    window.addEventListener('pwa-instalavel', () => {
+      clearTimeout(timer);
+      resolve(window.deferredInstallPrompt);
+    }, { once: true });
+  });
+}
+
+window.addEventListener('pwa-instalavel', () => {
+  if (contexto === 'android' || contexto === 'computador') {
+    statusAbaixo.textContent =
+      'Seu navegador liberou a instalação direta: é só tocar no botão ' +
+      'acima e confirmar.';
+  }
+});
+
+window.addEventListener('pwa-instalado', () => {
+  contexto = 'instalado';
+  atualizarPagina();
+  feedbackApp.textContent =
+    'Instalado! O ícone do Vai Ter Forró já está na sua tela inicial.';
+});
+
 botaoInstalar.addEventListener('click', async () => {
   if (contexto === 'instalado') {
     location.href = 'agenda.html';
     return;
   }
 
-  const prompt = window.deferredInstallPrompt;
+  let prompt = window.deferredInstallPrompt;
+  if (!prompt && (contexto === 'android' || contexto === 'computador')) {
+    feedbackApp.textContent = 'Preparando a instalação…';
+    prompt = await aguardarPrompt(2500);
+    feedbackApp.textContent = '';
+  }
   if (!prompt) {
     irParaPasso();
     return;
