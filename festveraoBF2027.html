@@ -256,7 +256,7 @@ function eventoHTML(ev){
   let corpo = `<span class="tipo ${ev.tipo}">${ev.rotulo}</span>` + (ev.titulo ? `<h3>${ev.titulo}</h3>` : "");
   if (ev.lineup){
     const semHora = ev.lineup.some(a => !a.hora);
-    corpo += `<ul class="lineup">` + ev.lineup.map(a =>
+    corpo += `<ul class="lineup">` + [...ev.lineup.filter(a=>a.dj), ...ev.lineup.filter(a=>!a.dj)].map(a =>
       `<li class="${a.dj ? 'dj' : ''}"><span>${a.dj ? '🎧 ' : ''}${a.nome}${a.detalhe ? ` <small>(${a.detalhe})</small>` : ''}</span>${a.hora ? `<span class="lh">${a.hora}</span>` : ''}</li>`
     ).join("") + `</ul>`;
     if (semHora) corpo += `<p class="nota-horario">Ordem da noite — horários de cada atração saem no dia, aqui mesmo.</p>`;
@@ -346,16 +346,19 @@ async function desenharStory(d){
   const workshops=d.eventos.filter(ev=>ev.tipo==="workshop");
   const shows=d.eventos.find(ev=>ev.tipo==="show");
   function cardCafe(ev){
-    const nomes = ev.lineup ? ev.lineup.map(a=>a.nome) : ["Atrações em breve"];
-    while(nomes.length<2) nomes.push(""); // reserva espaço pra 2 atrações
+    // DJ sempre primeiro, separado por divisor (Thiago 26/12)
+    const ordenado = ev.lineup ? [...ev.lineup.filter(a=>a.dj), ...ev.lineup.filter(a=>!a.dj)] : null;
+    const linhas = ordenado ? ordenado.map(a=>({t:a.nome, hora:a.hora||"", tipo:a.dj?"dj":"nome"}))
+                            : [{t:"Atrações em breve", tipo:"nome"}];
+    while(linhas.length<2) linhas.push({t:"", tipo:"nome"}); // reserva espaço pra 2 atrações
     cards.push({titulo:(ev.hora||"")+" · "+ev.rotulo.toUpperCase()+" · Café Brasil",
-                nota:ev.previsto?"previsto":"", linhas:nomes.map(t=>({t,tipo:"nome"}))});
+                nota:ev.previsto?"previsto":"", linhas});
   }
   if(after) cardCafe(after);
   if(workshops.length){
     const linhas=[];
     workshops.forEach(ev=>{
-      linhas.push({t:ev.hora+" · "+ev.titulo.split(" • ")[0], tipo:"nome"});
+      linhas.push({t:ev.titulo.split(" • ")[0], hora:ev.hora, tipo:"nome"});
       if(ev.detalhe){
         let tema=ev.detalhe.replace(/[“”"]/g,"").replace(/\.$/,"");
         const corte=tema.indexOf(":");
@@ -368,10 +371,11 @@ async function desenharStory(d){
   if(matine) cardCafe(matine);
   if(shows){
     const linhas=[];
-    shows.lineup.filter(a=>!a.dj).forEach(a=>
-      linhas.push({t:(a.hora?a.hora+" · ":"")+a.nome+(a.detalhe?" ("+a.detalhe+")":""), tipo:"nome"}));
+    // DJ sempre primeiro, separado por divisor (Thiago 26/12)
     shows.lineup.filter(a=>a.dj).forEach(a=>
-      linhas.push({t:(a.hora?a.hora+" · ":"")+a.nome, tipo:"dj"}));
+      linhas.push({t:a.nome+(a.detalhe?" ("+a.detalhe+")":""), hora:a.hora||"", tipo:"dj"}));
+    shows.lineup.filter(a=>!a.dj).forEach(a=>
+      linhas.push({t:a.nome+(a.detalhe?" ("+a.detalhe+")":""), hora:a.hora||"", tipo:"nome"}));
     cards.push({titulo:(shows.hora||"22h")+" · SHOWS · Bar Forró",
                 nota:shows.lineup.some(a=>!a.hora)?"horários no dia":"", linhas});
   }
@@ -382,14 +386,19 @@ async function desenharStory(d){
     const pad=40*esc, largTexto=LARG-pad*2;
     return cards.map(card=>{
       const linhas=[];
+      let viuDj=false, separou=false;
       card.linhas.forEach(l=>{
-        if(l.tipo==="dj") linhas.push({divisor:true, alt:26*esc});
+        if(l.tipo==="dj") viuDj=true;
+        if(viuDj && !separou && l.tipo!=="dj"){ linhas.push({divisor:true, alt:26*esc}); separou=true; }
         const fonte = l.tipo==="tema"
           ? `600 ${Math.round(38*esc)}px "Playfair Display", serif`
           : `800 ${Math.round(48*esc)}px "Playfair Display", serif`;
+        // hora em Anton laranja, coluna fixa — mesma linguagem da página (Thiago 26/12)
+        const fonteHora = `${Math.round(40*esc)}px Anton, sans-serif`;
+        const largHora = l.hora ? 150*esc : 0;
         ctx.font=fonte;
-        const partes = l.t ? quebrar(ctx,l.t,largTexto) : [""];
-        partes.forEach(p=>linhas.push({t:p, f:fonte,
+        const partes = l.t ? quebrar(ctx,l.t,largTexto-largHora) : [""];
+        partes.forEach((p,i)=>linhas.push({t:p, f:fonte, hora:i===0?(l.hora||""):"", fh:fonteHora, largHora,
           c:l.tipo==="tema"?MUTED:VERDE, alt:(l.tipo==="tema"?50:58)*esc}));
       });
       return {card, linhas, pad, altura:pad*2+62*esc+linhas.reduce((s,l)=>s+l.alt,0)};
@@ -469,8 +478,12 @@ async function desenharStory(d){
         ctx.strokeStyle=LINHA; ctx.lineWidth=2;
         ctx.beginPath(); ctx.moveTo(X+m.pad,ly+l.alt/2); ctx.lineTo(X+LARG-m.pad,ly+l.alt/2); ctx.stroke();
       }else if(l.t){
+        if(l.hora){
+          ctx.font=l.fh; ctx.fillStyle=LARANJA;
+          ctx.fillText(l.hora,X+m.pad,ly+l.alt*0.8);
+        }
         ctx.font=l.f; ctx.fillStyle=l.c;
-        ctx.fillText(l.t,X+m.pad,ly+l.alt*0.8);
+        ctx.fillText(l.t,X+m.pad+(l.largHora||0),ly+l.alt*0.8);
       }
       ly+=l.alt;
     }
