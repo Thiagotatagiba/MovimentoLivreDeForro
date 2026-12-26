@@ -257,7 +257,7 @@ function eventoHTML(ev){
   if (ev.lineup){
     const semHora = ev.lineup.some(a => !a.dj && !a.hora);
     corpo += `<ul class="lineup">` + [...ev.lineup.filter(a=>a.dj), ...ev.lineup.filter(a=>!a.dj)].map(a =>
-      `<li class="${a.dj ? 'dj' : ''}"><span>${a.dj ? '🎧 ' : ''}${a.nome}${a.detalhe ? ` <small>(${a.detalhe})</small>` : ''}</span>${a.hora ? `<span class="lh">${a.hora}</span>` : ''}</li>`
+      `<li class="${a.dj ? 'dj' : ''}"><span>${a.dj ? '🎧 ' : '🎤 '}${a.nome}${a.detalhe ? ` <small>(${a.detalhe})</small>` : ''}</span>${a.hora ? `<span class="lh">${a.hora}</span>` : ''}</li>`
     ).join("") + `</ul>`;
     if (semHora) corpo += `<p class="nota-horario">Ordem da noite — horários de cada atração saem no dia, aqui mesmo.</p>`;
   }
@@ -348,7 +348,7 @@ async function desenharStory(d){
   function cardCafe(ev){
     // DJ sempre primeiro, separado por divisor (Thiago 26/12)
     const ordenado = ev.lineup ? [...ev.lineup.filter(a=>a.dj), ...ev.lineup.filter(a=>!a.dj)] : null;
-    const linhas = ordenado ? ordenado.map(a=>({t:a.nome, hora:a.hora||"", tipo:a.dj?"dj":"nome"}))
+    const linhas = ordenado ? ordenado.map(a=>({t:(a.dj?"🎧 ":"🎤 ")+a.nome, hora:a.hora||"", tipo:a.dj?"dj":"nome"}))
                             : [{t:"Atrações em breve", tipo:"nome"}];
     while(linhas.length<2) linhas.push({t:"", tipo:"nome"}); // reserva espaço pra 2 atrações
     cards.push({titulo:(ev.hora||"")+" · "+ev.rotulo.toUpperCase()+" · Café Brasil",
@@ -373,9 +373,9 @@ async function desenharStory(d){
     const linhas=[];
     // DJ sempre primeiro, separado por divisor (Thiago 26/12)
     shows.lineup.filter(a=>a.dj).forEach(a=>
-      linhas.push({t:a.nome+(a.detalhe?" ("+a.detalhe+")":""), hora:a.hora||"", tipo:"dj"}));
+      linhas.push({t:"🎧 "+a.nome+(a.detalhe?" ("+a.detalhe+")":""), hora:a.hora||"", tipo:"dj"}));
     shows.lineup.filter(a=>!a.dj).forEach(a=>
-      linhas.push({t:a.nome+(a.detalhe?" ("+a.detalhe+")":""), hora:a.hora||"", tipo:"nome"}));
+      linhas.push({t:"🎤 "+a.nome+(a.detalhe?" ("+a.detalhe+")":""), hora:a.hora||"", tipo:"nome"}));
     cards.push({titulo:(shows.hora||"22h")+" · SHOWS · Bar Forró",
                 nota:shows.lineup.some(a=>!a.dj && !a.hora)?"horários no dia":"", linhas});
   }
