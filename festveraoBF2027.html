@@ -172,7 +172,7 @@ const FESTIVAL = {
         titulo:"Matinê de abertura", lineup:[ {nome:"Léo Pernambuco"}, {nome:"DJ Messias", dj:true} ] },
       { hora:"23h", tipo:"show", rotulo:"Shows", local:"Bar Forró de Itaúnas",
         detalhe:"Abertura da casa às 23h.",
-                lineup:[ {nome:"Forró Bemtivi", hora:"23h30"}, {nome:"Marimelo", hora:"1h30"}, {nome:"Os Cangaceiros", hora:"3h30"}, {nome:"DJ Rasta", dj:true, detalhe:"anfitrião"} ] },
+                lineup:[ {nome:"Forró Bemtivi", hora:"23h30"}, {nome:"Marimelo", hora:"1h30"}, {nome:"Os Cangaceiros", hora:"3h30"}, {nome:"DJ Rasta", dj:true} ] },
     ]},
     { id:"2026-12-27", numero:27, mes:"dez", semana:"domingo", eventos:[
       { hora:"8h", previsto:true, tipo:"cafe", rotulo:"After", local:"Café Brasil",
@@ -399,7 +399,7 @@ async function desenharStory(d){
         ctx.font=fonte;
         const partes = l.t ? quebrar(ctx,l.t,largTexto-largHora) : [""];
         partes.forEach((p,i)=>linhas.push({t:p, f:fonte, hora:i===0?(l.hora||""):"", fh:fonteHora, largHora,
-          c:l.tipo==="tema"?MUTED:VERDE, alt:(l.tipo==="tema"?50:58)*esc}));
+          c:l.tipo==="tema"?MUTED:VERDE, centro:l.tipo==="dj", alt:(l.tipo==="tema"?50:58)*esc}));
       });
       return {card, linhas, pad, altura:pad*2+62*esc+linhas.reduce((s,l)=>s+l.alt,0)};
     });
@@ -483,7 +483,13 @@ async function desenharStory(d){
           ctx.fillText(l.hora,X+m.pad,ly+l.alt*0.8);
         }
         ctx.font=l.f; ctx.fillStyle=l.c;
-        ctx.fillText(l.t,X+m.pad+(l.largHora||0),ly+l.alt*0.8);
+        if(l.centro){
+          ctx.textAlign="center";
+          ctx.fillText(l.t,X+LARG/2,ly+l.alt*0.8);
+          ctx.textAlign="left";
+        }else{
+          ctx.fillText(l.t,X+m.pad+(l.largHora||0),ly+l.alt*0.8);
+        }
       }
       ly+=l.alt;
     }
